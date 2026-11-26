@@ -304,5 +304,8 @@ for blk in /sys/class/block/mmcblk*p*; do
 done
 fi
 
+uci -q set luci.main.lang=vi
+uci -q commit luci
+
 exit 0
 # [/VERIFIED-GOLDEN]
