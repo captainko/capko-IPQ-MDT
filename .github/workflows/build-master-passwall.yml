@@ -140,7 +140,7 @@ jobs:
                   "config": "mediatek_filogic_all.config",
                   "target_dir": "bin/targets/mediatek/filogic",
                   "tag_prefix": f"{prefix}-MediaTek-Filogic-All",
-                  "release_title": "[K6.18 · Filogic] MediaTek All-Devices (mt76 PPE)",
+                  "release_title": "[K6.18 · Filogic · nft-offload] MediaTek All-Devices (mt76 PPE)",
               },
               {
                   "ref": branch_ref,
@@ -160,7 +160,7 @@ jobs:
                   "config": "qualcommax_ipq50xx.config",
                   "target_dir": "bin/targets/qualcommax/ipq50xx",
                   "tag_prefix": f"{prefix}-Qualcommax-IPQ50xx",
-                  "release_title": "[K6.18 · IPQ50xx] Linksys MX/MR + GL-B3000/X2000 + Xiaomi AX6000/AX5400",
+                  "release_title": "[K6.18 · IPQ50xx · Không NSS | nft-offload] Linksys MX/MR + GL-B3000/X2000 + Xiaomi AX6000/AX5400",
               },
               {
                   "ref": branch_ref,
