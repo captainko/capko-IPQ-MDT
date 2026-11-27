@@ -460,6 +460,9 @@ jobs:
           EOF
 
           echo "CONFIG_PACKAGE_luci-app-doanduy-modem=y" >> .config
+          echo "CONFIG_PACKAGE_luci-i18n-base-vi=y" >> .config
+          echo "CONFIG_PACKAGE_luci-i18n-firewall-vi=y" >> .config
+          echo "CONFIG_PACKAGE_luci-i18n-package-manager-vi=y" >> .config
           echo "CONFIG_PACKAGE_default-settings=y" >> .config
           echo "# CONFIG_PACKAGE_default-settings-chn is not set" >> .config
           echo "CONFIG_PACKAGE_mkf2fs=y" >> .config
