@@ -279,13 +279,24 @@ def normalize_firmware_filenames(fw_dir: str, tag: str, has_pw: bool) -> None:
     with open(pp, encoding="utf-8") as profiles_file:
         metadata = json.load(profiles_file)
     metadata["image_prefix"] = prefix
-    for profile in metadata["profiles"].values():
+    clean_profiles = {}
+    for profile_id, profile in metadata["profiles"].items():
         if "image_prefix" in profile:
             match = TARGET_TAIL_RE.search(profile["image_prefix"])
             if match:
                 profile["image_prefix"] = f"{prefix}-{match.group(1)}"
+        kept_images = []
         for image in profile["images"]:
             image["name"] = rename_map.get(image["name"], image["name"])
+            image_path = os.path.join(fw_dir, image["name"])
+            if os.path.isfile(image_path) and os.path.getsize(image_path) > 0:
+                kept_images.append(image)
+        if kept_images:
+            profile["images"] = kept_images
+            clean_profiles[profile_id] = profile
+        else:
+            print(f"  [CLEAN] Pruned ghost profile '{profile_id}' (no image within device flash limit).", flush=True)
+    metadata["profiles"] = clean_profiles
     with open(pp, "w", encoding="utf-8", newline="\n") as profiles_file:
         json.dump(metadata, profiles_file, indent=2)
         profiles_file.write("\n")
