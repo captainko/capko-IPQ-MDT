@@ -486,8 +486,8 @@ marker = "/* duydoan5g-active-only */"
 if marker not in source:
     pattern = re.compile(
         r"s\.cfgsections\s*=\s*function\(\)\s*\{\s*"
-        r"return\s+this\.networks\.map\(function\(n\)\s*\{\s*return\s+n\.getName\(\)\s*\}\)\s*"
-        r"\.filter\(function\(n\)\s*\{\s*return\s+n\s*!=\s*'loopback'\s*\}\);\s*"
+        r"return\s+this\.networks\.map\(function\(n\)\s*\{\s*return\s+n\.getName\(\);?\s*\}\)\s*"
+        r"\.filter\(function\(n\)\s*\{\s*return\s+n\s*!=\s*['\"]loopback['\"];?\s*\}\);\s*"
         r"\};"
     )
     replacement = """s.cfgsections = function() { /* duydoan5g-active-only */
