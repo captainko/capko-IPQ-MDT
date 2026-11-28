@@ -472,7 +472,46 @@ if [ -f "$MTWIFI_UC" ]; then
   fi
 fi
 
-# Keep all configured interfaces (including down/unaddressed duydoan5g modems) visible in LuCI Network->Interfaces management grid
+# Hide cellular modem interfaces in LuCI unless the interface is up with an address.
+LUCI_IFACES_JS="feeds/luci/modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js"
+if [ -f "$LUCI_IFACES_JS" ]; then
+  python3 - "$LUCI_IFACES_JS" << 'IFACE_EOF'
+import re
+import sys
+
+p = sys.argv[1]
+with open(p, "r", encoding="utf-8") as f:
+    source = f.read()
+marker = "/* duydoan5g-active-only */"
+if marker not in source:
+    pattern = re.compile(
+        r"s\.cfgsections\s*=\s*function\(\)\s*\{\s*"
+        r"return\s+this\.networks\.map\(function\(n\)\s*\{\s*return\s+n\.getName\(\)\s*\}\)\s*"
+        r"\.filter\(function\(n\)\s*\{\s*return\s+n\s*!=\s*'loopback'\s*\}\);\s*"
+        r"\};"
+    )
+    replacement = """s.cfgsections = function() { /* duydoan5g-active-only */
+			return this.networks.filter(function(n) {
+				var name = n.getName();
+				if (name == 'loopback')
+					return false;
+				var proto = n.getProtocol();
+				if (proto == 'duydoan5g' || ((name == 'duydoan_5g' || name == 'modem') && (proto == 'mbim' || proto == 'qmi' || proto == 'ncm' || proto == 'modemmanager'))) {
+					var addrs = n.getIPAddrs();
+					var addrs6 = n.getIP6Addrs();
+					return n.isUp() && ((Array.isArray(addrs) && addrs.length > 0) || (Array.isArray(addrs6) && addrs6.length > 0));
+				}
+				return true;
+			}).map(function(n) { return n.getName(); });
+		};"""
+    updated, count = pattern.subn(replacement, source, count=1)
+    if count != 1:
+        raise RuntimeError(f"Failed to patch cfgsections in {p}")
+    with open(p, "w", encoding="utf-8", newline="\n") as f:
+        f.write(updated)
+    print(f"  [PASS] Patched {p} (duydoan5g hidden unless network is up with IP)")
+IFACE_EOF
+fi
 
 if [ -f feeds/packages/net/haproxy/Makefile ]; then
   sed -i '/USE_QUIC=1/d; /USE_QUIC_OPENSSL_COMPAT=1/d' feeds/packages/net/haproxy/Makefile
