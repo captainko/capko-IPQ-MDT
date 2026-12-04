@@ -251,7 +251,7 @@ jobs:
     env:
       EXPECTED_BUILD_TARGET: ${{ matrix.target_dir }}
       EXPECTED_BUILD_STACK: wed
-      REQUIRED_DEVICE_PROFILE: ${{ matrix.id == 'mediatek-filogic-mt7986' && 'asus_tuf-ax6000' || (matrix.id == 'mediatek-filogic-mt7981' && 'viettel_32x6,sdmc_mt3053,openfi_6c' || '') }}
+      REQUIRED_DEVICE_PROFILE: ${{ matrix.id == 'mediatek-filogic-mt7986' && 'asus_tuf-ax6000' || (matrix.id == 'mediatek-filogic-mt7981' && 'viettel_32x6,viettel_nr3053,sdmc_mt3053,openfi_6c' || '') }}
 
     steps:
       - name: Checkout Branch (filogic-wed-25.12)
@@ -573,7 +573,7 @@ jobs:
           echo ">> [PROFILE GATE] Enforcing $(wc -l < /tmp/final_profiles.txt) profile(s): $REQ_CSV"
           case "${{ matrix.id }}" in
             mediatek-filogic-mt7981)
-              for p in viettel_32x6 sdmc_mt3053 wirelesstag_zx7981pd-stock openfi_6c; do
+              for p in viettel_32x6 viettel_nr3053 sdmc_mt3053 wirelesstag_zx7981pd-stock openfi_6c; do
                 grep -Fxq "$p" /tmp/final_profiles.txt || { echo "::error::mt7981 WED missing $p" >&2; exit 1; }
               done
               ;;
@@ -857,7 +857,7 @@ jobs:
               f"* **Compilation Mode**: Unified Multi-Device Build (**{len(profiles)} thiết bị**)",
               "",
               f"#### 🔍 Tìm Nhanh Thiết Bị Phổ Biến & Tên File Chuẩn (`Ctrl+F`):",
-              "- **SDMC MT3053 / Viettel NR3053 (hồ sơ thống nhất)**: chỉ dùng **`sdmc_mt3053`** (bản **NoPassWall** có `-factory.ubi` và `-squashfs-sysupgrade.bin`; bản **PassWall** nạp `-squashfs-sysupgrade.bin`). **Viettel 32X6 (256MB/128MB, 1W+2L)** chỉ dùng **`viettel_32x6`** (`.itb`).",
+              "- **SDMC MT3053 (stock)**: dùng **`sdmc_mt3053`** (bản **NoPassWall** có `-factory.ubi` và `-squashfs-sysupgrade.bin`; bản **PassWall** nạp `-squashfs-sysupgrade.bin`). **Viettel NR3053 (U-BootMod)** dùng **`viettel_nr3053`** (`.itb`). **Viettel 32X6 (256MB/128MB, 1W+2L)** dùng **`viettel_32x6`** (`.itb`).",
               "- **ASUS TUF-AX4200 / AX4200Q / AX6000**: nằm trong bản phát hành **`MT7986-HNAT-WED`** (đã tích hợp sẵn HNAT + WED + TurboACC).",
               "- **Ngoại lệ Flash Guard (`MT7981 / MT7986 PassWall2`)**: tự động loại 10 máy `MT7981` (`cetron_ct3003`, `elecom_wrc-x3000gs3`, `gatonetworks_gdsp`, `iptime_ax3000m`, `iptime_ax3000q`, `iptime_ax3000se`, `iptime_ax3000sm`, `mercusys_mr80x-v3`, `mercusys_mr85x`, `tplink_fr365-v1`) và 4 máy `MT7986` flash `< 46 MiB` (`buffalo_wsr-6000ax8`, `iptime_ax7800m-6e`, `netgear_wax220`, `tplink_eap683-lr`) — các máy này dùng bản **NoPassWall**.",
               "",
