@@ -1210,6 +1210,12 @@ jobs:
           echo "::error::Missing staged release artifact(s) for succeeded build(s): ${{ steps.check.outputs.missing_list }}" >&2
           exit 1
 
+      - name: Fail if Any Staged Sibling Artifact Was Missing
+        if: ${{ !cancelled() && steps.check.outputs.has_missing == 'true' }}
+        run: |
+          echo "::error::Missing staged release artifact(s) for succeeded build(s): ${{ steps.check.outputs.missing_list }}" >&2
+          exit 1
+
   cache-rollover:
     name: "Roll Old [filogic-wed-25.12] Caches"
     permissions:

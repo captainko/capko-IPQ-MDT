@@ -1060,6 +1060,22 @@ if os.path.isfile(cfg_path):
             with open(cfg_path, "w", encoding="utf-8", newline="\n") as f:
                 f.write(cfg_txt)
 
+    dev_sizes = {}
+    for dev in blocks:
+        merged = resolve_block(dev)
+        msz = re.findall(r"^\s*IMAGE_SIZE\s*:=\s*([^\n]+)", merged, re.M)
+        if msz:
+            kb = parse_kb(msz[-1])
+            if kb is not None:
+                dev_sizes[dev] = kb
+
+    # Ensure FIP dependency builds whenever glinet_gl-be10000-ubootmod is enabled so factory.ubi has its u-boot.fip input
+    if re.search(r"^(?:CONFIG_TARGET_DEVICE_[^=]+_DEVICE_glinet_gl-be10000-ubootmod=y|CONFIG_TARGET_PROFILE=\"DEVICE_glinet_gl-be10000-ubootmod\")$", cfg_txt, re.M):
+        if not re.search(r"^CONFIG_PACKAGE_u-boot-mt7987_glinet_gl-be10000=y$", cfg_txt, re.M):
+            cfg_txt = cfg_txt.rstrip("\n") + "\nCONFIG_PACKAGE_u-boot-mt7987_glinet_gl-be10000=y\n"
+            with open(cfg_path, "w", encoding="utf-8", newline="\n") as f:
+                f.write(cfg_txt)
+
     dropped = []
     if too_small:
         has_multi = bool(re.search(r"^CONFIG_TARGET_MULTI_PROFILE=y$", cfg_txt, re.M))
