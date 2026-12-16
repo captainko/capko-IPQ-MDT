@@ -119,6 +119,16 @@ def _gh_env_for_cmd(cmd_args) -> dict[str, str]:
     return env
 
 
+def _gh_env_for_cmd(cmd_args) -> dict[str, str]:
+    env = os.environ.copy()
+    joined = " ".join(str(x) for x in cmd_args)
+    if (len(cmd_args) >= 2 and str(cmd_args[1]) == "run") or "/actions/" in joined:
+        art_tok = env.get("ART_TOKEN", "").strip()
+        if art_tok:
+            env["GH_TOKEN"] = art_tok
+    return env
+
+
 def gh_json(args, timeout=60):
     cmd = ["gh", *args]
     out = subprocess.check_output(cmd, text=True, timeout=timeout, env=_gh_env_for_cmd(cmd))
