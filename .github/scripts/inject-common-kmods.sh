@@ -962,6 +962,9 @@ if os.path.isfile(cfg_path):
     m_part = re.search(r"^CONFIG_TARGET_ROOTFS_PARTSIZE=(\d+)$", cfg_txt, re.M)
     rootfs_part_mb = int(m_part.group(1)) if m_part else 160
 
+    m_part = re.search(r"^CONFIG_TARGET_ROOTFS_PARTSIZE=(\d+)$", cfg_txt, re.M)
+    rootfs_part_mb = int(m_part.group(1)) if m_part else 160
+
     def parse_kb(raw: str):
         s = raw.strip()
         if "CONFIG_TARGET_ROOTFS_PARTSIZE" in s:
