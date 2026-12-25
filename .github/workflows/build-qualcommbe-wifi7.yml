@@ -69,7 +69,7 @@ on:
         type: string
 
 concurrency:
-  group: duydoan-wrt618-qualcommbe-wifi7-${{ inputs.target || 'all' }}-${{ inputs.passwall || 'both' }}-${{ github.event_name == 'push' && 'true' || inputs.release }}-${{ inputs.modem_revision || 'default' }}
+  group: immortalwrt-wrt618-qualcommbe-wifi7-${{ inputs.target || 'all' }}-${{ inputs.passwall || 'both' }}-${{ github.event_name == 'push' && 'true' || inputs.release }}-${{ inputs.modem_revision || 'default' }}
   cancel-in-progress: ${{ github.event_name == 'push' }}
 
 permissions:
@@ -90,10 +90,10 @@ jobs:
       - name: Validate trial modem revision
         if: github.event_name == 'workflow_dispatch' && inputs.modem_revision != ''
         env:
-          DOANDUY_MODEM_REVISION: ${{ inputs.modem_revision }}
+          IMMORTALWRT_MODEM_REVISION: ${{ inputs.modem_revision }}
           RELEASE: ${{ inputs.release }}
         run: |
-          if [[ ! "$DOANDUY_MODEM_REVISION" =~ ^[0-9a-f]{40}$ || "$RELEASE" != false ]]; then
+          if [[ ! "$IMMORTALWRT_MODEM_REVISION" =~ ^[0-9a-f]{40}$ || "$RELEASE" != false ]]; then
             echo "::error::A trial modem revision requires a full lowercase Git SHA and release=false"
             exit 1
           fi
@@ -174,7 +174,7 @@ jobs:
                   "base_title": "Qualcomm Wi-Fi 7 IPQ95xx (BE7000/BE7000 Pro/BE10000/BE10000 Pro/SBE1V1K/LN6001/Kiwi | K6.18 PPE)",
                   "short_release": "[Wi-Fi 7 · IPQ95xx] BE7000/BE7000 Pro/BE10000/BE10000 Pro/LN6001 · K6.18 PPE",
                   "short_release_pw": "[Wi-Fi 7 · IPQ95xx] BE10000/BE10000 Pro/SBE1V1K/LN6001/Kiwi · K6.18 PPE",
-                  "tag_base": "Duydoan-WiFi7-QualcommBE-IPQ95xx",
+                  "tag_base": "ImmortalWrt-WiFi7-QualcommBE-IPQ95xx",
                   "copy_itb_to_bin": False,
               },
               {
@@ -184,7 +184,7 @@ jobs:
                   "base_title": "Qualcomm Wi-Fi 7 IPQ53xx (Flint 3 / GL-BE6500 / Xiaomi BE6500 / JDCloud BE6500 & ER2 | K6.18 PPE)",
                   "short_release": "[Wi-Fi 7 · IPQ53xx] Flint 3 / GL-BE6500 / Xiaomi BE6500 / JDCloud BE6500 & ER2 · K6.18 PPE",
                   "short_release_pw": "[Wi-Fi 7 · IPQ53xx] Flint 3 / GL-BE6500 / JDCloud BE6500 & ER2 · K6.18 PPE",
-                  "tag_base": "Duydoan-WiFi7-QualcommBE-IPQ53xx",
+                  "tag_base": "ImmortalWrt-WiFi7-QualcommBE-IPQ53xx",
                   "copy_itb_to_bin": False,
               },
           ]
@@ -367,7 +367,7 @@ jobs:
 
       - name: Prepare Feeds, Kernel 6.18 Patches & Decrypt Assets
         env:
-          DOANDUY_MODEM_REVISION: ${{ inputs.modem_revision }}
+          IMMORTALWRT_MODEM_REVISION: ${{ inputs.modem_revision }}
         run: |
           chmod +x scripts/ci-prepare.sh .github/scripts/*.sh
           ./scripts/ci-prepare.sh
@@ -421,7 +421,7 @@ jobs:
             echo "# CONFIG_PACKAGE_luci-app-passwall2 is not set" >> .config
           fi
 
-          echo "CONFIG_PACKAGE_luci-app-doanduy-modem=y" >> .config
+          echo "CONFIG_PACKAGE_luci-app-immortalwrt-modem=y" >> .config
           echo "CONFIG_PACKAGE_umbim=y" >> .config
           echo "CONFIG_PACKAGE_uqmi=y" >> .config
           echo "CONFIG_PACKAGE_sms-tool=y" >> .config
@@ -590,8 +590,8 @@ jobs:
             grep -E '^CONFIG_(KERNEL_DEBUG_INFO|KERNEL_DEBUG_INFO_BTF|KERNEL_BPF_EVENTS|KERNEL_KPROBES)=y$' .config >&2 || true
             exit 1
           fi
-          if ! grep -q '^CONFIG_PACKAGE_luci-app-doanduy-modem=y$' .config; then
-            echo "::error::CRITICAL — luci-app-doanduy-modem=y dropped by make defconfig!" >&2
+          if ! grep -q '^CONFIG_PACKAGE_luci-app-immortalwrt-modem=y$' .config; then
+            echo "::error::CRITICAL — luci-app-immortalwrt-modem=y dropped by make defconfig!" >&2
             exit 1
           fi
           if [ "${{ matrix.passwall }}" = "true" ]; then
@@ -667,7 +667,7 @@ jobs:
           CCACHE_MAXSIZE: 650M
           CCACHE_COMPRESS: 1
           CMAKE_POLICY_VERSION_MINIMUM: "3.5"
-          DOANDUY_CI_PRUNE_HOST_BUILD: "1"
+          IMMORTALWRT_CI_PRUNE_HOST_BUILD: "1"
         run: |
           rm -rf /mnt/build_wrt/toolchain-stage
           echo "Compiling [qualcommbe-wifi7] ${{ matrix.title }} with $(nproc) threads..."
@@ -676,7 +676,7 @@ jobs:
           mkdir -p files/etc
           printf 'OTA_GROUP=%s\nOTA_BRANCH=%s\nOTA_STACK=%s\nOTA_PASSWALL=%s\nOTA_SOURCE_SHA=%s\nOTA_VERSION=%s\n' \
             "${{ matrix.tag_prefix }}" "qualcommbe-wifi7" "${{ env.EXPECTED_BUILD_STACK }}" "${{ matrix.passwall }}" \
-            "${{ env.RELEASE_SOURCE_SHA }}" "${BUILD_DATE}-r${{ github.run_id }}-a${{ github.run_attempt }}" > files/etc/doanduy_ota
+            "${{ env.RELEASE_SOURCE_SHA }}" "${BUILD_DATE}-r${{ github.run_id }}-a${{ github.run_attempt }}" > files/etc/immortalwrt_ota
           ccache -M "$CCACHE_MAXSIZE" || true
           make -j"$(nproc)" -l"$(($(nproc) + 2))" || make -j1 V=s
           ccache -M "$CCACHE_MAXSIZE" -c || true
@@ -836,7 +836,7 @@ jobs:
 
           core_pkgs = ("luci-app-passwall2", "sing-box", "chinadns-ng", "geoview", "luci-app-passwall", "xray-core")
           has_pw = ("luci-app-passwall" in mf_pkgs) or ("luci-app-passwall2" in mf_pkgs)
-          has_modem = "luci-app-doanduy-modem" in mf_pkgs
+          has_modem = "luci-app-immortalwrt-modem" in mf_pkgs
           found_cores = [p for p in core_pkgs if p in mf_pkgs]
           pw_ver = "PassWall 2 (Sing-Box + Nftables)" if "luci-app-passwall2" in mf_pkgs else "PassWall"
           pw_line = f"✅ **CÓ tích hợp {pw_ver}** (`{', '.join(found_cores)}`)" if has_pw else "❌ **KHÔNG tích hợp PassWall** (Bản Thuần / No-PassWall)"
@@ -849,7 +849,7 @@ jobs:
           accel_line = " + ".join(accel_parts) if accel_parts else "Hardware Offload"
 
           lines = [
-              "> 🔎 **Tìm nhanh đúng ROM cho thiết bị của bạn (gõ tên router ra TẤT CẢ phiên bản & link tải trực tiếp):** 👉 **[Mở Công Cụ Tìm Kiếm Thiết Bị](https://doanduy09.github.io/Duydoan-IPQ-MDT/)**",
+              "> 🔎 **Tìm nhanh đúng ROM cho thiết bị của bạn (gõ tên router ra TẤT CẢ phiên bản & link tải trực tiếp):** 👉 **[Mở Công Cụ Tìm Kiếm Thiết Bị](https://captainko.github.io/capko-IPQ-MDT/)**",
               "",
               f"### 🚀 {rel_title} ({build_date})",
               "",
@@ -857,7 +857,7 @@ jobs:
               f"* **Source Commit**: `{os.environ['RELEASE_SOURCE_SHA']}`",
               f"* **Base Version**: OpenWrt / LEDE QualcommBE Wi-Fi 7 (Kernel {kernel_ver})",
               f"* **PassWall**: {pw_line}",
-              f"* **Modem 5G & SmartHome Suite**: {'✅ `luci-app-doanduy-modem` + `uqmi` + `umbim` + `atinout` + Auto-Mesh Đa Chip (tích hợp sẵn)' if has_modem else '⚠️ Không thấy trong manifest'}",
+              f"* **Modem 5G & SmartHome Suite**: {'✅ `luci-app-immortalwrt-modem` + `uqmi` + `umbim` + `atinout` + Auto-Mesh Đa Chip (tích hợp sẵn)' if has_modem else '⚠️ Không thấy trong manifest'}",
               f"* **Hardware Acceleration**: {accel_line}",
               f"* **Compilation Mode**: Unified Multi-Device Build (**{len(profiles)} thiết bị**)",
               "",
@@ -870,7 +870,7 @@ jobs:
               "|---|---|---|",
           ]
           pw_badge = "PassWall" if has_pw else "NoPassWall"
-          prefix = f"Doanduy-WiFi7-QualcommBE-6.18-{pw_badge}-qualcommbe"
+          prefix = f"ImmortalWrt-WiFi7-QualcommBE-6.18-{pw_badge}-qualcommbe"
           for p in profiles:
               info = profiles_dict.get(p) or {}
               titles = ", ".join(
@@ -931,7 +931,7 @@ jobs:
     needs: [plan, build]
     if: ${{ needs.build.result == 'success' && (github.event_name != 'workflow_dispatch' || inputs.release != false) }}
     concurrency:
-      group: duydoan-release-mutation
+      group: immortalwrt-release-mutation
       cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -1219,7 +1219,7 @@ jobs:
       actions: write
       contents: write
     concurrency:
-      group: duydoan-toolchain-cache-rollover
+      group: immortalwrt-toolchain-cache-rollover
       queue: max
     needs: [plan, build, release-fallback]
     if: ${{ always() && !cancelled() && needs.plan.result == 'success' }}
@@ -1259,7 +1259,7 @@ jobs:
           repo = os.environ["GH_REPO"]
           run_id = os.environ["RUN_ID"]
           run_att = os.environ["RUN_ATTEMPT"]
-          pat = re.compile(rf"^ib-stage-(Duydoan-WiFi7-QualcommBE-IPQ(?:95xx|53xx))-r{re.escape(run_id)}-a{re.escape(run_att)}$")
+          pat = re.compile(rf"^ib-stage-(ImmortalWrt-WiFi7-QualcommBE-IPQ(?:95xx|53xx))-r{re.escape(run_id)}-a{re.escape(run_att)}$")
           res = subprocess.run(["gh", "api", f"repos/{repo}/actions/runs/{run_id}/artifacts?per_page=100"], check=True, capture_output=True, text=True)
           artifacts = json.loads(res.stdout).get("artifacts") or []
           matched = [(m.group(1), a["name"]) for a in artifacts if not a.get("expired") and (m := pat.fullmatch(a["name"]))]

@@ -53,7 +53,7 @@ jobs:
           import base64, json, os, re, subprocess, time, urllib.error, urllib.request
           from pathlib import Path
 
-          repo = os.environ.get("GITHUB_REPOSITORY", "Doanduy09/Duydoan-IPQ-MDT")
+          repo = os.environ.get("GITHUB_REPOSITORY", "captainko/capko-IPQ-MDT")
           cur_tok = (os.environ.get("GH_TOKEN") or "").strip()
           fb_tok = (os.environ.get("FALLBACK_GITHUB_TOKEN") or "").strip()
           active_tok = cur_tok or fb_tok
@@ -61,7 +61,7 @@ jobs:
               try:
                   req_p = urllib.request.Request(
                       f"https://api.github.com/repos/{repo}",
-                      headers={"Authorization": f"Bearer {cur_tok}", "Accept": "application/vnd.github+json", "User-Agent": "duydoan-bump-pin"},
+                      headers={"Authorization": f"Bearer {cur_tok}", "Accept": "application/vnd.github+json", "User-Agent": "immortalwrt-bump-pin"},
                   )
                   with urllib.request.urlopen(req_p, timeout=15) as rp:
                       pdata = json.loads(rp.read().decode("utf-8", errors="replace") or "{}")
@@ -77,15 +77,15 @@ jobs:
           subprocess.run(["git", "config", f"http.{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/.extraheader", f"AUTHORIZATION: basic {auth_b64}"], check=True)
 
           mf = json.loads(urllib.request.urlopen(
-              "https://github.com/Doanduy09/luci-app-doanduy-modem/releases/download/app-manifest/latest.json", timeout=20
+              "https://github.com/captainko/luci-app-immortalwrt-modem/releases/download/app-manifest/latest.json", timeout=20
           ).read().decode("utf-8"))
           ver = (os.environ.get("WANT_VER") or mf.get("version") or "").strip().lstrip("v")
           if ver == (mf.get("version") or "").strip().lstrip("v"):
               sha = (mf.get("source_sha") or "").strip().lower()
           else:
               req = urllib.request.Request(
-                  f"https://api.github.com/repos/Doanduy09/luci-app-doanduy-modem/commits/v{ver}",
-                  headers={"Accept": "application/vnd.github+json", "User-Agent": "duydoan-bump-pin", **({"Authorization": f"Bearer {active_tok}"} if active_tok else {})},
+                  f"https://api.github.com/repos/captainko/luci-app-immortalwrt-modem/commits/v{ver}",
+                  headers={"Accept": "application/vnd.github+json", "User-Agent": "immortalwrt-bump-pin", **({"Authorization": f"Bearer {active_tok}"} if active_tok else {})},
               )
               sha = (json.loads(urllib.request.urlopen(req, timeout=20).read().decode("utf-8")).get("sha") or "").strip().lower()
           assert re.fullmatch(r"[0-9a-f]{40}", sha), f"Invalid source_sha: {sha}"

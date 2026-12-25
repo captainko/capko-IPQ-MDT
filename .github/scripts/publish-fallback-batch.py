@@ -121,7 +121,7 @@ def publish_single_tag(
     env = os.environ.copy()
     env["EXPECTED_PRODUCER_RECEIPT_FILE"] = receipt_file
     env["EXPECTED_RELEASE_TAG"] = expected_tag
-    env["DOANDUY_SKIP_OTA_AND_CLEAN"] = "1"
+    env["IMMORTALWRT_SKIP_OTA_AND_CLEAN"] = "1"
     # Coordinate per-tag upload threads & start pacing so aggregate POST rate stays ~5.5-6.2 req/s (zero GitHub 403 secondary rate limits)
     if active_tag_workers >= 4:
         def_threads, def_interval = "2", "0.64"
@@ -131,8 +131,8 @@ def publish_single_tag(
         def_threads, def_interval = "3", "0.34"
     else:
         def_threads, def_interval = "4", "0.18"
-    env.setdefault("DOANDUY_ASSET_UPLOAD_THREADS", def_threads)
-    env.setdefault("DOANDUY_UPLOAD_INTERVAL", def_interval)
+    env.setdefault("IMMORTALWRT_ASSET_UPLOAD_THREADS", def_threads)
+    env.setdefault("IMMORTALWRT_UPLOAD_INTERVAL", def_interval)
     try:
         rc = subprocess.run([sys.executable, publisher, "--publish-fallback", str(target_dir)], env=env, timeout=1800).returncode
     except subprocess.TimeoutExpired as exc:
@@ -165,7 +165,7 @@ def main() -> int:
         try:
             req = urllib.request.Request(
                 f"https://api.github.com/repos/{repo}",
-                headers={"Authorization": f"Bearer {cur_tok}", "Accept": "application/vnd.github+json", "User-Agent": "duydoan-publish-batch"},
+                headers={"Authorization": f"Bearer {cur_tok}", "Accept": "application/vnd.github+json", "User-Agent": "immortalwrt-publish-batch"},
             )
             with urllib.request.urlopen(req, timeout=15):
                 pass
@@ -176,12 +176,12 @@ def main() -> int:
                 os.environ["GITHUB_TOKEN"] = art_token
         except Exception:
             pass
-    work_root = Path(os.environ.get("DOANDUY_FB_WORK", "/mnt/fb_work"))
+    work_root = Path(os.environ.get("IMMORTALWRT_FB_WORK", "/mnt/fb_work"))
     work_root.mkdir(parents=True, exist_ok=True)
     scripts_dir = Path(__file__).resolve().parent
     publisher = str(scripts_dir / "publish-release.py")
     cleaner = str(scripts_dir / "ci-clean.py")
-    max_workers = min(int(os.environ.get("DOANDUY_PUBLISH_WORKERS", "4")), len(rows))
+    max_workers = min(int(os.environ.get("IMMORTALWRT_PUBLISH_WORKERS", "4")), len(rows))
 
     print(f">> [PARALLEL PUBLISH] Phase A: publishing {len(rows)} release tag(s) across {max_workers} worker(s)...", flush=True)
     succeeded: list[tuple[str, str, str, str, Path]] = []
@@ -208,8 +208,8 @@ def main() -> int:
         env = os.environ.copy()
         env["EXPECTED_PRODUCER_RECEIPT_FILE"] = receipt_file
         env["EXPECTED_RELEASE_TAG"] = expected_tag
-        env["DOANDUY_SKIP_POST_WORKFLOW_CLEAN"] = "1"
-        env.pop("DOANDUY_SKIP_OTA_AND_CLEAN", None)
+        env["IMMORTALWRT_SKIP_POST_WORKFLOW_CLEAN"] = "1"
+        env.pop("IMMORTALWRT_SKIP_OTA_AND_CLEAN", None)
         try:
             rc = subprocess.run([sys.executable, publisher, "--publish-ota-and-clean", str(target_dir)], env=env, timeout=300).returncode
         except subprocess.TimeoutExpired:

@@ -31,7 +31,7 @@ permissions:
 jobs:
   dedup_gate:
     concurrency:
-      group: duydoan-nightly-dedup
+      group: immortalwrt-nightly-dedup
       cancel-in-progress: false
     permissions:
       actions: read
@@ -118,7 +118,7 @@ jobs:
   trial_sync:
     needs: [dedup_gate]
     concurrency:
-      group: duydoan-nightly-sync
+      group: immortalwrt-nightly-sync
       cancel-in-progress: false
     permissions:
       actions: write
@@ -227,7 +227,7 @@ jobs:
 
   build_orchestrate:
     concurrency:
-      group: duydoan-nightly-orchestrator
+      group: immortalwrt-nightly-orchestrator
       cancel-in-progress: false
     permissions:
       actions: write
@@ -287,12 +287,12 @@ jobs:
                   6,
                   {"target": "all", "release": "true"},
                   [
-                      "Duydoan-Master-Passwall-MediaTek-Filogic-All-",
-                      "Duydoan-Master-Passwall-MediaTek-MT7622-",
-                      "Duydoan-Master-Passwall-Qualcommax-IPQ50xx-",
-                      "Duydoan-Master-Passwall-Ramips-MT7621-",
-                      "Duydoan-Master-Passwall-IPQ40xx-",
-                      "Duydoan-Master-Passwall-x86-64-",
+                      "ImmortalWrt-Master-Passwall-MediaTek-Filogic-All-",
+                      "ImmortalWrt-Master-Passwall-MediaTek-MT7622-",
+                      "ImmortalWrt-Master-Passwall-Qualcommax-IPQ50xx-",
+                      "ImmortalWrt-Master-Passwall-Ramips-MT7621-",
+                      "ImmortalWrt-Master-Passwall-IPQ40xx-",
+                      "ImmortalWrt-Master-Passwall-x86-64-",
                   ],
               ),
               (
@@ -301,12 +301,12 @@ jobs:
                   6,
                   {"target": "all", "release": "true"},
                   [
-                      "Duydoan-Master-MediaTek-Filogic-All-",
-                      "Duydoan-Master-MediaTek-MT7622-",
-                      "Duydoan-Master-Qualcommax-IPQ50xx-",
-                      "Duydoan-Master-Ramips-MT7621-",
-                      "Duydoan-Master-IPQ40xx-",
-                      "Duydoan-Master-x86-64-",
+                      "ImmortalWrt-Master-MediaTek-Filogic-All-",
+                      "ImmortalWrt-Master-MediaTek-MT7622-",
+                      "ImmortalWrt-Master-Qualcommax-IPQ50xx-",
+                      "ImmortalWrt-Master-Ramips-MT7621-",
+                      "ImmortalWrt-Master-IPQ40xx-",
+                      "ImmortalWrt-Master-x86-64-",
                   ],
               ),
               (
@@ -315,10 +315,10 @@ jobs:
                   4,
                   {"target": "all", "passwall": "both", "release": "true"},
                   [
-                      "Duydoan-6.12-Filogic-MT7981-HNAT-WED-",
-                      "Duydoan-6.12-Filogic-MT7981-HNAT-WED-Passwall-",
-                      "Duydoan-6.12-Filogic-MT7986-HNAT-WED-",
-                      "Duydoan-6.12-Filogic-MT7986-HNAT-WED-Passwall-",
+                      "ImmortalWrt-6.12-Filogic-MT7981-HNAT-WED-",
+                      "ImmortalWrt-6.12-Filogic-MT7981-HNAT-WED-Passwall-",
+                      "ImmortalWrt-6.12-Filogic-MT7986-HNAT-WED-",
+                      "ImmortalWrt-6.12-Filogic-MT7986-HNAT-WED-Passwall-",
                   ],
               ),
               (
@@ -327,8 +327,8 @@ jobs:
                   2,
                   {"passwall": "both", "release": "true"},
                   [
-                      "Duydoan-Master-Rockchip-ARMv8-All-",
-                      "Duydoan-Master-Passwall-Rockchip-ARMv8-All-",
+                      "ImmortalWrt-Master-Rockchip-ARMv8-All-",
+                      "ImmortalWrt-Master-Passwall-Rockchip-ARMv8-All-",
                   ],
               ),
               (
@@ -337,10 +337,10 @@ jobs:
                   4,
                   {"target": "all", "passwall": "both", "release": "true"},
                   [
-                      "Duydoan-6.12-FullNSS-IPQ60xx-",
-                      "Duydoan-6.12-FullNSS-IPQ60xx-Passwall-",
-                      "Duydoan-6.12-FullNSS-IPQ807x-",
-                      "Duydoan-6.12-FullNSS-IPQ807x-Passwall-",
+                      "ImmortalWrt-6.12-FullNSS-IPQ60xx-",
+                      "ImmortalWrt-6.12-FullNSS-IPQ60xx-Passwall-",
+                      "ImmortalWrt-6.12-FullNSS-IPQ807x-",
+                      "ImmortalWrt-6.12-FullNSS-IPQ807x-Passwall-",
                   ],
               ),
               (
@@ -349,41 +349,41 @@ jobs:
                   4,
                   {"target": "all", "passwall": "both", "release": "true"},
                   [
-                      "Duydoan-WiFi7-QualcommBE-IPQ95xx-",
-                      "Duydoan-WiFi7-QualcommBE-IPQ95xx-Passwall-",
-                      "Duydoan-WiFi7-QualcommBE-IPQ53xx-",
-                      "Duydoan-WiFi7-QualcommBE-IPQ53xx-Passwall-",
+                      "ImmortalWrt-WiFi7-QualcommBE-IPQ95xx-",
+                      "ImmortalWrt-WiFi7-QualcommBE-IPQ95xx-Passwall-",
+                      "ImmortalWrt-WiFi7-QualcommBE-IPQ53xx-",
+                      "ImmortalWrt-WiFi7-QualcommBE-IPQ53xx-Passwall-",
                   ],
               ),
           ]
 
           EXPECTED_RELEASE_GROUPS = [
-              "Duydoan-Master-MediaTek-Filogic-All-",
-              "Duydoan-Master-MediaTek-MT7622-",
-              "Duydoan-Master-Qualcommax-IPQ50xx-",
-              "Duydoan-Master-Ramips-MT7621-",
-              "Duydoan-Master-IPQ40xx-",
-              "Duydoan-Master-x86-64-",
-              "Duydoan-Master-Passwall-MediaTek-Filogic-All-",
-              "Duydoan-Master-Passwall-MediaTek-MT7622-",
-              "Duydoan-Master-Passwall-Qualcommax-IPQ50xx-",
-              "Duydoan-Master-Passwall-Ramips-MT7621-",
-              "Duydoan-Master-Passwall-IPQ40xx-",
-              "Duydoan-Master-Passwall-x86-64-",
-              "Duydoan-Master-Rockchip-ARMv8-All-",
-              "Duydoan-Master-Passwall-Rockchip-ARMv8-All-",
-              "Duydoan-6.12-FullNSS-IPQ60xx-",
-              "Duydoan-6.12-FullNSS-IPQ60xx-Passwall-",
-              "Duydoan-6.12-FullNSS-IPQ807x-",
-              "Duydoan-6.12-FullNSS-IPQ807x-Passwall-",
-              "Duydoan-6.12-Filogic-MT7981-HNAT-WED-",
-              "Duydoan-6.12-Filogic-MT7981-HNAT-WED-Passwall-",
-              "Duydoan-6.12-Filogic-MT7986-HNAT-WED-",
-              "Duydoan-6.12-Filogic-MT7986-HNAT-WED-Passwall-",
-              "Duydoan-WiFi7-QualcommBE-IPQ95xx-",
-              "Duydoan-WiFi7-QualcommBE-IPQ95xx-Passwall-",
-              "Duydoan-WiFi7-QualcommBE-IPQ53xx-",
-              "Duydoan-WiFi7-QualcommBE-IPQ53xx-Passwall-",
+              "ImmortalWrt-Master-MediaTek-Filogic-All-",
+              "ImmortalWrt-Master-MediaTek-MT7622-",
+              "ImmortalWrt-Master-Qualcommax-IPQ50xx-",
+              "ImmortalWrt-Master-Ramips-MT7621-",
+              "ImmortalWrt-Master-IPQ40xx-",
+              "ImmortalWrt-Master-x86-64-",
+              "ImmortalWrt-Master-Passwall-MediaTek-Filogic-All-",
+              "ImmortalWrt-Master-Passwall-MediaTek-MT7622-",
+              "ImmortalWrt-Master-Passwall-Qualcommax-IPQ50xx-",
+              "ImmortalWrt-Master-Passwall-Ramips-MT7621-",
+              "ImmortalWrt-Master-Passwall-IPQ40xx-",
+              "ImmortalWrt-Master-Passwall-x86-64-",
+              "ImmortalWrt-Master-Rockchip-ARMv8-All-",
+              "ImmortalWrt-Master-Passwall-Rockchip-ARMv8-All-",
+              "ImmortalWrt-6.12-FullNSS-IPQ60xx-",
+              "ImmortalWrt-6.12-FullNSS-IPQ60xx-Passwall-",
+              "ImmortalWrt-6.12-FullNSS-IPQ807x-",
+              "ImmortalWrt-6.12-FullNSS-IPQ807x-Passwall-",
+              "ImmortalWrt-6.12-Filogic-MT7981-HNAT-WED-",
+              "ImmortalWrt-6.12-Filogic-MT7981-HNAT-WED-Passwall-",
+              "ImmortalWrt-6.12-Filogic-MT7986-HNAT-WED-",
+              "ImmortalWrt-6.12-Filogic-MT7986-HNAT-WED-Passwall-",
+              "ImmortalWrt-WiFi7-QualcommBE-IPQ95xx-",
+              "ImmortalWrt-WiFi7-QualcommBE-IPQ95xx-Passwall-",
+              "ImmortalWrt-WiFi7-QualcommBE-IPQ53xx-",
+              "ImmortalWrt-WiFi7-QualcommBE-IPQ53xx-Passwall-",
           ]
           GENERATED_TAG_RE = re.compile(r"(.+-)\d{4}\.\d{2}\.\d{2}-\d{4}-r(\d+)-a(\d+)$")
           SHA40_RE = re.compile(r"^[0-9a-f]{40}$")

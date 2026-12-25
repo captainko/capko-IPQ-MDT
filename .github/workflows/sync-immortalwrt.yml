@@ -100,8 +100,8 @@ jobs:
           TRIAL_CONFIG="${{ matrix.trial_config }}"
           TRIAL_PROFILE="${{ matrix.trial_profile }}"
 
-          git config user.name "Doanduy09-Bot"
-          git config user.email "doanduy09@gmail.com"
+          git config user.name "captainko-bot"
+          git config user.email "captainko@gmail.com"
           git config pull.rebase false
           git checkout -B "$BRANCH" "origin/$BRANCH"
           PRE_MERGE_SHA=$(git rev-parse HEAD)
@@ -232,7 +232,7 @@ jobs:
               )
             fi
 
-            git merge --no-commit --no-ff "upstream/$UP_REF" || echo ">> Bảo lưu cấu hình Doanduy khi hợp nhất $UP_REF..."
+            git merge --no-commit --no-ff "upstream/$UP_REF" || echo ">> Bảo lưu cấu hình ImmortalWrt khi hợp nhất $UP_REF..."
             if [ ! -f "$(git rev-parse --git-path MERGE_HEAD)" ]; then
               write_meta "failed" "$PRE_MERGE_SHA" "$UPSTREAM_SHA" "merge_init_failed"
               send_tg "⚠️ <b>[Trial Update THẤT BẠI]</b> Nhánh <code>$BRANCH</code> không khởi tạo được merge -> <b>Giữ nguyên mặc định GitHub</b>."
@@ -256,8 +256,8 @@ jobs:
               files/etc/uci-defaults/30_luci-theme-argon \
               package/base-files/files/usr/bin/modem_autodial.sh \
               package/base-files/files/usr/bin/logall \
-              package/base-files/files/lib/netifd/proto/duydoan5g.sh \
-              package/base-files/files/www/luci-static/resources/protocol/duydoan5g.js 2>/dev/null || true
+              package/base-files/files/lib/netifd/proto/immortalwrt5g.sh \
+              package/base-files/files/www/luci-static/resources/protocol/immortalwrt5g.js 2>/dev/null || true
 
             # Accept upstream include/{image.mk,kernel-defaults.mk,target.mk} on conflict; ci-prepare.sh reapplies required build hooks
             for inc_mk in include/image.mk include/kernel-defaults.mk include/target.mk; do
@@ -337,7 +337,7 @@ jobs:
               [ -L "$link" ] && unlink "$link"
             done
             rm -f tmp/.packageinfo tmp/.config-package.in
-            [ -f package/luci-app-doanduy-modem/Makefile ]
+            [ -f package/luci-app-immortalwrt-modem/Makefile ]
             for cfg in *.config; do
               [ -f "$cfg" ] || continue
               case "$cfg" in
@@ -351,12 +351,12 @@ jobs:
               esac
               rm -f .config .config.old
               cp "$cfg" .config
-              echo "CONFIG_PACKAGE_luci-app-doanduy-modem=y" >> .config
+              echo "CONFIG_PACKAGE_luci-app-immortalwrt-modem=y" >> .config
               bash .github/scripts/inject-common-kmods.sh .config --skip-flash-guard
               make defconfig >/tmp/defconfig_trial.log 2>&1
               bash .github/scripts/inject-common-kmods.sh .config --check --stack "$cfg_stack"
               grep -q '^CONFIG_TARGET_.*=y$' .config
-              grep -q '^CONFIG_PACKAGE_luci-app-doanduy-modem=y$' .config
+              grep -q '^CONFIG_PACKAGE_luci-app-immortalwrt-modem=y$' .config
             done
           ) || trial_ok=0
           cleanup_trial
@@ -535,7 +535,7 @@ jobs:
 
           cp "${{ matrix.trial_config }}" .config
           echo "CONFIG_CCACHE=y" >> .config
-          echo "CONFIG_PACKAGE_luci-app-doanduy-modem=y" >> .config
+          echo "CONFIG_PACKAGE_luci-app-immortalwrt-modem=y" >> .config
           echo "CONFIG_PACKAGE_default-settings=y" >> .config
           echo "# CONFIG_PACKAGE_default-settings-chn is not set" >> .config
           if [ "${{ matrix.branch }}" = "master-passwall" ] || [ "${{ matrix.branch }}" = "rockchip" ]; then
@@ -603,7 +603,7 @@ jobs:
           [ "${{ matrix.branch }}" = "rockchip" ] && trial_stack="rockchip"
           bash .github/scripts/inject-common-kmods.sh .config --check --stack "$trial_stack"
           grep -qE "^CONFIG_TARGET_DEVICE_.*_DEVICE_${PROF}=y$" .config
-          grep -q '^CONFIG_PACKAGE_luci-app-doanduy-modem=y$' .config
+          grep -q '^CONFIG_PACKAGE_luci-app-immortalwrt-modem=y$' .config
           if grep -q '^CONFIG_USE_LLVM_BUILD=y$' .config; then
             echo "::error::LLVM build-from-source unexpectedly enabled in trial compile!" >&2
             exit 1
@@ -623,7 +623,7 @@ jobs:
           CCACHE_MAXSIZE: 600M
           CCACHE_COMPRESS: 1
           CMAKE_POLICY_VERSION_MINIMUM: "3.5"
-          DOANDUY_CI_PRUNE_HOST_BUILD: "1"
+          IMMORTALWRT_CI_PRUNE_HOST_BUILD: "1"
         run: |
           set -euo pipefail
           ccache -M "$CCACHE_MAXSIZE" || true

@@ -1,5 +1,5 @@
 name: "Báo lỗi ROM / Nạp Firmware (Bug / Brick Report)"
-description: Báo lỗi boot, Wi-Fi, mạng, hoặc nạp sai ảnh trên Duydoan-IPQ-MDT
+description: Báo lỗi boot, Wi-Fi, mạng, hoặc nạp sai ảnh trên capko-IPQ-MDT
 title: "[Bug] <Model>: <Mô tả ngắn>"
 labels: ["bug"]
 body:
@@ -27,7 +27,7 @@ body:
     id: release_tag
     attributes:
       label: Release Tag & Tên File Firmware đã nạp
-      placeholder: "Ví dụ: Duydoan-6.12-Filogic-MT7981-... / ...-viettel_nr3053-squashfs-sysupgrade.itb"
+      placeholder: "Ví dụ: ImmortalWrt-6.12-Filogic-MT7981-... / ...-viettel_nr3053-squashfs-sysupgrade.itb"
     validations:
       required: true
   - type: dropdown

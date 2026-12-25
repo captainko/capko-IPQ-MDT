@@ -36,7 +36,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     concurrency:
-      group: duydoan-release-mutation
+      group: immortalwrt-release-mutation
       cancel-in-progress: false
     permissions:
       contents: write
@@ -85,8 +85,8 @@ jobs:
                       break
               return re.sub(r"-(?:squashfs-)?(?:sysupgrade|combined-efi|combined|factory|initramfs(?:-kernel)?)$", "", s, flags=re.I)
 
-          repo = "Doanduy09/Duydoan-LuCI-Catalog"
-          headers = {"Accept": "application/vnd.github+json", "User-Agent": "Duydoan-Portal"}
+          repo = "captainko/ImmortalWrt-LuCI-Catalog"
+          headers = {"Accept": "application/vnd.github+json", "User-Agent": "ImmortalWrt-Portal"}
           gh_tok = os.environ.get("GH_TOKEN", "").strip()
           if gh_tok:
               headers["Authorization"] = f"Bearer {gh_tok}"
@@ -98,7 +98,7 @@ jobs:
           for a in assets:
               if a.get("name", "").lower().endswith(".evidence.json"):
                   try:
-                      ev_req = urllib.request.Request(a["browser_download_url"], headers={"User-Agent": "Duydoan-Portal"})
+                      ev_req = urllib.request.Request(a["browser_download_url"], headers={"User-Agent": "ImmortalWrt-Portal"})
                       ev = json.loads(urllib.request.urlopen(ev_req, timeout=15).read().decode("utf-8"))
                       evidence[build_stem(a["name"])] = {
                           "requested": ev.get("requested") or [],
@@ -179,8 +179,8 @@ jobs:
                       break
               return re.sub(r"-(?:squashfs-)?(?:sysupgrade|combined-efi|combined|factory|initramfs(?:-kernel)?)$", "", s, flags=re.I)
 
-          repo = "Doanduy09/Duydoan-LuCI-Catalog"
-          headers = {"Accept": "application/vnd.github+json", "User-Agent": "Duydoan-Portal"}
+          repo = "captainko/ImmortalWrt-LuCI-Catalog"
+          headers = {"Accept": "application/vnd.github+json", "User-Agent": "ImmortalWrt-Portal"}
           gh_tok = os.environ.get("GH_TOKEN", "").strip()
           if gh_tok:
               headers["Authorization"] = f"Bearer {gh_tok}"
@@ -192,7 +192,7 @@ jobs:
           for a in assets:
               if a.get("name", "").lower().endswith(".evidence.json"):
                   try:
-                      ev_req = urllib.request.Request(a["browser_download_url"], headers={"User-Agent": "Duydoan-Portal"})
+                      ev_req = urllib.request.Request(a["browser_download_url"], headers={"User-Agent": "ImmortalWrt-Portal"})
                       ev = json.loads(urllib.request.urlopen(ev_req, timeout=15).read().decode("utf-8"))
                       evidence[build_stem(a["name"])] = {
                           "requested": ev.get("requested") or [],

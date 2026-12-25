@@ -1,8 +1,8 @@
-# Duydoan ImmortalWrt & Wi-Fi 7 Firmware Suite (`25.12` Kernel 6.12 Full-NSS / HNAT-WED • `SNAPSHOT` & `QualcommBE` Kernel 6.18)
+# ImmortalWrt & Wi-Fi 7 Firmware Suite (`25.12` Kernel 6.12 Full-NSS / HNAT-WED • `SNAPSHOT` & `QualcommBE` Kernel 6.18)
 
 ## Tìm ROM và tùy chỉnh LuCI · Firmware and LuCI
 
-**[Firmware Finder](https://doanduy09.github.io/Duydoan-IPQ-MDT/)** · **[LuCI Customizer](https://doanduy09.github.io/Duydoan-IPQ-MDT/luci-builder/)** · [Danh mục trực tiếp / Live index](https://doanduy09.github.io/Duydoan-IPQ-MDT/data/devices.json)
+**[Firmware Finder](https://captainko.github.io/capko-IPQ-MDT/)** · **[LuCI Customizer](https://captainko.github.io/capko-IPQ-MDT/luci-builder/)** · [Danh mục trực tiếp / Live index](https://captainko.github.io/capko-IPQ-MDT/data/devices.json)
 
 Ngày 24/12/2026, Finder có **687 hồ sơ thiết bị đã phát hành trong 26 nhóm ROM**. Một model có thể có nhiều cấu hình phân vùng. Xem số liệu cập nhật ngay trên Finder.
 
@@ -17,11 +17,11 @@ Choose **EN** on either page. Find your exact hardware revision and U-Boot parti
 Open **Customize LuCI** from the matching profile. Choose a firmware branch where available, select packages and review the optional LAN IP and hostname. **Build ROM** uses the relay by default or GitHub Actions directly with a saved token. Package sizes are estimates. History can include several branches. Verify the build details and SHA-256 before flashing. For Viettel vAP-120WD, prefer the standard build due to its 128 MB of RAM.
 
 > - Chỉ cần gõ tên thiết bị (VD: `AX3000T`, `NR3053`, `32X6`, `TUF-AX6000`, `BE7000`, `Flint 3`, `AX6600`, `Cudy P5`, `Chateau 5G`, `E8450`, `MX5500`, `WG3526`, `R4S`, `R619AC`, `x86`) để hiện **tất cả phiên bản Thuần / PassWall 2, Kernel 6.12 / 6.18, toàn bộ tệp `sysupgrade` / `factory` / `initramfs` và mã `SHA-256`**.
-> - Truy cập nhanh trên GitHub: **[📌 Mục Lục 26 Nhóm ROM](https://github.com/Doanduy09/Duydoan-IPQ-MDT/releases/tag/ota-manifest)** · **[📦 Tất Cả Releases](https://github.com/Doanduy09/Duydoan-IPQ-MDT/releases)** · **[⚙️ GitHub Actions (3 Tầng Gọn Gàng)](https://github.com/Doanduy09/Duydoan-IPQ-MDT/actions)**
+> - Truy cập nhanh trên GitHub: **[📌 Mục Lục 26 Nhóm ROM](https://github.com/captainko/capko-IPQ-MDT/releases/tag/ota-manifest)** · **[📦 Tất Cả Releases](https://github.com/captainko/capko-IPQ-MDT/releases)** · **[⚙️ GitHub Actions (3 Tầng Gọn Gàng)](https://github.com/captainko/capko-IPQ-MDT/actions)**
 
-Hệ thống biên dịch tự động Multi-Target cho **708 hồ sơ cấu hình** (số hồ sơ có tệp tải thay đổi theo từng đợt phát hành): **Qualcomm Wi-Fi 7 IPQ95xx / IPQ53xx (Xiaomi BE7000/BE7000 Pro/BE10000/BE10000 Pro/BE6500, GL.iNet Flint 3 GL-BE9300 & GL-BE6500, JDCloud BE6500/ER2, Askey SBE1V1K, Linksys LN6001, 8devices Kiwi-DVK)**, **Qualcomm IPQ60xx / IPQ807x Full-NSS 12.5 (84 router: MikroTik Chateau 5G R17 AX, ASUS RT-AX89X B1/B2, Netgear Orbi RBK850/750/350, JDC AX6600, Xiaomi AX3600/AX9000...)**, **Qualcomm IPQ50xx (33 router: Cudy P5 5G, Xiaomi CR8806/8808/8809/Redmi AX3000, Linksys MX2000/MX5500/MX6200/MR2000/MR5500/SPNMX56, GL-B3000/X2000, Xiaomi AX6000/Redmi AX5400)**, **Qualcomm IPQ40xx (76 router: Linksys WHW/MR/EA, ZTE MF28x, GL.iNet B1300/S1300, Orbi RBK50/40, P&W R619AC)**, **MediaTek Filogic (227 hồ sơ MT7981 / MT7986 / MT7987 / MT7988: ZX7981PD/PG, FZS 5GCPE-P3, CMCC XR30, OpenWrt One...)**, **MediaTek MT7622 (26 router: Linksys E8450 / Belkin RT3200, Ruijie/Reyee AX3200, Redmi AX6S, BPi-R64, UniFi 6 LR)**, **Ramips MT7621 (141 router: ZBT-WG3526/WG1602/WG1608, MoFi 5500 5G, ASUS 4G-AX56, H3C TX180x, Xiaomi 3G/3 Pro, Zyxel NR7101, Viettel vAP-120WD...)**, **Rockchip ARMv8 (71 bo mạch)** và **x86-64 (1)**, tích hợp sẵn trình quay số 5G, Auto-Mesh Đa Chip & Nhà Thông Minh `luci-app-doanduy-modem`, BCP38, ZRAM, Ramoops/Pstore, LuCI Argon Tiếng Việt và nhận diện đồng nhất `DOANDUY`.
+Hệ thống biên dịch tự động Multi-Target cho **708 hồ sơ cấu hình** (số hồ sơ có tệp tải thay đổi theo từng đợt phát hành): **Qualcomm Wi-Fi 7 IPQ95xx / IPQ53xx (Xiaomi BE7000/BE7000 Pro/BE10000/BE10000 Pro/BE6500, GL.iNet Flint 3 GL-BE9300 & GL-BE6500, JDCloud BE6500/ER2, Askey SBE1V1K, Linksys LN6001, 8devices Kiwi-DVK)**, **Qualcomm IPQ60xx / IPQ807x Full-NSS 12.5 (84 router: MikroTik Chateau 5G R17 AX, ASUS RT-AX89X B1/B2, Netgear Orbi RBK850/750/350, JDC AX6600, Xiaomi AX3600/AX9000...)**, **Qualcomm IPQ50xx (33 router: Cudy P5 5G, Xiaomi CR8806/8808/8809/Redmi AX3000, Linksys MX2000/MX5500/MX6200/MR2000/MR5500/SPNMX56, GL-B3000/X2000, Xiaomi AX6000/Redmi AX5400)**, **Qualcomm IPQ40xx (76 router: Linksys WHW/MR/EA, ZTE MF28x, GL.iNet B1300/S1300, Orbi RBK50/40, P&W R619AC)**, **MediaTek Filogic (227 hồ sơ MT7981 / MT7986 / MT7987 / MT7988: ZX7981PD/PG, FZS 5GCPE-P3, CMCC XR30, OpenWrt One...)**, **MediaTek MT7622 (26 router: Linksys E8450 / Belkin RT3200, Ruijie/Reyee AX3200, Redmi AX6S, BPi-R64, UniFi 6 LR)**, **Ramips MT7621 (141 router: ZBT-WG3526/WG1602/WG1608, MoFi 5500 5G, ASUS 4G-AX56, H3C TX180x, Xiaomi 3G/3 Pro, Zyxel NR7101, Viettel vAP-120WD...)**, **Rockchip ARMv8 (71 bo mạch)** và **x86-64 (1)**, tích hợp sẵn trình quay số 5G, Auto-Mesh Đa Chip & Nhà Thông Minh `luci-app-immortalwrt-modem`, BCP38, ZRAM, Ramoops/Pstore, LuCI Argon Tiếng Việt và nhận diện đồng nhất `IMMORTALWRT`.
 
-## Build thử trình quay số DoanDuy
+## Build thử trình quay số ImmortalWrt
 
 Các build tự động dùng commit modem đã ghim trong `scripts/ci-prepare.sh`.
 Để kiểm tra phiên bản modem mới trên một đích ROM, chạy workflow thủ công với
@@ -37,7 +37,7 @@ gói đã dùng để build.
 
 ## 🗂️ Bảng Ánh Xạ 6 Nhánh Chiến Lược ↔ 14 Workflows GitHub Actions (3 Tầng Gọn Gàng)
 
-> **Kiến trúc Single Orchestrator (chống trùng lịch & vượt trần 20 job):** GitHub Actions [`.github/workflows/nightly-orchestrator.yml`](.github/workflows/nightly-orchestrator.yml) chạy tự động hằng đêm lúc **`23:37 ICT`** (`37 16 * * *` UTC) đóng gói tối đa **18/20 job song song** + **Trial-Before-Push** (chỉ đẩy cập nhật nhánh sau khi biên dịch thử thành công), kèm [`Auto-Clean.yml`](.github/workflows/Auto-Clean.yml) giữ **2 bản mới nhất mỗi nhóm** (1 bản hiện tại + 1 bản `⏪ [Rollback]`) và tự động cập nhật **[Công Cụ Tìm Kiếm Thiết Bị](https://doanduy09.github.io/Duydoan-IPQ-MDT/)**.
+> **Kiến trúc Single Orchestrator (chống trùng lịch & vượt trần 20 job):** GitHub Actions [`.github/workflows/nightly-orchestrator.yml`](.github/workflows/nightly-orchestrator.yml) chạy tự động hằng đêm lúc **`23:37 ICT`** (`37 16 * * *` UTC) đóng gói tối đa **18/20 job song song** + **Trial-Before-Push** (chỉ đẩy cập nhật nhánh sau khi biên dịch thử thành công), kèm [`Auto-Clean.yml`](.github/workflows/Auto-Clean.yml) giữ **2 bản mới nhất mỗi nhóm** (1 bản hiện tại + 1 bản `⏪ [Rollback]`) và tự động cập nhật **[Công Cụ Tìm Kiếm Thiết Bị](https://captainko.github.io/capko-IPQ-MDT/)**.
 
 | Tầng | STT | Nhánh Nguồn | Nền Tảng & Kernel | Tăng Tốc Phần Cứng | Dòng Máy Build / Chức Năng | PassWall | Kịch Bản GitHub Actions |
 | :-: | :-: | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -53,7 +53,7 @@ gói đã dùng để build.
 | **2 · System** | **04** | `master` | GitHub Pages Portal | Firmware Finder và LuCI Customizer | Tổng hợp `devices.json` từ 26 Release mới nhất & cập nhật mục lục `ota-manifest` | — | `[2-System] 04 - Firmware Finder & Device Portal (GitHub Pages)` |
 | **2 · System** | **05** | `master` | Drift Watch (Chủ Nhật) | Security Audit | Theo dõi cập nhật bảo mật/upstream trên nhánh `25.12` / `LEDE` | — | `[2-System] 05 - Security & Upstream Drift Watch (25.12 / LEDE)` |
 | **3 · Utility** | **01** | `master` | Fallback Publisher | Xuất bản bù | Tự động phát hành các artifact `release-fallback-*` chưa xuất bản | — | `[3-Utility] 01 - Publish Pending Fallback Releases` |
-| **3 · Utility** | **02** | `master` | Modem Pin Sync | 6 Branches | Đồng bộ commit `luci-app-doanduy-modem` lên cả 6 nhánh | — | `[3-Utility] 02 - Bump Embedded Modem Suite Pin (6 Branches)` |
+| **3 · Utility** | **02** | `master` | Modem Pin Sync | 6 Branches | Đồng bộ commit `luci-app-immortalwrt-modem` lên cả 6 nhánh | — | `[3-Utility] 02 - Bump Embedded Modem Suite Pin (6 Branches)` |
 | **3 · Utility** | **03** | `master` | Issue Triage | Flash Safety Hint | Tự động phân loại chip và nhắc cảnh báo nạp ROM an toàn trên Issues | — | `[3-Utility] 03 - Auto-Triage Issue & Flash Safety Hint` |
 
 > **Lưu ý thiết bị Viettel, Xiaomi MT7621 & P&W R619AC (`ipq40xx`):**
@@ -63,7 +63,7 @@ gói đã dùng để build.
 > - **Viettel vAP-120WD** (`MT7621AT`, `128MB RAM / 128MB NAND`): có trên `master` (`ramips-mt7621`, **Không PassWall** để tránh OOM trên RAM 128MB).
 > - **Zbtlink ZBT-WG3526 (`16M` & `32M`, `MT7621AT`, `512MB RAM`, khe Mini-PCIe + SIM 4G/5G)**: cả 2 biến thể `zbtlink_zbt-wg3526-16m` (`16MB SPI-NOR`, tối ưu gọn gói giữ `>1.2 MiB` overlay) và `zbtlink_zbt-wg3526-32m` (`32MB SPI-NOR`) đều có trên `master` (`ramips-mt7621`, **Không PassWall**).
 > - **Xiaomi Mi Router 3G** (`256MB RAM / 128MB NAND`) & **Xiaomi Mi Router 3 Pro** (`512MB RAM / 256MB NAND`): có trên cả `master` (`[Không PassWall]`) và `master-passwall` (`[Có PassWall 2]`).
-> - **Ma trận phân loại thiết bị Viettel & Xiaomi MT7621 (nhóm build trực tiếp vs ONT/Mesh chạy Bridge Mode):** xem [`docs/VIETTEL_AND_XIAOMI_DEVICES.md`](docs/VIETTEL_AND_XIAOMI_DEVICES.md) và kho tra cứu chuyên sâu [`Doanduy09/viettel-router-hub`](https://github.com/Doanduy09/viettel-router-hub).
+> - **Ma trận phân loại thiết bị Viettel & Xiaomi MT7621 (nhóm build trực tiếp vs ONT/Mesh chạy Bridge Mode):** xem [`docs/VIETTEL_AND_XIAOMI_DEVICES.md`](docs/VIETTEL_AND_XIAOMI_DEVICES.md) và kho tra cứu chuyên sâu [`captainko/viettel-router-hub`](https://github.com/captainko/viettel-router-hub).
 
 > **Lưu ý kỹ thuật:** Bộ driver Qualcomm NSS 12.5 hiện mới nhất trên thế giới là **Kernel 6.12 (`qualcomm-nss-25.12`)**, chưa có bản port cho Kernel 6.18. Trong khi đó MediaTek Filogic có đầy đủ **HNAT + WED** trên cả `filogic-wed-25.12` (`mt_wifi` đóng) lẫn `master` Kernel 6.18 (`mt76` + PPE HNAT mở, sẵn sàng cho Wi-Fi 7).
 
@@ -95,21 +95,21 @@ gói đã dùng để build.
 ## ⚠️ Quy Tắc Flash An Toàn
 1. **Không tích *Keep settings*** khi chuyển giữa bản **Full-NSS** ↔ **Không NSS**, giữa **`mt_wifi`** ↔ **`mt76`**, hoặc giữa các thế hệ Kernel (`6.12` ↔ `6.18`).
 2. Kiểm tra mã toàn vẹn **`sha256sums`** kèm trong Release trước khi nạp firmware.
-3. Tên file chuẩn hóa sẵn theo cấu trúc: `Doanduy-<PhiênBản>-<PassWall|NoPassWall>-<target>-<model>-<sysupgrade|factory>.<bin|itb|ubi|img.gz>`.
+3. Tên file chuẩn hóa sẵn theo cấu trúc: `ImmortalWrt-<PhiênBản>-<PassWall|NoPassWall>-<target>-<model>-<sysupgrade|factory>.<bin|itb|ubi|img.gz>`.
 
 ## LuCI Builder và lịch sử ROM
 
-- [Builder](https://doanduy09.github.io/Duydoan-IPQ-MDT/luci-builder/) lưu danh sách gói theo thiết bị và nhánh trên trình duyệt. Kiểm tra các cảnh báo về DNS, SMB và proxy trước khi gửi.
+- [Builder](https://captainko.github.io/capko-IPQ-MDT/luci-builder/) lưu danh sách gói theo thiết bị và nhánh trên trình duyệt. Kiểm tra các cảnh báo về DNS, SMB và proxy trước khi gửi.
 - Dung lượng dự kiến cộng kích thước sysupgrade Thuần với ước tính các gói. Phụ thuộc và độ nén có thể làm kết quả thay đổi. Giới hạn tham khảo lấy từ IMAGE_SIZE khai báo trực tiếp trong tệp .mk của Master tại 0c96fc38548. Khi thiếu dữ liệu, hãy kiểm tra tài liệu đúng phiên bản máy.
 - ROM tùy chỉnh là bản thử nghiệm và được công khai. Issue của chủ kho cũng công khai IP và hostname nếu điền. Tránh đưa thông tin nhạy cảm vào bản build. Chỉ mục Catalog mới chỉ ghi cờ tùy chỉnh mạng. Dữ liệu cũ có thể thiếu nhánh hoặc mã lần chạy.
-- [Trạng thái](https://doanduy09.github.io/Duydoan-IPQ-MDT/luci-builder/status.html) kiểm tra kết nối ngay trên trình duyệt. Nếu relay lỗi, kiểm tra GitHub Actions trước khi dùng CLI hoặc token để tránh gửi trùng. Đường dự phòng vẫn cần GitHub Actions.
+- [Trạng thái](https://captainko.github.io/capko-IPQ-MDT/luci-builder/status.html) kiểm tra kết nối ngay trên trình duyệt. Nếu relay lỗi, kiểm tra GitHub Actions trước khi dùng CLI hoặc token để tránh gửi trùng. Đường dự phòng vẫn cần GitHub Actions.
 - Nhãn Stable cần tiêu đề phát hành bắt đầu bằng [Stable] và không phải bản phát hành thử. Hardware Verified cần báo cáo thử thực tế gắn với SHA-256 của tệp. Luôn đối chiếu mã băm và đúng bố cục phân vùng trước khi nạp.
 
 ## Chọn trình quản lý modem
 
-Trong [LuCI Builder](https://doanduy09.github.io/Duydoan-IPQ-MDT/luci-builder/), chọn thiết bị, nhánh và trình quản lý. DoanDuy giữ đường build nhanh hiện tại. Chọn QModem Next hoặc không cài trình quản lý sẽ chuyển sang [MDT modem selection](https://github.com/Doanduy09/Duydoan-IPQ-MDT/actions/workflows/modem-source.yml). Có thể chọn build từ mã nguồn cho DoanDuy.
+Trong [LuCI Builder](https://captainko.github.io/capko-IPQ-MDT/luci-builder/), chọn thiết bị, nhánh và trình quản lý. ImmortalWrt giữ đường build nhanh hiện tại. Chọn QModem Next hoặc không cài trình quản lý sẽ chuyển sang [MDT modem selection](https://github.com/captainko/capko-IPQ-MDT/actions/workflows/modem-source.yml). Có thể chọn build từ mã nguồn cho ImmortalWrt.
 
 - Dùng tài khoản có quyền chạy workflow trên master. Sao chép lệnh GitHub CLI trong Builder hoặc nhập đúng các trường vào Run workflow. Chạy `defconfig_only` trước để kiểm tra lựa chọn gói và giới hạn flash. Chọn `build` để biên dịch một thiết bị. Tải tệp kèm SHA256SUMS, manifest và build.json tại Artifacts trong 3 ngày. Không tự phát hành hay cập nhật OTA.
 - Phiên bản mã nguồn được cố định theo 6 nhánh trong [modem_source.py](.github/scripts/modem_source.py). Chỉ các target master có tùy chọn master-passwall. Gói, IP LAN và hostname của ImageBuilder không áp dụng cho workflow này.
 - QModem Next thử nghiệm, [giấy phép giới hạn sử dụng thương mại](https://github.com/FUjr/QModem/blob/cf4185da37e4b4c55d91508b359baaccb0ed8a86/LICENSE). Chế độ auto chọn NSS RAWIP trên IPQ807x, Vendor USB trên IPQ60xx jdcloud_re-cs-02 và Generic cho thiết bị còn lại. NSS có thể bị từ chối nếu profile bắt buộc driver khác. Hãy kiểm tra cả cổng vật lý và modem. Cấu hình đạt chưa chứng minh khả năng kết nối hoặc tốc độ.
-- Hai lựa chọn ngoài DoanDuy không có bộ Mesh, OTA, Multi-WAN và kiểm soát truy cập đi kèm gói DoanDuy. Chế độ none vẫn có thể chứa driver và công cụ mạng nền.
+- Hai lựa chọn ngoài ImmortalWrt không có bộ Mesh, OTA, Multi-WAN và kiểm soát truy cập đi kèm gói ImmortalWrt. Chế độ none vẫn có thể chứa driver và công cụ mạng nền.

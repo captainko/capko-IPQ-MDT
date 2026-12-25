@@ -1,28 +1,28 @@
 #!/usr/bin/env bash
 # [VERIFIED-GOLDEN: ci-prepare-v5-26groups-initramfs-guard | 2026-12-19 | DO NOT MODIFY UNLESS TARGETED]
-# Unified Pre-Build Preparation, 5G Package Embedding & NAND Partition Gate (Duydoan-IPQ-MDT)
+# Unified Pre-Build Preparation, 5G Package Embedding & NAND Partition Gate (capko-IPQ-MDT)
 set -euo pipefail
 
 echo "=========================================================="
-echo ">> [1/4] Embedding DoanDuy Modem Suite & atinout..."
+echo ">> [1/4] Embedding ImmortalWrt Modem Suite & atinout..."
 echo "=========================================================="
-# 1. Embed DoanDuy Modem, Auto-Mesh & SmartHome Suite directly into package/
+# 1. Embed ImmortalWrt Modem, Auto-Mesh & SmartHome Suite directly into package/
 DEFAULT_MODEM_SHA="aea074b4b3f49279955d0313b7f05826d5dc17cc"
 DEFAULT_MODEM_VERSION="2.9.0-r223"
-modem_sha="${DOANDUY_MODEM_REVISION:-$DEFAULT_MODEM_SHA}"
+modem_sha="${IMMORTALWRT_MODEM_REVISION:-$DEFAULT_MODEM_SHA}"
 if [[ ! "$modem_sha" =~ ^[0-9a-f]{40}$ ]]; then
-    echo "::error::DoanDuy modem revision must be a full lowercase Git SHA" >&2
+    echo "::error::ImmortalWrt modem revision must be a full lowercase Git SHA" >&2
     exit 1
 fi
 modem_tmp="$(mktemp -d)"
 trap 'rm -rf "$modem_tmp"' EXIT
-rm -rf package/luci-app-doanduy-modem
+rm -rf package/luci-app-immortalwrt-modem
 git init -q "$modem_tmp"
-git -C "$modem_tmp" fetch -q --depth 1 https://github.com/Doanduy09/luci-app-doanduy-modem.git "$modem_sha"
+git -C "$modem_tmp" fetch -q --depth 1 https://github.com/captainko/luci-app-immortalwrt-modem.git "$modem_sha"
 git -C "$modem_tmp" checkout -q --detach FETCH_HEAD
-echo ">> DoanDuy modem source: $modem_sha"
-cp -r "$modem_tmp/luci-app-doanduy-modem" package/
-modem_makefile=package/luci-app-doanduy-modem/Makefile
+echo ">> ImmortalWrt modem source: $modem_sha"
+cp -r "$modem_tmp/luci-app-immortalwrt-modem" package/
+modem_makefile=package/luci-app-immortalwrt-modem/Makefile
 modem_version=$(sed -n 's/^PKG_VERSION[[:space:]]*:=[[:space:]]*//p' "$modem_makefile")
 modem_release=$(sed -n 's/^PKG_RELEASE[[:space:]]*:=[[:space:]]*//p' "$modem_makefile")
 if [[ ! "$modem_version" =~ ^[0-9]+(\.[0-9]+)+$ || ! "$modem_release" =~ ^[0-9]+$ ]]; then
@@ -122,7 +122,7 @@ IOSM_EOF
   echo "  [FIXED] Restored missing KernelPackage/iosm definition in $NETDEV_MK."
 fi
 
-# Purge any legacy /etc/init.d/all or all.enc (replaced 100% by duydoan5g dialer + auto_mesh)
+# Purge any legacy /etc/init.d/all or all.enc (replaced 100% by immortalwrt5g dialer + auto_mesh)
 rm -f package/base-files/files/etc/init.d/all package/base-files/files/etc/init.d/all.enc \
       files/etc/init.d/all files/etc/init.d/all.enc \
       package/base-files/files/etc/uci-defaults/99-qmodem-pcie files/etc/uci-defaults/99-qmodem-pcie 2>/dev/null || true
@@ -142,23 +142,23 @@ if os.path.isfile(tmk):
             f.write(ts_new)
         print("  [FIXED] Replaced default-settings-chn with default-settings in include/target.mk.")
 
-# 4b. include/image.mk: prune host/hostpkg/toolchain build_dir before multi-profile image assembly when DOANDUY_CI_PRUNE_HOST_BUILD=1
+# 4b. include/image.mk: prune host/hostpkg/toolchain build_dir before multi-profile image assembly when IMMORTALWRT_CI_PRUNE_HOST_BUILD=1
 imk = "include/image.mk"
 if os.path.isfile(imk):
     with open(imk, "r", encoding="utf-8") as f:
         ims = f.read()
-    if "DOANDUY_CI_PRUNE_HOST_BUILD" not in ims:
+    if "IMMORTALWRT_CI_PRUNE_HOST_BUILD" not in ims:
         ims_new = re.sub(
             r"(image_prepare:\s*compile\s+compile-dtb\n[ \t]*mkdir -p \$\(BIN_DIR\) \$\(KDIR\)/tmp\n)([ \t]*)rm -rf \$\(BUILD_DIR\)/json_info_files(?: \$\(KDIR\)/\.initramfs_done\*)?\n",
             r"\1\2rm -rf $(BUILD_DIR)/json_info_files $(KDIR)/.initramfs_done*\n"
-            r'\2$(if $(DOANDUY_CI_PRUNE_HOST_BUILD),rm -rf $(BUILD_DIR_BASE)/host $(BUILD_DIR_BASE)/hostpkg $(BUILD_DIR_TOOLCHAIN) "$$HOME/.cache/go-build"; find $(BUILD_DIR) -maxdepth 1 -mindepth 1 -type d ! -name "linux-*" ! -name "root*" ! -name "packages" ! -name "*imagebuilder*" ! -name "stamp" -exec rm -rf {} +; df -h /)\n',
+            r'\2$(if $(IMMORTALWRT_CI_PRUNE_HOST_BUILD),rm -rf $(BUILD_DIR_BASE)/host $(BUILD_DIR_BASE)/hostpkg $(BUILD_DIR_TOOLCHAIN) "$$HOME/.cache/go-build"; find $(BUILD_DIR) -maxdepth 1 -mindepth 1 -type d ! -name "linux-*" ! -name "root*" ! -name "packages" ! -name "*imagebuilder*" ! -name "stamp" -exec rm -rf {} +; df -h /)\n',
             ims,
             count=1,
         )
         if ims_new != ims:
             with open(imk, "w", encoding="utf-8", newline="\n") as f:
                 f.write(ims_new)
-            print("  [FIXED] Injected DOANDUY_CI_PRUNE_HOST_BUILD disk-reclaim hook in include/image.mk.")
+            print("  [FIXED] Injected IMMORTALWRT_CI_PRUNE_HOST_BUILD disk-reclaim hook in include/image.mk.")
 
 # 4c. include/kernel-defaults.mk: skip per-ROOTFS_ID 500MB vmlinux.debug copies, deduplicate Initramfs per ROOTFS_ID & free initrd.cpio
 kmk = "include/kernel-defaults.mk"
@@ -472,7 +472,7 @@ if [ -f "$MTWIFI_UC" ]; then
   fi
 fi
 
-# Keep all configured interfaces (including down/unaddressed duydoan5g modems) visible in LuCI Network->Interfaces management grid
+# Keep all configured interfaces (including down/unaddressed immortalwrt5g modems) visible in LuCI Network->Interfaces management grid
 
 if [ -f feeds/packages/net/haproxy/Makefile ]; then
   sed -i '/USE_QUIC=1/d; /USE_QUIC_OPENSSL_COMPAT=1/d' feeds/packages/net/haproxy/Makefile
@@ -640,7 +640,7 @@ for xd in files/etc/init.d files/etc/uci-defaults files/usr/bin files/etc/hotplu
   [ -d "$xd" ] && find "$xd" -type f -exec chmod +x {} + 2>/dev/null || true
 done
 for d in files/etc files/usr package/base-files/files/etc/uci-defaults package/base-files/files/usr/bin \
-         package/luci-app-doanduy-modem/root target/linux/mediatek/filogic/base-files/lib/upgrade \
+         package/luci-app-immortalwrt-modem/root target/linux/mediatek/filogic/base-files/lib/upgrade \
          target/linux/mediatek/filogic/base-files/etc target/linux/mediatek/mt7622/base-files \
          target/linux/ipq40xx/base-files/lib/upgrade target/linux/qualcommax/ipq50xx/base-files \
          target/linux/ramips/mt7621/base-files/lib/upgrade target/linux/qualcommax/base-files \

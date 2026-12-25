@@ -13,10 +13,10 @@ on:
         type: string
         required: true
       manager:
-        description: "Only DoanDuy includes its full suite."
+        description: "Only ImmortalWrt includes its full suite."
         type: choice
-        options: [doanduy, none]
-        default: doanduy
+        options: [immortalwrt, none]
+        default: immortalwrt
         required: true
       passwall:
         description: "Use master-passwall (master targets only)"

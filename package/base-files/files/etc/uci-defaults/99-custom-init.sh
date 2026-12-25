@@ -1,6 +1,6 @@
 #!/bin/sh
 # [VERIFIED-GOLDEN: safe-firstboot-custom-init | 2026-12-05 | DO NOT MODIFY UNLESS TARGETED]
-# Custom system initialization and tuning script (duydoan5g dialer authoritative — zero destructive auto-format)
+# Custom system initialization and tuning script (immortalwrt5g dialer authoritative — zero destructive auto-format)
 
 # [VERIFIED-GOLDEN: offload-soc-isolation | 2026-11-26 | DO NOT MODIFY UNLESS TARGETED]
 # 2. Enable Hardware Flow Offloading only when 99-performance-defaults is absent (SSOT)
@@ -23,7 +23,7 @@ if [ ! -f /etc/uci-defaults/99-performance-defaults ]; then
 fi
 # [/VERIFIED-GOLDEN]
 
-# 3a. Cross-stack Wi-Fi driver-mismatch guard (runs BEFORE doanduy_wifi_init check so first Keep-settings flash from OpenWrt/ImmortalWrt/Hanwckf/Doanduy mt_wifi <-> mac80211 always heals!)
+# 3a. Cross-stack Wi-Fi driver-mismatch guard (runs BEFORE immortalwrt_wifi_init check so first Keep-settings flash from OpenWrt/ImmortalWrt/Hanwckf/ImmortalWrt mt_wifi <-> mac80211 always heals!)
 if [ -s /etc/config/wireless ] && [ -x /sbin/wifi ]; then
     _kver="$(uname -r 2>/dev/null)"
     _has_phy0=0
@@ -85,7 +85,7 @@ if [ -s /etc/config/wireless ] && [ -x /sbin/wifi ]; then
             esac
         done
         cp -f /etc/config/wireless /etc/config/wireless.pre_cross_stack.bak 2>/dev/null || true
-        rm -f /etc/config/doanduy_mesh_orig_wifi.json /etc/config/wireless
+        rm -f /etc/config/immortalwrt_mesh_orig_wifi.json /etc/config/wireless
         /sbin/wifi config >/dev/null 2>&1 || true
         if [ -s /etc/config/wireless ]; then
             for _r in $(uci -q show wireless | sed -n 's/^wireless\.\([^.=]*\)=wifi-device$/\1/p'); do
@@ -133,7 +133,7 @@ if [ -s /etc/config/wireless ] && [ -x /sbin/wifi ]; then
 fi
 
 # 3b. Wi-Fi First-Boot RF Tuning (NEVER overwrite user radio/country/disabled/SSID on sysupgrade keep settings)
-if [ "$(uci -q get system.@system[0].doanduy_wifi_init 2>/dev/null)" != "1" ]; then
+if [ "$(uci -q get system.@system[0].immortalwrt_wifi_init 2>/dev/null)" != "1" ]; then
     [ -x /sbin/wifi ] && [ ! -s /etc/config/wireless ] && /sbin/wifi config >/dev/null 2>&1 || true
     _radios="$(uci -q show wireless | sed -n 's/^wireless\.\([^.=]*\)=wifi-device$/\1/p')"
     if [ -n "$_radios" ]; then
@@ -145,7 +145,7 @@ if [ "$(uci -q get system.@system[0].doanduy_wifi_init 2>/dev/null)" != "1" ]; t
             for ifc in $(uci -q show wireless | sed -n 's/^wireless\.\([^.=]*\)=wifi-iface$/\1/p'); do
                 _cur_ssid="$(uci -q get "wireless.${ifc}.ssid" 2>/dev/null)"
                 case "$_cur_ssid" in
-                    ''|OpenWrt|OpenWrt*|ImmortalWrt|ImmortalWrt*|LibWrt|LibWrt*|LEDE|LEDE-2.4G|LEDE-5G|LEDE-6G|LEDE_2.4G|LEDE_5G|LEDE_6G|DOANDUY|DOANDUY_*) ;;
+                    ''|OpenWrt|OpenWrt*|ImmortalWrt|ImmortalWrt*|LibWrt|LibWrt*|LEDE|LEDE-2.4G|LEDE-5G|LEDE-6G|LEDE_2.4G|LEDE_5G|LEDE_6G|IMMORTALWRT|IMMORTALWRT_*) ;;
                     *) _wifi_preconfigured=1; break ;;
                 esac
             done
@@ -166,7 +166,7 @@ if [ "$(uci -q get system.@system[0].doanduy_wifi_init 2>/dev/null)" != "1" ]; t
             done
             uci commit wireless 2>/dev/null
         fi
-        uci -q set system.@system[0].doanduy_wifi_init='1'
+        uci -q set system.@system[0].immortalwrt_wifi_init='1'
         uci commit system 2>/dev/null
     fi
 fi

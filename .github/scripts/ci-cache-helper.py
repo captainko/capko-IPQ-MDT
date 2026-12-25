@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 # [VERIFIED-GOLDEN: ci-3tier-toolchain-ccache-dl-helper-v2 | 2026-12-20 | DO NOT MODIFY UNLESS TARGETED]
 """
-3-Tier OpenWrt/ImmortalWrt CI Cache Manager for Doanduy09/Duydoan-IPQ-MDT:
+3-Tier OpenWrt/ImmortalWrt CI Cache Manager for captainko/capko-IPQ-MDT:
   Tier 1 (0 GB Actions Cache quota): Base staging_dir/{host,toolchain-*} packed as
          content-addressed .tar.zst on internal prerelease tag `toolchain-cache`,
          validated via live cmake + cross-gcc compile smoke test before activation.
@@ -267,15 +267,15 @@ def query_openwrt_toolchain_spec() -> dict[str, str]:
             "make",
             "--no-print-directory",
             "-s",
-            "DOANDUY_TOOLS_STAMP=$(tools/stamp-compile)",
-            "DOANDUY_TC_STAMP=$(toolchain/stamp-compile)",
+            "IMMORTALWRT_TOOLS_STAMP=$(tools/stamp-compile)",
+            "IMMORTALWRT_TC_STAMP=$(toolchain/stamp-compile)",
             "val.BOARD",
             "val.SUBTARGET",
             "val.TOOLCHAIN_DIR_NAME",
             "val.TARGET_CROSS",
             "val.TARGET_CFLAGS",
-            "val.DOANDUY_TOOLS_STAMP",
-            "val.DOANDUY_TC_STAMP",
+            "val.IMMORTALWRT_TOOLS_STAMP",
+            "val.IMMORTALWRT_TC_STAMP",
         ],
         env=clean_env,
         text=True,
@@ -584,7 +584,7 @@ def cmd_restore_toolchain(args: argparse.Namespace) -> int:
 
     print(f">> [TOOLCHAIN CACHE] {msg}", flush=True)
     write_gh_summary(f"- **Toolchain Cache**: {msg}")
-    spec_file = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "doanduy_toolchain_spec.json"
+    spec_file = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "immortalwrt_toolchain_spec.json"
     spec["hit"] = hit
     spec_file.write_text(json.dumps(spec, indent=2) + "\n", encoding="utf-8")
     write_gh_output(
@@ -600,7 +600,7 @@ def cmd_restore_toolchain(args: argparse.Namespace) -> int:
 
 
 def cmd_build_and_stage_toolchain(args: argparse.Namespace) -> int:
-    spec_p = Path(args.spec_file or (Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "doanduy_toolchain_spec.json"))
+    spec_p = Path(args.spec_file or (Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "immortalwrt_toolchain_spec.json"))
     spec = json.loads(spec_p.read_text(encoding="utf-8"))
     if spec.get("hit"):
         print(">> [TOOLCHAIN STAGE] Already hit precompiled toolchain; skipping stage.", flush=True)
@@ -747,7 +747,7 @@ def ensure_toolchain_release(repo: str, pub_env: dict) -> dict:
             os.environ.get("DEFAULT_BRANCH", "master"),
             "--prerelease",
             "--title",
-            "DOANDUY Internal CI Toolchain Cache",
+            "IMMORTALWRT Internal CI Toolchain Cache",
             "--notes",
             "Rolling precompiled OpenWrt/ImmortalWrt host+cross-toolchain archives (.tar.zst) for zero-quota GitHub Actions CI.",
         ],
@@ -784,7 +784,7 @@ def cmd_rollover(args: argparse.Namespace) -> int:
         try:
             req = urllib.request.Request(
                 f"https://api.github.com/repos/{repo}",
-                headers={"Authorization": f"Bearer {rel_tok}", "Accept": "application/vnd.github+json", "User-Agent": "duydoan-cache-helper"},
+                headers={"Authorization": f"Bearer {rel_tok}", "Accept": "application/vnd.github+json", "User-Agent": "immortalwrt-cache-helper"},
             )
             with urllib.request.urlopen(req, timeout=15):
                 pass
@@ -951,7 +951,7 @@ def cmd_rollover(args: argparse.Namespace) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(description="DOANDUY 3-Tier OpenWrt CI Cache Helper")
+    p = argparse.ArgumentParser(description="IMMORTALWRT 3-Tier OpenWrt CI Cache Helper")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     p_keys = sub.add_parser("compute-keys")

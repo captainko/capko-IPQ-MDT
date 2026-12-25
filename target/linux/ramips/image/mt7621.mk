@@ -1385,7 +1385,7 @@ define Device/elecom_wmc-x1800gst
   KERNEL_LOADADDR := 0x82000000
   KERNEL := kernel-bin | relocate-kernel $(loadaddr-y) | lzma | \
 	fit lzma $$(KDIR)/image-$$(firstword $$(DEVICE_DTS)).dtb
-# Stock Elecom WMC-2LX factory check-size limit is 15 MiB; DOANDUY initramfs is ~17 MiB.
+# Stock Elecom WMC-2LX factory check-size limit is 15 MiB; IMMORTALWRT initramfs is ~17 MiB.
 # Skip initramfs-factory.bin while preserving sysupgrade.bin and initramfs-kernel.bin.
   DEVICE_PACKAGES := kmod-mt7915-firmware -uboot-envtools
 endef
@@ -1536,7 +1536,7 @@ define Device/elecom_wsc-x1800gs
   KERNEL_LOADADDR := 0x82000000
   KERNEL := kernel-bin | relocate-kernel $(loadaddr-y) | lzma | \
 	fit lzma $$(KDIR)/image-$$(firstword $$(DEVICE_DTS)).dtb
-# Stock Elecom WMC-2LX factory check-size limit is 15 MiB; DOANDUY initramfs is ~17 MiB.
+# Stock Elecom WMC-2LX factory check-size limit is 15 MiB; IMMORTALWRT initramfs is ~17 MiB.
 # Skip initramfs-factory.bin while preserving sysupgrade.bin and initramfs-kernel.bin.
   DEVICE_PACKAGES := kmod-mt7915-firmware -uboot-envtools
 endef
@@ -1609,7 +1609,7 @@ define Device/genexis_pulse-ex400/common
     --log-lebs=2 --space-fixup --squash-uids
   KERNEL := kernel-bin | lzma | uImage lzma
   KERNEL_INITRAMFS := kernel-bin | append-dtb | lzma | uImage lzma
-# Stock EX400 bootfs UBIFS is capped at 96 LEBs (~11.6 MiB); DOANDUY initramfs is ~17 MiB.
+# Stock EX400 bootfs UBIFS is capped at 96 LEBs (~11.6 MiB); IMMORTALWRT initramfs is ~17 MiB.
 # Skip factory.bin while preserving sysupgrade.bin and initramfs-kernel.bin.
   IMAGE/sysupgrade.bin := append-kernel | inteno-bootfs | pad-to 10M | \
     sysupgrade-tar kernel=$$$$@ | check-size | append-metadata
