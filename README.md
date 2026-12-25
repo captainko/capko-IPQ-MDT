@@ -33,7 +33,7 @@ dành cho MT7986 trở lên theo ma trận có ASUS TUF-AX6000 phải chứa ả
 của model này. Tệp `modem-source.json` ghi commit ROM, commit modem và phiên bản
 gói đã dùng để build.
 
-## Build thử trình quay số DoanDuy
+## Build thử trình quay số ImmortalWrt
 
 Các build tự động dùng commit modem đã ghim trong `scripts/ci-prepare.sh`.
 Để kiểm tra phiên bản modem mới trên một đích ROM, chạy workflow thủ công với
