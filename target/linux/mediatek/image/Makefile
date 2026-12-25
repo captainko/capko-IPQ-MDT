@@ -39,6 +39,9 @@ define Build/asus-trx
 endef
 
 include $(SUBTARGET).mk
+ifeq ($(SUBTARGET),filogic)
+include filogic-ext.mk
+endif
 
 define Image/Build
 	$(call Image/Build/$(1),$(1))

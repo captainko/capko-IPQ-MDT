@@ -4907,52 +4907,6 @@ endif
 endef
 TARGET_DEVICES += zyxel_wx5600-t0-ubootmod
 
-define Device/viettel_32x6
-  DEVICE_VENDOR := Viettel
-  DEVICE_MODEL := 32X6
-  DEVICE_DTS := mt7981b-viettel-32x6
-  DEVICE_DTS_DIR := ../dts
-  SUPPORTED_DEVICES := viettel,32x6
-  UBINIZE_OPTS := -E 5
-  BLOCKSIZE := 128k
-  PAGESIZE := 2048
-  IMAGE_SIZE := 114688k
-  DEVICE_PACKAGES :=
-  KERNEL_IN_UBI := 1
-  UBOOTENV_IN_UBI := 1
-  IMAGES := sysupgrade.itb
-  KERNEL_INITRAMFS_SUFFIX := -recovery.itb
-  KERNEL := kernel-bin | libdeflate-gzip
-  KERNEL_INITRAMFS := kernel-bin | lzma | \
-	fit lzma $$(KDIR)/image-$$(firstword $$(DEVICE_DTS)).dtb with-initrd | pad-to 64k
-  IMAGE/sysupgrade.itb := append-kernel | \
-	fit gzip $$(KDIR)/image-$$(firstword $$(DEVICE_DTS)).dtb external-static-with-rootfs | append-metadata | check-size
-endef
-TARGET_DEVICES += viettel_32x6
-
-define Device/viettel_nr3053
-  DEVICE_VENDOR := Viettel
-  DEVICE_MODEL := NR3053
-  DEVICE_DTS := mt7981b-viettel-nr3053
-  DEVICE_DTS_DIR := ../dts
-  SUPPORTED_DEVICES := viettel,nr3053
-  UBINIZE_OPTS := -E 5
-  BLOCKSIZE := 128k
-  PAGESIZE := 2048
-  IMAGE_SIZE := 229376k
-  DEVICE_PACKAGES :=    kmod-usb3
-  KERNEL_IN_UBI := 1
-  UBOOTENV_IN_UBI := 1
-  IMAGES := sysupgrade.itb
-  KERNEL_INITRAMFS_SUFFIX := -recovery.itb
-  KERNEL := kernel-bin | libdeflate-gzip
-  KERNEL_INITRAMFS := kernel-bin | lzma | \
-	fit lzma $$(KDIR)/image-$$(firstword $$(DEVICE_DTS)).dtb with-initrd | pad-to 64k
-  IMAGE/sysupgrade.itb := append-kernel | \
-	fit gzip $$(KDIR)/image-$$(firstword $$(DEVICE_DTS)).dtb external-static-with-rootfs | append-metadata | check-size
-endef
-TARGET_DEVICES += viettel_nr3053
-
 define Device/sdmc_mt3053
   DEVICE_VENDOR := SDMC
   DEVICE_MODEL := MT3053 / Viettel NR3053 (Stock UBI/BIN/ITB)
@@ -5013,29 +4967,6 @@ define Device/wirelesstag_zx7981pd-stock
   IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata | check-size 49152k
 endef
 TARGET_DEVICES += wirelesstag_zx7981pd-stock
-
-define Device/wirelesstag_zx7981pd-ubootmod
-  DEVICE_VENDOR := Wireless-Tag
-  DEVICE_MODEL := ZX7981PD
-  DEVICE_VARIANT := (OpenWrt U-Boot layout)
-  DEVICE_DTS := mt7981b-wirelesstag-zx7981pd-ubootmod
-  DEVICE_DTS_DIR := ../dts
-  DEVICE_PACKAGES :=    kmod-usb3
-  UBINIZE_OPTS := -E 5
-  BLOCKSIZE := 128k
-  PAGESIZE := 2048
-  IMAGE_SIZE := 104448k
-  UBOOTENV_IN_UBI := 1
-  KERNEL_IN_UBI := 1
-  IMAGES := sysupgrade.itb
-  KERNEL_INITRAMFS_SUFFIX := -recovery.itb
-  KERNEL := kernel-bin | libdeflate-gzip
-  KERNEL_INITRAMFS := kernel-bin | lzma | \
-	fit lzma $$(KDIR)/image-$$(firstword $$(DEVICE_DTS)).dtb with-initrd | pad-to 64k
-  IMAGE/sysupgrade.itb := append-kernel | \
-	fit gzip $$(KDIR)/image-$$(firstword $$(DEVICE_DTS)).dtb external-static-with-rootfs | append-metadata | check-size
-endef
-TARGET_DEVICES += wirelesstag_zx7981pd-ubootmod
 
 define Device/cmcc_xr30-emmc
   DEVICE_VENDOR := CMCC
