@@ -345,12 +345,10 @@ jobs:
           echo "# CONFIG_TARGET_ROOTFS_INITRAMFS is not set" >> .config
 
           if [ "${{ matrix.passwall }}" = "true" ]; then
-            echo ">> [PASSWALL 2] Bật PassWall 2 (Sing-Box + Nftables + Tiếng Việt) cho Rockchip ARMv8..."
+            echo ">> [PASSWALL 2] Enabling PassWall 2 (Sing-Box + Nftables) for Rockchip ARMv8..."
             cat << 'EOF' >> .config
           # CONFIG_PACKAGE_luci-app-passwall is not set
-          CONFIG_LUCI_LANG_vi=y
           CONFIG_PACKAGE_luci-app-passwall2=y
-          CONFIG_PACKAGE_luci-i18n-passwall2-vi=y
           CONFIG_PACKAGE_luci-app-passwall2_Basic_Core_SingBox=y
           # CONFIG_PACKAGE_luci-app-passwall2_Basic_Core_All is not set
           # CONFIG_PACKAGE_luci-app-passwall2_Basic_Core_Xray is not set
@@ -391,13 +389,8 @@ jobs:
           fi
 
           echo "CONFIG_PACKAGE_luci-app-doanduy-modem=y" >> .config
-          echo "# CONFIG_LUCI_LANG_zh_Hans is not set" >> .config
-          echo "# CONFIG_PACKAGE_default-settings-chn is not set" >> .config
           echo "CONFIG_PACKAGE_default-settings=y" >> .config
-          echo "CONFIG_LUCI_LANG_vi=y" >> .config
-          echo "CONFIG_PACKAGE_luci-i18n-base-vi=y" >> .config
-          echo "CONFIG_PACKAGE_luci-i18n-firewall-vi=y" >> .config
-          echo "CONFIG_PACKAGE_luci-i18n-package-manager-vi=y" >> .config
+          echo "# CONFIG_PACKAGE_default-settings-chn is not set" >> .config
           echo "CONFIG_PACKAGE_curl=y" >> .config
           echo "CONFIG_PACKAGE_wget-ssl=y" >> .config
 
@@ -536,7 +529,7 @@ jobs:
             exit 1
           fi
           if [ "${{ matrix.passwall }}" = "true" ]; then
-            for req_pw in CONFIG_PACKAGE_luci-app-passwall2=y CONFIG_PACKAGE_luci-i18n-passwall2-vi=y CONFIG_PACKAGE_sing-box=y; do
+            for req_pw in CONFIG_PACKAGE_luci-app-passwall2=y CONFIG_PACKAGE_sing-box=y; do
               if ! grep -q "^${req_pw}$" .config; then
                 echo "::error::CRITICAL — ${req_pw} dropped by make defconfig!" >&2
                 exit 1
@@ -774,12 +767,12 @@ jobs:
                               if m_k:
                                   kernel_ver = m_k.group(1)
 
-          core_pkgs = ("luci-app-passwall2", "luci-i18n-passwall2-vi", "sing-box", "chinadns-ng", "geoview")
+          core_pkgs = ("luci-app-passwall2", "sing-box", "chinadns-ng", "geoview")
           has_pw = ("luci-app-passwall" in mf_pkgs) or ("luci-app-passwall2" in mf_pkgs)
           has_modem = "luci-app-doanduy-modem" in mf_pkgs
           found_cores = [p for p in core_pkgs if p in mf_pkgs]
           pw_line = (
-              f"✅ **CÓ tích hợp PassWall 2 (Sing-Box + Nftables + Tiếng Việt)** (`{', '.join(found_cores)}`)"
+              f"✅ **CÓ tích hợp PassWall 2 (Sing-Box + Nftables)** (`{', '.join(found_cores)}`)"
               if has_pw
               else "❌ **KHÔNG tích hợp PassWall** (Bản Thuần / No-PassWall)"
           )
@@ -796,7 +789,7 @@ jobs:
               f"* **Base Version**: ImmortalWrt Master SNAPSHOT (APK) ({k_label}, chuẩn `mac80211`)",
               f"* **PassWall**: {pw_line}",
               f"* **Modem 5G & SmartHome Suite**: {modem_line}",
-              "* **Default Theme**: LuCI Argon (Tiếng Việt + Argon Config đầy đủ)",
+              "* **Default Theme**: ImmortalWrt upstream default",
               "",
               f"#### 📦 Danh Sách {len(profiles)} Thiết Bị Rockchip ARMv8 Trong Bản Phát Hành Này:",
           ]

@@ -220,7 +220,6 @@ CONFIG_PACKAGE_kmod-tun=y
 CONFIG_PACKAGE_iwinfo=y
 CONFIG_PACKAGE_bridger=y
 CONFIG_PACKAGE_luci-app-turboacc=y
-CONFIG_PACKAGE_luci-i18n-turboacc-vi=y
 CONFIG_PACKAGE_atinout=y
 CONFIG_PACKAGE_bcp38=y
 CONFIG_PACKAGE_luci-app-bcp38=y
@@ -253,7 +252,6 @@ CONFIG_PACKAGE_xxd=y
 CONFIG_PACKAGE_socat=y
 # CONFIG_PACKAGE_etherwake is not set
 # CONFIG_PACKAGE_luci-app-wol is not set
-# CONFIG_PACKAGE_luci-i18n-wol-vi is not set
 CONFIG_PACKAGE_zoneinfo-core=y
 CONFIG_PACKAGE_zoneinfo-asia=y
 # CONFIG_PACKAGE_autocore is not set
@@ -262,16 +260,8 @@ CONFIG_PACKAGE_luci-app-ttyd=y
 CONFIG_PACKAGE_luci-compat=y
 CONFIG_PACKAGE_luci-lua-runtime=y
 CONFIG_PACKAGE_ucode-mod-lua=y
-# CONFIG_LUCI_LANG_zh_Hans is not set
-# CONFIG_LUCI_LANG_zh_Hant is not set
-# CONFIG_PACKAGE_default-settings-chn is not set
 CONFIG_PACKAGE_default-settings=y
-CONFIG_LUCI_LANG_vi=y
-CONFIG_PACKAGE_luci-i18n-base-vi=y
-CONFIG_PACKAGE_luci-i18n-firewall-vi=y
-CONFIG_PACKAGE_luci-i18n-package-manager-vi=y
-CONFIG_PACKAGE_luci-i18n-argon-config-vi=y
-CONFIG_PACKAGE_luci-i18n-ttyd-vi=y
+# CONFIG_PACKAGE_default-settings-chn is not set
 CONFIG_PACKAGE_htop=y
 CONFIG_PACKAGE_iperf3=y
 CONFIG_PACKAGE_ethtool=y
@@ -287,13 +277,12 @@ CONFIG_PACKAGE_ip-bridge=y
 CONFIG_PACKAGE_iputils-arping=y
 CONFIG_PACKAGE_coreutils-stty=y
 CONFIG_PACKAGE_usign=y
-CONFIG_VERSION_DIST="Doanduy"
 EOF
 elif grep -q '^CONFIG_TARGET_ipq40xx=y$' "$CFG"; then
   sed -i '/^CONFIG_KERNEL_XZ=/d; /^CONFIG_KERNEL_GZIP=/d; /^CONFIG_KERNEL_KALLSYMS=/d; /^CONFIG_KERNEL_DEBUG_INFO/d' "$CFG"
   cat << 'EOF' >> "$CFG"
 # ==============================================================================
-# [A-IPQ40XX] LEAN QUALCOMM IPQ40xx (P&W R619AC) USB 4G/5G MODEM & LUCI VI STANDARD
+# [A-IPQ40XX] LEAN QUALCOMM IPQ40xx (P&W R619AC) USB 4G/5G MODEM
 # (Omits PCIe MHI/T7xx/QRTR/NTFS3/batman-adv/vxlan/adb bloat to preserve flash & RAM headroom)
 # ==============================================================================
 CONFIG_KERNEL_XZ=y
@@ -359,7 +348,6 @@ CONFIG_PACKAGE_kmod-tun=y
 CONFIG_PACKAGE_iwinfo=y
 CONFIG_PACKAGE_bridger=y
 CONFIG_PACKAGE_luci-app-turboacc=y
-CONFIG_PACKAGE_luci-i18n-turboacc-vi=y
 CONFIG_PACKAGE_atinout=y
 CONFIG_PACKAGE_bcp38=y
 CONFIG_PACKAGE_luci-app-bcp38=y
@@ -392,7 +380,6 @@ CONFIG_PACKAGE_xxd=y
 CONFIG_PACKAGE_socat=y
 # CONFIG_PACKAGE_etherwake is not set
 # CONFIG_PACKAGE_luci-app-wol is not set
-# CONFIG_PACKAGE_luci-i18n-wol-vi is not set
 CONFIG_PACKAGE_zoneinfo-core=y
 CONFIG_PACKAGE_zoneinfo-asia=y
 CONFIG_PACKAGE_autocore=y
@@ -401,16 +388,8 @@ CONFIG_PACKAGE_luci-app-ttyd=y
 CONFIG_PACKAGE_luci-compat=y
 CONFIG_PACKAGE_luci-lua-runtime=y
 CONFIG_PACKAGE_ucode-mod-lua=y
-# CONFIG_LUCI_LANG_zh_Hans is not set
-# CONFIG_LUCI_LANG_zh_Hant is not set
-# CONFIG_PACKAGE_default-settings-chn is not set
 CONFIG_PACKAGE_default-settings=y
-CONFIG_LUCI_LANG_vi=y
-CONFIG_PACKAGE_luci-i18n-base-vi=y
-CONFIG_PACKAGE_luci-i18n-firewall-vi=y
-CONFIG_PACKAGE_luci-i18n-package-manager-vi=y
-CONFIG_PACKAGE_luci-i18n-argon-config-vi=y
-CONFIG_PACKAGE_luci-i18n-ttyd-vi=y
+# CONFIG_PACKAGE_default-settings-chn is not set
 CONFIG_PACKAGE_htop=y
 CONFIG_PACKAGE_iperf3=y
 CONFIG_PACKAGE_ethtool=y
@@ -426,7 +405,6 @@ CONFIG_PACKAGE_ip-bridge=y
 CONFIG_PACKAGE_iputils-arping=y
 CONFIG_PACKAGE_coreutils-stty=y
 CONFIG_PACKAGE_usign=y
-CONFIG_VERSION_DIST="Doanduy"
 EOF
 else
 cat << 'EOF' >> "$CFG"
@@ -617,7 +595,7 @@ CONFIG_PACKAGE_kmod-usb-serial-xr=y
 CONFIG_PACKAGE_kmod-usb-printer=y
 CONFIG_PACKAGE_kmod-usbmon=y
 
-# --- 8. DoanDuy 5G (uqmi + umbim + atinout), Auto-Mesh Tools & LuCI VI ---
+# --- 8. Modem and Auto-Mesh packages ---
 CONFIG_PACKAGE_atinout=y
 CONFIG_PACKAGE_bcp38=y
 CONFIG_PACKAGE_luci-app-bcp38=y
@@ -650,7 +628,6 @@ CONFIG_PACKAGE_xxd=y
 CONFIG_PACKAGE_socat=y
 # CONFIG_PACKAGE_etherwake is not set
 # CONFIG_PACKAGE_luci-app-wol is not set
-# CONFIG_PACKAGE_luci-i18n-wol-vi is not set
 CONFIG_PACKAGE_adb=y
 CONFIG_PACKAGE_adb-enablemodem=y
 CONFIG_PACKAGE_zoneinfo-core=y
@@ -661,16 +638,8 @@ CONFIG_PACKAGE_luci-app-ttyd=y
 CONFIG_PACKAGE_luci-compat=y
 CONFIG_PACKAGE_luci-lua-runtime=y
 CONFIG_PACKAGE_ucode-mod-lua=y
-# CONFIG_LUCI_LANG_zh_Hans is not set
-# CONFIG_LUCI_LANG_zh_Hant is not set
-# CONFIG_PACKAGE_default-settings-chn is not set
 CONFIG_PACKAGE_default-settings=y
-CONFIG_LUCI_LANG_vi=y
-CONFIG_PACKAGE_luci-i18n-base-vi=y
-CONFIG_PACKAGE_luci-i18n-firewall-vi=y
-CONFIG_PACKAGE_luci-i18n-package-manager-vi=y
-CONFIG_PACKAGE_luci-i18n-argon-config-vi=y
-CONFIG_PACKAGE_luci-i18n-ttyd-vi=y
+# CONFIG_PACKAGE_default-settings-chn is not set
 CONFIG_PACKAGE_htop=y
 CONFIG_PACKAGE_iperf3=y
 CONFIG_PACKAGE_ethtool=y
@@ -683,7 +652,6 @@ CONFIG_PACKAGE_ip-bridge=y
 CONFIG_PACKAGE_iputils-arping=y
 CONFIG_PACKAGE_coreutils-stty=y
 CONFIG_PACKAGE_usign=y
-CONFIG_VERSION_DIST="Doanduy"
 EOF
   if grep -qE '^CONFIG_TARGET_(x86_64|rockchip|mediatek_filogic|mediatek_mt7622|qualcommax|qualcommbe)=y$' "$CFG"; then
     echo "CONFIG_PACKAGE_kmod-iosm=y" >> "$CFG"
@@ -806,7 +774,6 @@ EOF
     cat << 'EOF' >> "$CFG"
 CONFIG_PACKAGE_bridger=y
 CONFIG_PACKAGE_luci-app-turboacc=y
-CONFIG_PACKAGE_luci-i18n-turboacc-vi=y
 EOF
   fi
 fi
@@ -815,11 +782,12 @@ fi
 # [B2] QUALCOMMBE (IPQ95xx / IPQ53xx) WI-FI 7 & PPE HARDWARE KMODS (qualcommbe-wifi7)
 # ==============================================================================
 if grep -q '^CONFIG_TARGET_qualcommbe=y$' "$CFG"; then
-  # On LEDE-derived qualcommbe-wifi7, package/lean/default-settings is Chinese-only, firewall4 is pure nftables
+  # On LEDE-derived qualcommbe-wifi7, default-settings is unavailable, firewall4 is pure nftables
   # (coolsnowwolf bcp38 r6 depends on legacy +ipset/fw3), and IPQ53xx 0:HLOS eMMC partition is 7 MiB (7168k).
   sed -i '/^CONFIG_PACKAGE_default-settings=/d; /^CONFIG_PACKAGE_bcp38=/d; /^CONFIG_PACKAGE_luci-app-bcp38=/d; /^CONFIG_PACKAGE_iptables-nft=/d; /^CONFIG_PACKAGE_ip6tables-nft=/d; /^CONFIG_PACKAGE_iptables-mod-ipopt=/d; /^CONFIG_PACKAGE_kmod-ipt-ipopt=/d; /^CONFIG_KERNEL_DEBUG_INFO/d; /^CONFIG_KERNEL_BPF_EVENTS=/d; /^CONFIG_KERNEL_KPROBES=/d; /^CONFIG_KERNEL_BPF_STREAM_PARSER=/d; /^CONFIG_COLLECT_KERNEL_DEBUG=/d' "$CFG"
   cat << 'EOF' >> "$CFG"
 # CONFIG_PACKAGE_default-settings is not set
+# CONFIG_PACKAGE_default-settings-chn is not set
 # CONFIG_PACKAGE_bcp38 is not set
 # CONFIG_PACKAGE_luci-app-bcp38 is not set
 # CONFIG_PACKAGE_iptables-nft is not set
@@ -896,7 +864,6 @@ CONFIG_PACKAGE_kmod-mediatek_hnat=y
 CONFIG_PACKAGE_iwinfo-ucode=y
 CONFIG_PACKAGE_mtwifi-cfg-ucode=y
 CONFIG_PACKAGE_luci-app-mtwifi-cfg=y
-CONFIG_PACKAGE_luci-i18n-turboacc-mtk-vi=y
 EOF
   else
     # Mainline mt76 + PPE/WED + Bridger (master & master-passwall)
@@ -904,7 +871,6 @@ EOF
 CONFIG_PACKAGE_iwinfo=y
 CONFIG_PACKAGE_bridger=y
 CONFIG_PACKAGE_luci-app-turboacc=y
-CONFIG_PACKAGE_luci-i18n-turboacc-vi=y
 CONFIG_PACKAGE_kmod-phy-mediatek-2p5g=y
 CONFIG_PACKAGE_kmod-phy-mtk-tphy=y
 EOF
@@ -927,77 +893,9 @@ CONFIG_PACKAGE_kmod-phy-realtek=y
 CONFIG_PACKAGE_iwinfo=y
 CONFIG_PACKAGE_bridger=y
 CONFIG_PACKAGE_luci-app-turboacc=y
-CONFIG_PACKAGE_luci-i18n-turboacc-vi=y
 EOF
 fi
 
-# --- Build-time Source Branding Guard (guarantees DOANDUY SSID/Hostname/Dist even after upstream sync) ---
-python3 - << 'PYEOF'
-import os, re
-
-mac_uc = "package/network/config/wifi-scripts/files/lib/wifi/mac80211.uc"
-if os.path.isfile(mac_uc):
-    with open(mac_uc, "r", encoding="utf-8") as f:
-        s = f.read()
-    target_line = """set ${si}.ssid='${band_name == "2g" ? "DOANDUY_2.4G" : (band_name == "5g" ? "DOANDUY_5G" : (band_name == "6g" ? "DOANDUY_6G" : "DOANDUY"))}'"""
-    s2 = re.sub(r"set \$\{si\}\.ssid='[^']*'", lambda _: target_line, s)
-    if s2 != s:
-        with open(mac_uc, "w", encoding="utf-8") as f:
-            f.write(s2)
-
-mac_sh = "package/kernel/mac80211/files/lib/wifi/mac80211.sh"
-if os.path.isfile(mac_sh):
-    with open(mac_sh, "r", encoding="utf-8") as f:
-        s = f.read()
-    brand_block = (
-        '[ -n "$ssid" ] || case "$band" in '
-        '2g) ssid="DOANDUY_2.4G" ;; '
-        '5g) ssid="DOANDUY_5G" ;; '
-        '6g) ssid="DOANDUY_6G" ;; '
-        '*) ssid="DOANDUY" ;; esac'
-    )
-    s2 = s.replace('[ -n "$ssid" ] || ssid="LEDE"', brand_block).replace('[ -n "$ssid" ] || ssid="OpenWrt"', brand_block)
-    if s2 != s:
-        with open(mac_sh, "w", encoding="utf-8") as f:
-            f.write(s2)
-
-mt_uc = "package/mtk/applications/mtwifi-cfg-ucode/files/lib/wifi/mtwifi.uc"
-if os.path.isfile(mt_uc):
-    with open(mt_uc, "r", encoding="utf-8") as f:
-        s = f.read()
-    s2 = (
-        s.replace('ssid: "ImmortalWrt-2.4G"', 'ssid: "DOANDUY_2.4G"')
-         .replace('ssid: "ImmortalWrt-5G"', 'ssid: "DOANDUY_5G"')
-         .replace('ssid: "ImmortalWrt-6G"', 'ssid: "DOANDUY_6G"')
-    )
-    if s2 != s:
-        with open(mt_uc, "w", encoding="utf-8") as f:
-            f.write(s2)
-
-cg = "package/base-files/files/bin/config_generate"
-if os.path.isfile(cg):
-    with open(cg, "r", encoding="utf-8") as f:
-        s = f.read()
-    s2 = re.sub(r"set system\.@system\[-1\]\.hostname='[^']*'", "set system.@system[-1].hostname='DOANDUY'", s)
-    s2 = re.sub(r"set system\.@system\[-1\]\.timezone='[^']*'", "set system.@system[-1].timezone='<+07>-7'", s2)
-    s2 = re.sub(r"set system\.@system\[-1\]\.zonename='[^']*'", "set system.@system[-1].zonename='Asia/Ho_Chi_Minh'", s2)
-    if s2 != s:
-        with open(cg, "w", encoding="utf-8") as f:
-            f.write(s2)
-
-vmk = "include/version.mk"
-if os.path.isfile(vmk):
-    with open(vmk, "r", encoding="utf-8") as f:
-        s = f.read()
-    s2 = re.sub(
-        r"VERSION_DIST:=\$\(if \$\(VERSION_DIST\),\$\(VERSION_DIST\),[^)]+\)",
-        "VERSION_DIST:=$(if $(VERSION_DIST),$(VERSION_DIST),Doanduy)",
-        s,
-    )
-    if s2 != s:
-        with open(vmk, "w", encoding="utf-8") as f:
-            f.write(s2)
-PYEOF
 fi
 
 # --- [D] Physical Flash Capacity Guard: Auto-skip tiny-flash profiles that cannot physically fit the selected ROM tier ---

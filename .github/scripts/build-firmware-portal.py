@@ -2057,7 +2057,7 @@ def render_release_body_for_search(
         else f"> ✅ **BẢN MỚI NHẤT** · 🔎 **[Mở Công Cụ Tìm Kiếm Tổng Hợp (Web)]({PORTAL_URL})**"
     )
     variant_text = (
-        "🛡️ **Có PassWall 2** (`sing-box`, `nftables`, `chinadns-ng`, `geoview`, Tiếng Việt)"
+        "🛡️ **Có PassWall 2** (`sing-box`, `nftables`, `chinadns-ng`, `geoview`)"
         if spec["passwall"]
         else "⚡ **Bản Thuần (Tối Giản)**"
     )

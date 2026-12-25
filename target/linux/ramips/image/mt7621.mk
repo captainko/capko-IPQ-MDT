@@ -3961,7 +3961,7 @@ define Device/zbtlink_zbt-wg3526-16m
 	-block-mount -e2fsprogs -libext2fs -libe2p -libss -libcomerr \
 	-mkf2fs -f2fsck -libf2fs -kmod-fs-ext4 -kmod-fs-exfat -kmod-fs-f2fs \
 	-kmod-usb-storage-uas -kmod-usb-storage \
-	-luci-i18n-ttyd-vi -luci-app-ttyd -ttyd -libwebsockets-full -libuv \
+	-luci-app-ttyd -ttyd -libwebsockets-full -libuv \
 	-iperf3 -libiperf3 -htop -nano \
 	-usbmuxd -libimobiledevice -libimobiledevice-glue -libusbmuxd -libplist -libxml2 \
 	-kmod-usb-net-ipheth -kmod-usb-hid -kmod-usb-net-rtl8152 -r8152-firmware

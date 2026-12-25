@@ -57,7 +57,7 @@ def plan(target, profile, manager, driver="auto", passwall="false", mode="defcon
 def packages(p):
     required, excluded = set(), set(LEGACY_CONFLICTS)
     if p["branch"] == "master-passwall":
-        required.update(["luci-app-passwall2", "luci-i18n-passwall2-vi", "sing-box"])
+        required.update(["luci-app-passwall2", "sing-box"])
         excluded.add("xray-core")
     if p["branch"] == "qualcomm-nss-25.12":
         required.update("kmod-qca-nss-dp kmod-qca-nss-drv kmod-qca-nss-ecm kmod-qca-nss-drv-pppoe kmod-qca-nss-drv-bridge-mgr kmod-qca-nss-drv-vlan-mgr".split())

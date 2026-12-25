@@ -2,8 +2,6 @@
 # [VERIFIED-GOLDEN: safe-firstboot-custom-init | 2026-12-05 | DO NOT MODIFY UNLESS TARGETED]
 # Custom system initialization and tuning script (duydoan5g dialer authoritative — zero destructive auto-format)
 
-# 1. Timezone migration is handled exclusively by zzz-doanduy-branding.sh (checks both zonename and POSIX timezone)
-
 # [VERIFIED-GOLDEN: offload-soc-isolation | 2026-11-26 | DO NOT MODIFY UNLESS TARGETED]
 # 2. Enable Hardware Flow Offloading only when 99-performance-defaults is absent (SSOT)
 if [ ! -f /etc/uci-defaults/99-performance-defaults ]; then

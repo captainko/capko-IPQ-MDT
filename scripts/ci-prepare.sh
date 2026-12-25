@@ -127,7 +127,7 @@ rm -f package/base-files/files/etc/init.d/all package/base-files/files/etc/init.
       files/etc/init.d/all files/etc/init.d/all.enc \
       package/base-files/files/etc/uci-defaults/99-qmodem-pcie files/etc/uci-defaults/99-qmodem-pcie 2>/dev/null || true
 
-# 4. Universal 6-Branch Anti-ENOSPC Disk-Reclaim & Branding Guard (include/image.mk, include/kernel-defaults.mk, include/target.mk)
+# 4. Universal 6-Branch Anti-ENOSPC Disk-Reclaim & Default-Settings Guard (include/image.mk, include/kernel-defaults.mk, include/target.mk)
 python3 - << 'PYINC'
 import os, re
 
@@ -478,13 +478,9 @@ if [ -f feeds/packages/net/haproxy/Makefile ]; then
   sed -i '/USE_QUIC=1/d; /USE_QUIC_OPENSSL_COMPAT=1/d' feeds/packages/net/haproxy/Makefile
 fi
 
-# Configure PassWall 2 (Lean Single-Core Sing-Box + Pure Nftables + 100% Vietnamese UI) before feed indexing
+# Configure lean PassWall 2 (Single-Core Sing-Box + Pure Nftables) before feed indexing
 if [ -d feeds/passwall2/luci-app-passwall2 ]; then
-  echo ">> [PassWall 2] Injecting 100% Vietnamese translation (luci-i18n-passwall2-vi) & Sing-Box lean defaults..."
-  if [ -f .github/assets/passwall2.vi.po ]; then
-    mkdir -p feeds/passwall2/luci-app-passwall2/po/vi
-    cp -f .github/assets/passwall2.vi.po feeds/passwall2/luci-app-passwall2/po/vi/passwall2.po
-  fi
+  echo ">> [PassWall 2] Applying Sing-Box lean defaults..."
   python3 - << 'PW2_EOF'
 import os, re
 

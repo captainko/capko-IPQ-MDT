@@ -14,6 +14,11 @@ def choose(target="ipq807x", profile="xiaomi_ax3600", manager="doanduy",
 
 
 class ModemTests(unittest.TestCase):
+    def test_passwall_does_not_require_translation(self):
+        p = choose(target="filogic", manager="none", pw="true")
+        required, _ = m.packages(p)
+        self.assertEqual(required, {"luci-app-passwall2", "sing-box"})
+
     def test_modes(self):
         branches = set()
         for target in m.SEEDS:

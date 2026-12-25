@@ -397,28 +397,24 @@ jobs:
           if [ "${{ matrix.id }}" = "mediatek-filogic" ]; then
             echo "CONFIG_PACKAGE_bridger=y" >> .config
             echo "CONFIG_PACKAGE_luci-app-turboacc=y" >> .config
-            echo "CONFIG_PACKAGE_luci-i18n-turboacc-vi=y" >> .config
           elif [ "${{ matrix.id }}" = "mediatek-mt7622" ] || [ "${{ matrix.id }}" = "qualcommax-ipq50xx" ]; then
             sed -i '/CONFIG_PACKAGE_athena-led/d; /CONFIG_PACKAGE_luci-app-athena-led/d' .config
             echo "# CONFIG_PACKAGE_athena-led is not set" >> .config
             echo "# CONFIG_PACKAGE_luci-app-athena-led is not set" >> .config
             echo "CONFIG_PACKAGE_bridger=y" >> .config
             echo "CONFIG_PACKAGE_luci-app-turboacc=y" >> .config
-            echo "CONFIG_PACKAGE_luci-i18n-turboacc-vi=y" >> .config
           elif [ "${{ matrix.id }}" = "ramips-mt7621" ]; then
             sed -i '/CONFIG_PACKAGE_athena-led/d; /CONFIG_PACKAGE_luci-app-athena-led/d' .config
             echo "# CONFIG_PACKAGE_athena-led is not set" >> .config
             echo "# CONFIG_PACKAGE_luci-app-athena-led is not set" >> .config
             echo "CONFIG_PACKAGE_bridger=y" >> .config
             echo "CONFIG_PACKAGE_luci-app-turboacc=y" >> .config
-            echo "CONFIG_PACKAGE_luci-i18n-turboacc-vi=y" >> .config
           elif [ "${{ matrix.id }}" = "ipq40xx-generic" ] || [ "${{ matrix.id }}" = "airoha-en7523" ]; then
             sed -i '/CONFIG_PACKAGE_athena-led/d; /CONFIG_PACKAGE_luci-app-athena-led/d' .config
             echo "# CONFIG_PACKAGE_athena-led is not set" >> .config
             echo "# CONFIG_PACKAGE_luci-app-athena-led is not set" >> .config
             echo "CONFIG_PACKAGE_bridger=y" >> .config
             echo "CONFIG_PACKAGE_luci-app-turboacc=y" >> .config
-            echo "CONFIG_PACKAGE_luci-i18n-turboacc-vi=y" >> .config
           elif [ "${{ matrix.id }}" = "x86-64" ]; then
             sed -i '/CONFIG_PACKAGE_athena-led/d; /CONFIG_PACKAGE_luci-app-athena-led/d' .config
             echo "# CONFIG_PACKAGE_athena-led is not set" >> .config
@@ -432,13 +428,8 @@ jobs:
           echo "# CONFIG_PACKAGE_luci-app-passwall2 is not set" >> .config
 
           echo "CONFIG_PACKAGE_luci-app-doanduy-modem=y" >> .config
-          echo "# CONFIG_LUCI_LANG_zh_Hans is not set" >> .config
-          echo "# CONFIG_PACKAGE_default-settings-chn is not set" >> .config
           echo "CONFIG_PACKAGE_default-settings=y" >> .config
-          echo "CONFIG_LUCI_LANG_vi=y" >> .config
-          echo "CONFIG_PACKAGE_luci-i18n-base-vi=y" >> .config
-          echo "CONFIG_PACKAGE_luci-i18n-firewall-vi=y" >> .config
-          echo "CONFIG_PACKAGE_luci-i18n-package-manager-vi=y" >> .config
+          echo "# CONFIG_PACKAGE_default-settings-chn is not set" >> .config
           echo "CONFIG_PACKAGE_mkf2fs=y" >> .config
           echo "CONFIG_PACKAGE_f2fsck=y" >> .config
           echo "CONFIG_PACKAGE_curl=y" >> .config
@@ -869,7 +860,7 @@ jobs:
               f"* **Modem 5G & SmartHome Suite**: {modem_line}",
               f"* **Hardware Acceleration**: {accel_line}",
               f"* **Compilation Mode**: Unified Multi-Target Matrix Build (**{len(profiles)} thiết bị được biên dịch & xác thực thực tế**)",
-              f"* **Default Theme**: LuCI Argon (Tiếng Việt + Argon Config đầy đủ)",
+              f"* **Default Theme**: ImmortalWrt upstream default",
               "",
           ]
           quick_pick = []

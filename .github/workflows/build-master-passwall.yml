@@ -395,7 +395,6 @@ jobs:
             echo "# CONFIG_TARGET_ROOTFS_INITRAMFS is not set" >> .config
             echo "CONFIG_PACKAGE_bridger=y" >> .config
             echo "CONFIG_PACKAGE_luci-app-turboacc=y" >> .config
-            echo "CONFIG_PACKAGE_luci-i18n-turboacc-vi=y" >> .config
           fi
           if [ "${{ matrix.id }}" = "ipq40xx-generic" ]; then
             sed -i '/CONFIG_PACKAGE_athena-led/d; /CONFIG_PACKAGE_luci-app-athena-led/d; /CONFIG_TARGET_ROOTFS_INITRAMFS/d' .config
@@ -404,12 +403,10 @@ jobs:
             echo "# CONFIG_TARGET_ROOTFS_INITRAMFS is not set" >> .config
             echo "CONFIG_PACKAGE_bridger=y" >> .config
             echo "CONFIG_PACKAGE_luci-app-turboacc=y" >> .config
-            echo "CONFIG_PACKAGE_luci-i18n-turboacc-vi=y" >> .config
           fi
           if [ "${{ matrix.id }}" = "mediatek-filogic" ]; then
             echo "CONFIG_PACKAGE_bridger=y" >> .config
             echo "CONFIG_PACKAGE_luci-app-turboacc=y" >> .config
-            echo "CONFIG_PACKAGE_luci-i18n-turboacc-vi=y" >> .config
             # Prevent initramfs-recovery.itb from exceeding 44MB GPT partition limit on BPi-R3/R4 when PassWall + Xray + SingBox are included
             sed -i '/CONFIG_TARGET_ROOTFS_INITRAMFS/d' .config
             echo "# CONFIG_TARGET_ROOTFS_INITRAMFS is not set" >> .config
@@ -421,16 +418,13 @@ jobs:
             echo "# CONFIG_TARGET_ROOTFS_INITRAMFS is not set" >> .config
             echo "CONFIG_PACKAGE_bridger=y" >> .config
             echo "CONFIG_PACKAGE_luci-app-turboacc=y" >> .config
-            echo "CONFIG_PACKAGE_luci-i18n-turboacc-vi=y" >> .config
           fi
 
-          echo ">> [PASSWALL 2 LEAN AUTO-INJECT] Kích hoạt PassWall 2 (Sing-Box + Nftables + Tiếng Việt) cho nhánh master-passwall..."
+          echo ">> [PASSWALL 2 LEAN AUTO-INJECT] Enabling PassWall 2 (Sing-Box + Nftables) for master-passwall..."
           sed -i '/luci-app-passwall/d; /CONFIG_PACKAGE_xray-core/d; /CONFIG_PACKAGE_haproxy/d' .config
           cat << 'EOF' >> .config
           # CONFIG_PACKAGE_luci-app-passwall is not set
-          CONFIG_LUCI_LANG_vi=y
           CONFIG_PACKAGE_luci-app-passwall2=y
-          CONFIG_PACKAGE_luci-i18n-passwall2-vi=y
           CONFIG_PACKAGE_luci-app-passwall2_Basic_Core_SingBox=y
           # CONFIG_PACKAGE_luci-app-passwall2_Basic_Core_All is not set
           # CONFIG_PACKAGE_luci-app-passwall2_Basic_Core_Xray is not set
@@ -466,13 +460,8 @@ jobs:
           EOF
 
           echo "CONFIG_PACKAGE_luci-app-doanduy-modem=y" >> .config
-          echo "# CONFIG_LUCI_LANG_zh_Hans is not set" >> .config
-          echo "# CONFIG_PACKAGE_default-settings-chn is not set" >> .config
           echo "CONFIG_PACKAGE_default-settings=y" >> .config
-          echo "CONFIG_LUCI_LANG_vi=y" >> .config
-          echo "CONFIG_PACKAGE_luci-i18n-base-vi=y" >> .config
-          echo "CONFIG_PACKAGE_luci-i18n-firewall-vi=y" >> .config
-          echo "CONFIG_PACKAGE_luci-i18n-package-manager-vi=y" >> .config
+          echo "# CONFIG_PACKAGE_default-settings-chn is not set" >> .config
           echo "CONFIG_PACKAGE_mkf2fs=y" >> .config
           echo "CONFIG_PACKAGE_f2fsck=y" >> .config
           echo "CONFIG_PACKAGE_curl=y" >> .config
@@ -572,7 +561,7 @@ jobs:
             echo "::error::CRITICAL — luci-app-doanduy-modem=y dropped by make defconfig!" >&2
             exit 1
           fi
-          for req_pw in CONFIG_PACKAGE_luci-app-passwall2=y CONFIG_PACKAGE_luci-i18n-passwall2-vi=y CONFIG_PACKAGE_sing-box=y; do
+          for req_pw in CONFIG_PACKAGE_luci-app-passwall2=y CONFIG_PACKAGE_sing-box=y; do
             if ! grep -q "^${req_pw}$" .config; then
               echo "::error::CRITICAL — ${req_pw} dropped by make defconfig!" >&2
               exit 1
@@ -753,13 +742,13 @@ jobs:
                               if m_k:
                                   kernel_ver = m_k.group(1)
 
-          core_pkgs = ("luci-app-passwall2", "luci-i18n-passwall2-vi", "sing-box", "chinadns-ng", "geoview", "luci-app-passwall", "xray-core")
+          core_pkgs = ("luci-app-passwall2", "sing-box", "chinadns-ng", "geoview", "luci-app-passwall", "xray-core")
           has_pw = ("luci-app-passwall" in mf_pkgs) or ("luci-app-passwall2" in mf_pkgs)
           has_modem = "luci-app-doanduy-modem" in mf_pkgs
           found_cores = [p for p in core_pkgs if p in mf_pkgs]
           if has_pw:
               actual_badge = "[Có PassWall]"
-              pw_ver = "PassWall 2 (Tinh gọn Sing-Box + Nftables + Tiếng Việt)" if "luci-app-passwall2" in mf_pkgs else "PassWall"
+              pw_ver = "PassWall 2 (Sing-Box + Nftables)" if "luci-app-passwall2" in mf_pkgs else "PassWall"
               pw_line = f"✅ **CÓ tích hợp {pw_ver}** (`{', '.join(found_cores)}`)"
           else:
               actual_badge = "[Không PassWall]"
@@ -797,7 +786,7 @@ jobs:
               f"* **Modem 5G & SmartHome Suite**: {modem_line}",
               f"* **Hardware Acceleration**: {accel_line}",
               f"* **Compilation Mode**: Unified Multi-Target Matrix Build (**{len(profiles)} thiết bị được biên dịch & xác thực thực tế**)",
-              f"* **Default Theme**: LuCI Argon (Tiếng Việt + Argon Config đầy đủ)",
+              f"* **Default Theme**: ImmortalWrt upstream default",
               "",
           ]
           quick_pick = []

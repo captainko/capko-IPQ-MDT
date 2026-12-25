@@ -374,13 +374,11 @@ jobs:
           cp "${{ matrix.config }}" .config
           sed -i '/luci-app-passwall/d; /CONFIG_PACKAGE_xray-core/d; /CONFIG_PACKAGE_haproxy/d' .config
           if [ "${{ matrix.passwall }}" = "true" ]; then
-            echo ">> [PASSWALL 2] Bật PassWall 2 (Tinh gọn Sing-Box + Nftables + Tiếng Việt) trên qualcomm-nss-25.12"
+            echo ">> [PASSWALL 2] Enabling PassWall 2 (lean Sing-Box + Nftables) on qualcomm-nss-25.12"
             sed -i '/CONFIG_TARGET_ROOTFS_INITRAMFS/d' .config
             cat << 'EOF' >> .config
           # CONFIG_PACKAGE_luci-app-passwall is not set
-          CONFIG_LUCI_LANG_vi=y
           CONFIG_PACKAGE_luci-app-passwall2=y
-          CONFIG_PACKAGE_luci-i18n-passwall2-vi=y
           CONFIG_PACKAGE_luci-app-passwall2_Basic_Core_SingBox=y
           # CONFIG_PACKAGE_luci-app-passwall2_Basic_Core_All is not set
           # CONFIG_PACKAGE_luci-app-passwall2_Basic_Core_Xray is not set
@@ -424,13 +422,8 @@ jobs:
           echo "CONFIG_PACKAGE_umbim=y" >> .config
           echo "CONFIG_PACKAGE_uqmi=y" >> .config
           echo "CONFIG_PACKAGE_sms-tool=y" >> .config
-          echo "# CONFIG_LUCI_LANG_zh_Hans is not set" >> .config
-          echo "# CONFIG_PACKAGE_default-settings-chn is not set" >> .config
           echo "CONFIG_PACKAGE_default-settings=y" >> .config
-          echo "CONFIG_LUCI_LANG_vi=y" >> .config
-          echo "CONFIG_PACKAGE_luci-i18n-base-vi=y" >> .config
-          echo "CONFIG_PACKAGE_luci-i18n-firewall-vi=y" >> .config
-          echo "CONFIG_PACKAGE_luci-i18n-package-manager-vi=y" >> .config
+          echo "# CONFIG_PACKAGE_default-settings-chn is not set" >> .config
           echo "CONFIG_PACKAGE_curl=y" >> .config
           echo "CONFIG_PACKAGE_wget-ssl=y" >> .config
 
@@ -594,7 +587,7 @@ jobs:
             exit 1
           fi
           if [ "${{ matrix.passwall }}" = "true" ]; then
-            for req_pw in CONFIG_PACKAGE_luci-app-passwall2=y CONFIG_PACKAGE_luci-i18n-passwall2-vi=y CONFIG_PACKAGE_sing-box=y; do
+            for req_pw in CONFIG_PACKAGE_luci-app-passwall2=y CONFIG_PACKAGE_sing-box=y; do
               if ! grep -q "^${req_pw}$" .config; then
                 echo "::error::CRITICAL — ${req_pw} dropped by make defconfig!" >&2
                 exit 1
@@ -833,11 +826,11 @@ jobs:
                               if mk:
                                   kernel_ver = mk.group(1)
 
-          core_pkgs = ("luci-app-passwall2", "luci-i18n-passwall2-vi", "sing-box", "chinadns-ng", "geoview", "luci-app-passwall", "xray-core")
+          core_pkgs = ("luci-app-passwall2", "sing-box", "chinadns-ng", "geoview", "luci-app-passwall", "xray-core")
           has_pw = ("luci-app-passwall" in mf_pkgs) or ("luci-app-passwall2" in mf_pkgs)
           has_modem = "luci-app-doanduy-modem" in mf_pkgs
           found_cores = [p for p in core_pkgs if p in mf_pkgs]
-          pw_ver = "PassWall 2 (Tinh gọn Sing-Box + Nftables + Tiếng Việt)" if "luci-app-passwall2" in mf_pkgs else "PassWall"
+          pw_ver = "PassWall 2 (Sing-Box + Nftables)" if "luci-app-passwall2" in mf_pkgs else "PassWall"
           pw_line = f"✅ **CÓ tích hợp {pw_ver}** (`{', '.join(found_cores)}`)" if has_pw else "❌ **KHÔNG tích hợp PassWall** (Bản Thuần / No-PassWall)"
 
           accel_parts = []

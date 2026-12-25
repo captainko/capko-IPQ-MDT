@@ -522,7 +522,7 @@ def verify_rom_release_gate(
         if not ({"ip-tiny", "ip-full"} & packages):
             raise RuntimeError(f"[ROM GATE] {name} missing installed iproute2 provider (ip-tiny or ip-full required by Multi-WAN)")
         if has_pw:
-            missing = {"luci-app-passwall2", "luci-i18n-passwall2-vi", "sing-box"} - packages
+            missing = {"luci-app-passwall2", "sing-box"} - packages
             if missing or "xray-core" in packages:
                 raise RuntimeError(f"[ROM GATE] {name}: PassWall 2 package mismatch; missing {sorted(missing)}, xray-core={'xray-core' in packages}")
         elif {"luci-app-passwall", "luci-app-passwall2"} & packages:
