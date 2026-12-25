@@ -20,12 +20,6 @@ define Package/default-settings
   PKGARCH:=all
 endef
 
-define Package/default-settings-chn
-  $(Package/default-settings)
-  TITLE+= (Optimize for CHN users)
-  DEPENDS:=+default-settings +@LUCI_LANG_zh_Hans +luci-i18n-base-zh-cn
-endef
-
 define Build/Compile
 endef
 
@@ -34,10 +28,4 @@ define Package/default-settings/install
 	$(INSTALL_BIN) ./files/99-default-settings $(1)/etc/uci-defaults/
 endef
 
-define Package/default-settings-chn/install
-	$(INSTALL_DIR) $(1)/etc/uci-defaults
-	$(INSTALL_BIN) ./files/99-default-settings-chinese $(1)/etc/uci-defaults/
-endef
-
 $(eval $(call BuildPackage,default-settings))
-$(eval $(call BuildPackage,default-settings-chn))
