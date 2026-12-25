@@ -3,7 +3,7 @@ const ui = id => document.getElementById(id);
 const note = text => el("small", { text });
 let invalidPackages = [];
 let limits = {};
-const indexUrl = "https://raw.githubusercontent.com/captainko/ImmortalWrt-LuCI-Catalog/main/catalog/custom-roms-index.json";
+const indexUrl = "https://raw.githubusercontent.com/Doanduy09/Duydoan-LuCI-Catalog/main/catalog/custom-roms-index.json";
 
 function distance(a,b) {
   const row = Array.from({ length:b.length+1 }, (_,i) => i);

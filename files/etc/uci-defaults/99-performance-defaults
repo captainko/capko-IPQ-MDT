@@ -55,7 +55,7 @@ uci -q commit network
 # ImmortalWrt 5G Cellular WAN Firewall Integration (lookup wan zone by name, idempotent)
 wan_zone=$(uci show firewall 2>/dev/null | sed -n "s/^firewall\.\([^.=]*\)\.name='wan'$/\1/p" | head -n 1)
 if [ -n "$wan_zone" ]; then
-    for iface in immortalwrt_5g immortalwrt_5g_6; do
+    for iface in duydoan_5g duydoan_5g_6; do
         uci -q del_list "firewall.${wan_zone}.network=$iface"
         uci -q add_list "firewall.${wan_zone}.network=$iface"
     done

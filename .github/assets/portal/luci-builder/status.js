@@ -1,9 +1,9 @@
 "use strict";
 const checks = [
   ["Firmware Finder", "../data/devices.json", d=>d.devices?.length],
-  ["Catalog", "https://raw.githubusercontent.com/captainko/ImmortalWrt-LuCI-Catalog/main/catalog/custom-roms-index.json", d=>d.schema===2 && Array.isArray(d.assets)],
+  ["Catalog", "https://raw.githubusercontent.com/Doanduy09/Duydoan-LuCI-Catalog/main/catalog/custom-roms-index.json", d=>d.schema===2 && Array.isArray(d.assets)],
   ["Build relay · /stats", "https://debian.tail4005ab.ts.net:10000/stats", d=>d.ok],
-  ["GitHub Actions", "https://api.github.com/repos/captainko/ImmortalWrt-LuCI-Catalog/actions/workflows/custom-imagebuilder.yml", d=>d.state==="active"]
+  ["GitHub Actions", "https://api.github.com/repos/Doanduy09/Duydoan-LuCI-Catalog/actions/workflows/custom-imagebuilder.yml", d=>d.state==="active"]
 ];
 const retry = document.getElementById("retry");
 async function checkAll() {

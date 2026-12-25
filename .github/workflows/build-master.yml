@@ -427,7 +427,7 @@ jobs:
           echo "# CONFIG_PACKAGE_luci-app-passwall is not set" >> .config
           echo "# CONFIG_PACKAGE_luci-app-passwall2 is not set" >> .config
 
-          echo "CONFIG_PACKAGE_luci-app-immortalwrt-modem=y" >> .config
+          echo "CONFIG_PACKAGE_luci-app-doanduy-modem=y" >> .config
           echo "CONFIG_PACKAGE_default-settings=y" >> .config
           echo "# CONFIG_PACKAGE_default-settings-chn is not set" >> .config
           echo "CONFIG_PACKAGE_mkf2fs=y" >> .config
@@ -586,8 +586,8 @@ jobs:
               done
               ;;
           esac
-          if ! grep -q '^CONFIG_PACKAGE_luci-app-immortalwrt-modem=y$' .config; then
-            echo "::error::CRITICAL — luci-app-immortalwrt-modem=y dropped by make defconfig!" >&2
+          if ! grep -q '^CONFIG_PACKAGE_luci-app-doanduy-modem=y$' .config; then
+            echo "::error::CRITICAL — luci-app-doanduy-modem=y dropped by make defconfig!" >&2
             exit 1
           fi
           if grep -q '^CONFIG_USE_LLVM_BUILD=y$' .config; then
@@ -664,7 +664,7 @@ jobs:
           mkdir -p files/etc
           printf 'OTA_GROUP=%s\nOTA_BRANCH=%s\nOTA_STACK=%s\nOTA_PASSWALL=%s\nOTA_SOURCE_SHA=%s\nOTA_VERSION=%s\n' \
             "${{ matrix.tag_prefix }}" "master" "${{ env.EXPECTED_BUILD_STACK }}" "false" \
-            "${{ env.RELEASE_SOURCE_SHA }}" "${BUILD_DATE}-r${{ github.run_id }}-a${{ github.run_attempt }}" > files/etc/immortalwrt_ota
+            "${{ env.RELEASE_SOURCE_SHA }}" "${BUILD_DATE}-r${{ github.run_id }}-a${{ github.run_attempt }}" > files/etc/doanduy_ota
           ccache -M "$CCACHE_MAXSIZE" || true
           make -j"$(nproc)" -l"$(($(nproc) + 2))" || make -j1 V=s
           ccache -M "$CCACHE_MAXSIZE" -c || true
@@ -819,7 +819,7 @@ jobs:
 
           core_pkgs = ("luci-app-passwall", "luci-app-passwall2", "xray-core", "xray-plugin", "sing-box", "chinadns-ng", "haproxy")
           has_pw = ("luci-app-passwall" in mf_pkgs) or ("luci-app-passwall2" in mf_pkgs)
-          has_modem = "luci-app-immortalwrt-modem" in mf_pkgs
+          has_modem = "luci-app-doanduy-modem" in mf_pkgs
           found_cores = [p for p in core_pkgs if p in mf_pkgs]
           if has_pw:
               actual_badge = "[Có PassWall]"
@@ -846,7 +846,7 @@ jobs:
                   ef.write(f"FINAL_RELEASE_TITLE={final_rel_title}\n")
 
           k_label = f"Kernel {kernel_ver}" if kernel_ver else "SNAPSHOT Kernel 6.18"
-          modem_line = "✅ `luci-app-immortalwrt-modem` + `uqmi` + `umbim` + `atinout` + Auto-Mesh Đa Chip (tích hợp sẵn trong ROM)" if has_modem else "⚠️ Chưa phát hiện trong manifest"
+          modem_line = "✅ `luci-app-doanduy-modem` + `uqmi` + `umbim` + `atinout` + Auto-Mesh Đa Chip (tích hợp sẵn trong ROM)" if has_modem else "⚠️ Chưa phát hiện trong manifest"
           clean_title = re.sub(r"\s*\[(Có PassWall|Không PassWall|Passwall)\]", "", title).strip()
           lines = [
               "> 🔎 **Tìm nhanh đúng ROM cho thiết bị của bạn (gõ tên router ra TẤT CẢ phiên bản & link tải trực tiếp):** 👉 **[Mở Công Cụ Tìm Kiếm Thiết Bị](https://captainko.github.io/capko-IPQ-MDT/)**",

@@ -30,7 +30,7 @@ for (const [pid,g] of [["xiaomi_ax3600",4],["jdcloud_re-cs-02",5]]) {
 const assets = [1, 4, 6].map(i => {
   const name = "immortalwrt-custom-" + devices[i].pid + "-sqm-sysupgrade.bin";
   return { name, size: 1024, browser_download_url:
-    "https://github.com/captainko/ImmortalWrt-LuCI-Catalog/releases/download/custom-roms/" + name };
+    "https://github.com/Doanduy09/Duydoan-LuCI-Catalog/releases/download/custom-roms/" + name };
 });
 
 async function check(browser, width) {
@@ -137,7 +137,7 @@ async function check(browser, width) {
     const match = await firmwareMatcher(pid,["luci-app-sqm"],()=>"123");
     return ["-run124","-run123",""].map(run=>{
       const name="immortalwrt-custom-"+pid+"-sqm"+run+"-sysupgrade.bin";
-      return match({name,size:100,browser_download_url:"https://github.com/captainko/ImmortalWrt-LuCI-Catalog/releases/download/custom-roms/"+name});
+      return match({name,size:100,browser_download_url:"https://github.com/Doanduy09/Duydoan-LuCI-Catalog/releases/download/custom-roms/"+name});
     });
   },stock),[false,true,false]);
   await build.click();

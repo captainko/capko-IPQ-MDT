@@ -27,7 +27,7 @@ update_leds() {
         fi
     done
 
-    local rf_json="/tmp/immortalwrt5g_signal_cache_json"
+    local rf_json="/tmp/duydoan5g_signal_cache_json"
     [ -f "$rf_json" ] || ubus -t 8 call modem_ctrl cell_info >/dev/null 2>&1 || true
     [ -f "$rf_json" ] || rf_json="/tmp/rf_signal_stats.json"
     local has_5g=0
@@ -59,7 +59,7 @@ update_leds() {
             fi
         fi
     else
-        for cf in /tmp/immortalwrt5g_signal_cache_*; do
+        for cf in /tmp/duydoan5g_signal_cache_*; do
             [ -f "$cf" ] || continue
             case "$cf" in *.tmp|*_json) continue ;; esac
             local C_RAT="" C_BAND="" C_PCT="" k="" v=""

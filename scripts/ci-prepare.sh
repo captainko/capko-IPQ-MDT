@@ -16,13 +16,13 @@ if [[ ! "$modem_sha" =~ ^[0-9a-f]{40}$ ]]; then
 fi
 modem_tmp="$(mktemp -d)"
 trap 'rm -rf "$modem_tmp"' EXIT
-rm -rf package/luci-app-immortalwrt-modem
+rm -rf package/luci-app-doanduy-modem
 git init -q "$modem_tmp"
-git -C "$modem_tmp" fetch -q --depth 1 https://github.com/captainko/luci-app-immortalwrt-modem.git "$modem_sha"
+git -C "$modem_tmp" fetch -q --depth 1 https://github.com/Doanduy09/luci-app-doanduy-modem.git "$modem_sha"
 git -C "$modem_tmp" checkout -q --detach FETCH_HEAD
 echo ">> ImmortalWrt modem source: $modem_sha"
-cp -r "$modem_tmp/luci-app-immortalwrt-modem" package/
-modem_makefile=package/luci-app-immortalwrt-modem/Makefile
+cp -r "$modem_tmp/luci-app-doanduy-modem" package/
+modem_makefile=package/luci-app-doanduy-modem/Makefile
 modem_version=$(sed -n 's/^PKG_VERSION[[:space:]]*:=[[:space:]]*//p' "$modem_makefile")
 modem_release=$(sed -n 's/^PKG_RELEASE[[:space:]]*:=[[:space:]]*//p' "$modem_makefile")
 if [[ ! "$modem_version" =~ ^[0-9]+(\.[0-9]+)+$ || ! "$modem_release" =~ ^[0-9]+$ ]]; then
@@ -122,7 +122,7 @@ IOSM_EOF
   echo "  [FIXED] Restored missing KernelPackage/iosm definition in $NETDEV_MK."
 fi
 
-# Purge any legacy /etc/init.d/all or all.enc (replaced 100% by immortalwrt5g dialer + auto_mesh)
+# Purge any legacy /etc/init.d/all or all.enc (replaced 100% by duydoan5g dialer + auto_mesh)
 rm -f package/base-files/files/etc/init.d/all package/base-files/files/etc/init.d/all.enc \
       files/etc/init.d/all files/etc/init.d/all.enc \
       package/base-files/files/etc/uci-defaults/99-qmodem-pcie files/etc/uci-defaults/99-qmodem-pcie 2>/dev/null || true
@@ -472,7 +472,7 @@ if [ -f "$MTWIFI_UC" ]; then
   fi
 fi
 
-# Keep all configured interfaces (including down/unaddressed immortalwrt5g modems) visible in LuCI Network->Interfaces management grid
+# Keep all configured interfaces (including down/unaddressed duydoan5g modems) visible in LuCI Network->Interfaces management grid
 
 if [ -f feeds/packages/net/haproxy/Makefile ]; then
   sed -i '/USE_QUIC=1/d; /USE_QUIC_OPENSSL_COMPAT=1/d' feeds/packages/net/haproxy/Makefile
@@ -640,7 +640,7 @@ for xd in files/etc/init.d files/etc/uci-defaults files/usr/bin files/etc/hotplu
   [ -d "$xd" ] && find "$xd" -type f -exec chmod +x {} + 2>/dev/null || true
 done
 for d in files/etc files/usr package/base-files/files/etc/uci-defaults package/base-files/files/usr/bin \
-         package/luci-app-immortalwrt-modem/root target/linux/mediatek/filogic/base-files/lib/upgrade \
+         package/luci-app-doanduy-modem/root target/linux/mediatek/filogic/base-files/lib/upgrade \
          target/linux/mediatek/filogic/base-files/etc target/linux/mediatek/mt7622/base-files \
          target/linux/ipq40xx/base-files/lib/upgrade target/linux/qualcommax/ipq50xx/base-files \
          target/linux/ramips/mt7621/base-files/lib/upgrade target/linux/qualcommax/base-files \

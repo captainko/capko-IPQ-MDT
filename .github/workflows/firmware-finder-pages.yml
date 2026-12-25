@@ -85,7 +85,7 @@ jobs:
                       break
               return re.sub(r"-(?:squashfs-)?(?:sysupgrade|combined-efi|combined|factory|initramfs(?:-kernel)?)$", "", s, flags=re.I)
 
-          repo = "captainko/ImmortalWrt-LuCI-Catalog"
+          repo = "Doanduy09/Duydoan-LuCI-Catalog"
           headers = {"Accept": "application/vnd.github+json", "User-Agent": "ImmortalWrt-Portal"}
           gh_tok = os.environ.get("GH_TOKEN", "").strip()
           if gh_tok:
@@ -179,7 +179,7 @@ jobs:
                       break
               return re.sub(r"-(?:squashfs-)?(?:sysupgrade|combined-efi|combined|factory|initramfs(?:-kernel)?)$", "", s, flags=re.I)
 
-          repo = "captainko/ImmortalWrt-LuCI-Catalog"
+          repo = "Doanduy09/Duydoan-LuCI-Catalog"
           headers = {"Accept": "application/vnd.github+json", "User-Agent": "ImmortalWrt-Portal"}
           gh_tok = os.environ.get("GH_TOKEN", "").strip()
           if gh_tok:
