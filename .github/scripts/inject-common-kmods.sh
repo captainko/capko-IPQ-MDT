@@ -263,7 +263,6 @@ CONFIG_PACKAGE_ucode-mod-lua=y
 # CONFIG_LUCI_LANG_zh_Hans is not set
 CONFIG_PACKAGE_default-settings=y
 # CONFIG_PACKAGE_default-settings-chn is not set
-CONFIG_LUCI_LANG_vi=y
 CONFIG_PACKAGE_htop=y
 CONFIG_PACKAGE_iperf3=y
 CONFIG_PACKAGE_ethtool=y
@@ -405,7 +404,6 @@ CONFIG_PACKAGE_ucode-mod-lua=y
 # CONFIG_LUCI_LANG_zh_Hans is not set
 CONFIG_PACKAGE_default-settings=y
 # CONFIG_PACKAGE_default-settings-chn is not set
-CONFIG_LUCI_LANG_vi=y
 CONFIG_PACKAGE_htop=y
 CONFIG_PACKAGE_iperf3=y
 CONFIG_PACKAGE_ethtool=y

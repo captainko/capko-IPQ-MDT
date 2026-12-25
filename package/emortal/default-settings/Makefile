@@ -16,7 +16,7 @@ define Package/default-settings
   SECTION:=luci
   CATEGORY:=LuCI
   TITLE:=LuCI support for Default Settings
-  DEPENDS:=+luci +@LUCI_LANG_vi +luci-i18n-base-vi
+  DEPENDS:=+luci
   PKGARCH:=all
 endef
 
