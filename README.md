@@ -6,7 +6,7 @@
 
 Ngày 24/12/2026, Finder có **687 hồ sơ thiết bị đã phát hành trong 26 nhóm ROM**. Một model có thể có nhiều cấu hình phân vùng. Xem số liệu cập nhật ngay trên Finder.
 
-1. Chọn **VI** hoặc **EN**. Trình duyệt ghi nhớ lựa chọn cho cả hai trang. Tìm model, kiểm tra phiên bản phần cứng, loại bộ nhớ và layout U-Boot trước khi tải.
+1. Cổng web hiển thị bằng tiếng Anh. Tìm model, kiểm tra phiên bản phần cứng, loại bộ nhớ và layout U-Boot trước khi tải.
 2. Mở **Tùy chọn LuCI** từ đúng hồ sơ thiết bị. Chọn nhánh firmware nếu có nhiều lựa chọn. Các liên kết mặc định và nhãn PassWall 2 phụ thuộc vào nhánh đang chọn. Với Viettel vAP-120WD, danh mục có tệp PassWall 2 nhưng nên dùng bản thuần do RAM 128 MB.
 3. Chọn gói, kiểm tra IP LAN và hostname, rồi bấm **Build ROM**. Mặc định yêu cầu đi qua dịch vụ chuyển tiếp (relay). Nếu đã lưu token, trình duyệt gửi yêu cầu trực tiếp tới GitHub Actions. Dung lượng gói chỉ là ước tính. Lịch sử có thể gồm nhiều nhánh, hãy đối chiếu thông tin bản build và SHA-256 trước khi nạp.
 

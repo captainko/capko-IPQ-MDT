@@ -84,14 +84,11 @@ async function check(browser, width) {
   }
   for (const ip of ["0.0.0.0", "0.2.3.4", "127.0.0.1", "224.0.0.1", "240.0.0.1", "255.255.255.255"]) {
     await id("lan-ip").fill(ip);
-    assert.match(await id("network-error").innerText(), /dải đặc biệt/);
+    assert.match(await id("network-error").innerText(), /special-use range/);
     assert.ok(await build.isDisabled());
     assert.equal(await id("command").textContent(), "");
     assert.equal(await id("uci-preview").textContent(), "");
   }
-  await page.locator(".portal-language [lang=en]").click();
-  assert.match(await id("network-error").innerText(), /special-use range/);
-  await page.locator(".portal-language [lang=vi]").click();
   for (const ip of ["10.0.1.0", "10.0.0.255"]) {
     await id("lan-ip").fill(ip);
     assert.ok(await build.isEnabled());
@@ -118,10 +115,8 @@ async function check(browser, width) {
   await id("source-mode").selectOption("build");
   assert.match(await id("source-command").textContent(), /passwall=true -f mode=build/);
   assert.doesNotMatch(await id("source-command").textContent(), /192\.168|Duy-Test|sqm/);
-  await page.locator(".portal-language [lang=en]").click();
   assert.match(await id("suite-warning").innerText(), /Excludes/);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-  await page.locator(".portal-language [lang=vi]").click();
   await id("modem-manager").selectOption("none");
   assert.match(await id("source-command").textContent(), /manager=none/);
   await id("modem-manager").selectOption("doanduy");
@@ -151,7 +146,6 @@ async function check(browser, width) {
   await page.locator("#live-result a").waitFor();
   assert.deepEqual(posts, [{ profile: stock, target: "mediatek/filogic", ib_tag: master,
     packages: ["luci-app-sqm"], lan_ip: "192.168.10.1", hostname: "Duy-Test" }]);
-  await page.locator(".portal-language [lang=en]").click();
   assert.ok(await build.isDisabled());
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await id("ib-select").selectOption({ index: 0 });

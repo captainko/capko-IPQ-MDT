@@ -1,32 +1,8 @@
 import { english } from "./english.js?v=20261224m";
 
-const storageKey = "duydoan.portal.language";
 const attributes = ["placeholder", "title", "aria-label"];
 const original = new WeakMap();
-const skip = "script,style,pre,code,textarea,.portal-language";
-const css = document.createElement("link");
-css.rel = "stylesheet";
-css.href = new URL("./i18n.css?v=20261224g", import.meta.url);
-document.head.append(css);
-
-const picker = document.createElement("div");
-picker.className = "portal-language";
-picker.setAttribute("role", "group");
-picker.setAttribute("aria-label", "Ngôn ngữ / Language");
-for (const [lang, label] of [["vi", "Tiếng Việt"], ["en", "English"]]) {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.lang = lang;
-  button.title = label;
-  button.setAttribute("aria-label", label);
-  button.textContent = lang.toUpperCase();
-  button.addEventListener("click", () => {
-    setLanguage(lang);
-    try { localStorage.setItem(storageKey, lang); } catch { /* Private browsing */ }
-  });
-  picker.append(button);
-}
-(document.querySelector(".topbar-actions") || document.querySelector(".topbar-inner")).append(picker);
+const skip = "script,style,pre,code,textarea";
 
 // Keep the latest source for each field. The portal can replace counts and status
 // messages while English is active. Never write to form values, links or commands.
@@ -35,21 +11,14 @@ function translate(node, attr = "") {
   if (!value) return;
   const fields = original.get(node);
   const saved = fields?.get(attr);
-  let next;
-  if (document.documentElement.lang === "en") {
-    if (saved?.en === value) return;
-    const key = value.trim();
-    if (!key) return;
-    const text = english(key);
-    if (text === key) return;
-    next = value.replace(key, () => text);
-    if (!fields) original.set(node, new Map());
-    original.get(node).set(attr, { vi: value, en: next });
-  } else {
-    if (saved?.en !== value) return;
-    next = saved.vi;
-    fields.delete(attr);
-  }
+  if (saved?.en === value) return;
+  const key = value.trim();
+  if (!key) return;
+  const text = english(key);
+  if (text === key) return;
+  const next = value.replace(key, () => text);
+  if (!fields) original.set(node, new Map());
+  original.get(node).set(attr, { en: next });
   if (attr) node.setAttribute(attr, next);
   else node.data = next;
 }
@@ -103,20 +72,6 @@ function observeEnglish() {
   });
 }
 
-function setLanguage(lang) {
-  observer.disconnect();
-  const changed = document.documentElement.lang !== lang;
-  document.documentElement.lang = lang;
-  for (const button of picker.children) button.setAttribute("aria-pressed", String(button.lang === lang));
-  if (changed || lang === "en") visit(document.documentElement);
-  if (lang === "en") observeEnglish();
-}
-
-let initial = "vi";
-try { if (localStorage.getItem(storageKey) === "en") initial = "en"; } catch { /* Use Vietnamese */ }
-setLanguage(initial);
-window.addEventListener("pageshow", event => {
-  if (event.persisted) {
-    try { setLanguage(localStorage.getItem(storageKey) === "en" ? "en" : "vi"); } catch { /* Keep selection */ }
-  }
-});
+document.documentElement.lang = "en";
+visit(document.documentElement);
+observeEnglish();
