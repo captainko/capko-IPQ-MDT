@@ -23,30 +23,30 @@ def infer_group_meta(grp: str, data: dict) -> tuple[str, bool]:
     passwall = bool(data.get("passwall")) or ("-passwall" in low)
     branch = str(data.get("branch") or "").strip()
     if not branch:
-        if low.startswith("duydoan-6.12-filogic-"):
+        if low.startswith("immortalwrt-6.12-filogic-"):
             branch = "filogic-wed-25.12"
-        elif low.startswith("duydoan-6.12-fullnss-"):
+        elif low.startswith("immortalwrt-6.12-fullnss-"):
             branch = "qualcomm-nss-25.12"
-        elif low.startswith("duydoan-wifi7-qualcommbe-"):
+        elif low.startswith("immortalwrt-wifi7-qualcommbe-"):
             branch = "qualcommbe-wifi7"
         elif "rockchip" in low:
             branch = "rockchip"
-        elif low.startswith("duydoan-master-passwall-"):
+        elif low.startswith("immortalwrt-master-passwall-"):
             branch = "master-passwall"
-        elif low.startswith("duydoan-master-"):
+        elif low.startswith("immortalwrt-master-"):
             branch = "master"
     return branch, passwall
 
 
 def main() -> int:
-    repo = os.environ.get("GH_REPO") or os.environ.get("GITHUB_REPOSITORY") or "Doanduy09/Duydoan-IPQ-MDT"
+    repo = os.environ.get("GH_REPO") or os.environ.get("GITHUB_REPOSITORY") or "captainko/capko-IPQ-MDT"
     cur_tok = (os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or "").strip()
     fb_tok = (os.environ.get("FALLBACK_GITHUB_TOKEN") or os.environ.get("ART_TOKEN") or "").strip()
     if cur_tok and fb_tok and cur_tok != fb_tok:
         try:
             req = urllib.request.Request(
                 f"https://api.github.com/repos/{repo}",
-                headers={"Authorization": f"Bearer {cur_tok}", "Accept": "application/vnd.github+json", "User-Agent": "duydoan-board-catalog"},
+                headers={"Authorization": f"Bearer {cur_tok}", "Accept": "application/vnd.github+json", "User-Agent": "immortalwrt-board-catalog"},
             )
             with urllib.request.urlopen(req, timeout=15) as resp:
                 body = json.loads(resp.read().decode("utf-8", errors="replace") or "{}")
@@ -65,13 +65,13 @@ def main() -> int:
     seckey = os.environ.get("OTA_USIGN_SECKEY", "").strip()
     with tempfile.TemporaryDirectory() as td:
         tdir = Path(td)
-        r = gh(["release", "download", "ota-manifest", "--repo", repo, "-p", "Duydoan-*.json", "-D", str(tdir)], check=False)
+        r = gh(["release", "download", "ota-manifest", "--repo", repo, "-p", "ImmortalWrt-*.json", "-D", str(tdir)], check=False)
         if r.returncode != 0:
             print(f"[WARN] Could not download ota-manifest/*.json: {r.stderr.strip()}")
             return 0
         boards = []
         groups = []
-        for jf in sorted(tdir.glob("Duydoan-*.json")):
+        for jf in sorted(tdir.glob("ImmortalWrt-*.json")):
             try:
                 data = json.loads(jf.read_text(encoding="utf-8"))
             except Exception:
@@ -130,7 +130,7 @@ def main() -> int:
                     sig = Ed25519PrivateKey.from_private_bytes(raw_sk[40:72]).sign(cat_p.read_bytes())
                     sig_b64 = base64.b64encode(b"Ed" + raw_sk[32:40] + sig).decode("ascii")
                     sig_p = tdir / "catalog.json.sig"
-                    sig_p.write_text(f"untrusted comment: signed by DOANDUY OTA CI\n{sig_b64}\n", encoding="utf-8")
+                    sig_p.write_text(f"untrusted comment: signed by IMMORTALWRT OTA CI\n{sig_b64}\n", encoding="utf-8")
                     uploads.append(str(sig_p))
             except Exception as exc:
                 print(f"[WARN] Could not sign catalog.json: {exc}")

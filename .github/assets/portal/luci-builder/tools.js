@@ -3,7 +3,7 @@ const ui = id => document.getElementById(id);
 const note = text => el("small", { text });
 let invalidPackages = [];
 let limits = {};
-const indexUrl = "https://raw.githubusercontent.com/Doanduy09/Duydoan-LuCI-Catalog/main/catalog/custom-roms-index.json";
+const indexUrl = "https://raw.githubusercontent.com/captainko/ImmortalWrt-LuCI-Catalog/main/catalog/custom-roms-index.json";
 
 function distance(a,b) {
   const row = Array.from({ length:b.length+1 }, (_,i) => i);
@@ -51,7 +51,7 @@ function checkSelection(totalKb) {
     if (selected.length>1) warnings.append(note("Kiểm tra dịch vụ trùng chức năng hoặc cổng."), el("code",{text:group+" · "+selected.join(" + ")}));
   }
   const size = currentRoms().find(x=>!x.g.passwall)?.b.f?.find(f=>f[1]==="sysupgrade")?.[2];
-  const max = state.ibTag?.startsWith("ib-Duydoan-Master-") && limits[state.profile];
+  const max = state.ibTag?.startsWith("ib-ImmortalWrt-Master-") && limits[state.profile];
   const meter = ui("meter-fill");
   meter.parentElement.hidden = !(max && size);
   const estimate = ui("estimate");
@@ -84,7 +84,7 @@ function compareImages() {
       for (const [name,type,size,sha] of b.f || []) {
         details.append(el("a",{href:g.dl_base+name,text:type+" · "+fmtBytesMb(size),title:name}),
           el("code",{text:"SHA-256 "+(sha || "—")}));
-        if (/^[a-f0-9]{64}$/i.test(sha) && g.hardware_verified_sha256 === sha && g.hardware_report?.startsWith("https://github.com/Doanduy09/"))
+        if (/^[a-f0-9]{64}$/i.test(sha) && g.hardware_verified_sha256 === sha && g.hardware_report?.startsWith("https://github.com/captainko/"))
           details.append(el("a",{href:g.hardware_report,text:"Hardware Verified ↗"}));
       }
       details.append(releaseStatus(g));
@@ -148,7 +148,7 @@ function releaseStatus(g) {
   button.onclick = async () => {
     button.disabled = true;
     try {
-      const url = "https://api.github.com/repos/Doanduy09/Duydoan-IPQ-MDT/releases/tags/"+encodeURIComponent(g.tag);
+      const url = "https://api.github.com/repos/captainko/capko-IPQ-MDT/releases/tags/"+encodeURIComponent(g.tag);
       const r = await fetch(url,{signal:AbortSignal.timeout(8000)});
       const data = await r.json();
       if (!r.ok || !g.tag || data.tag_name !== g.tag || data.draft) throw Error();
@@ -163,13 +163,13 @@ function releaseStatus(g) {
 }
 
 function sourceBuild() {
-  return ui("modem-manager").value !== "doanduy" || ui("source-toggle").checked;
+  return ui("modem-manager").value !== "immortalwrt" || ui("source-toggle").checked;
 }
 
 function renderSource() {
   const manager = ui("modem-manager").value;
   const enabled = sourceBuild();
-  ui("source-choice").classList.toggle("hidden", manager !== "doanduy");
+  ui("source-choice").classList.toggle("hidden", manager !== "immortalwrt");
   ui("source-panel").classList.toggle("hidden", !enabled);
   ui("quick-panel").classList.toggle("hidden", enabled);
   ui("quick-build").classList.toggle("hidden", enabled);
@@ -177,7 +177,7 @@ function renderSource() {
   ui("source-command").textContent = "";
   ui("source-copy").disabled = true;
   if (!enabled) return;
-  ui("suite-warning").classList.toggle("hidden", manager === "doanduy");
+  ui("suite-warning").classList.toggle("hidden", manager === "immortalwrt");
   const targets = {
     "qualcommax/ipq807x":"ipq807x", "qualcommax/ipq60xx":"ipq60xx",
     "qualcommbe/ipq53xx":"ipq53xx", "qualcommbe/ipq95xx":"ipq95xx",
@@ -195,7 +195,7 @@ function renderSource() {
   }
   const options = {target, profile:state.profile, manager,
     passwall:master && ui("source-passwall").checked, mode:ui("source-mode").value};
-  ui("source-command").textContent = "gh workflow run modem-source.yml -R Doanduy09/Duydoan-IPQ-MDT --ref master " +
+  ui("source-command").textContent = "gh workflow run modem-source.yml -R captainko/capko-IPQ-MDT --ref master " +
     Object.entries(options).map(([name,value])=>"-f "+name+"="+value).join(" ");
   ui("source-copy").disabled = false;
 }

@@ -1,4 +1,4 @@
-# Third-Party Licenses & Firmware Binary Notice — Duydoan-IPQ-MDT
+# Third-Party Licenses & Firmware Binary Notice — capko-IPQ-MDT
 
 1. **OpenWrt / ImmortalWrt Base, Linux Kernel & Open-Source Packages (`GPL-2.0-only`)**:
    - The core build system, Linux kernel trees, `mac80211`/`mt76`/`ath12k` drivers, and `qca-nss-*` open-source kernel modules follow `GPL-2.0-only` (see `LICENSE` and `LICENSES/`).

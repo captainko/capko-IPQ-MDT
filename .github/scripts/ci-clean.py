@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
 """
-Pre-Build & Post-Publish GitHub CI Cleanup for Doanduy09/Duydoan-IPQ-MDT.
+Pre-Build & Post-Publish GitHub CI Cleanup for captainko/capko-IPQ-MDT.
 - --pre-build: Run at start of `plan` job before matrix builds start.
   Deletes old failed/cancelled runs (keeps max 1 recent success run), completed-run
   artifacts, orphan draft releases matching the rebuilt prefixes, legacy caches,
@@ -92,7 +92,7 @@ def probe_and_fallback_github_token(repo: str) -> None:
                 "Authorization": f"Bearer {tok}",
                 "Accept": "application/vnd.github+json",
                 "X-GitHub-Api-Version": "2022-11-28",
-                "User-Agent": "duydoan-ci-clean",
+                "User-Agent": "immortalwrt-ci-clean",
             },
         )
         try:
@@ -598,7 +598,7 @@ def main() -> int:
                 repo, active_ids, run_cache, fallback_pub_active=fallback_pub_active, superseded_run_ids=superseded_ids
             )
             if art_ok:
-                # Draft deletion is coordinated exclusively by Auto-Clean.yml under the shared duydoan-release-mutation lock
+                # Draft deletion is coordinated exclusively by Auto-Clean.yml under the shared immortalwrt-release-mutation lock
                 purge_old_workflow_runs(repo, wf_name, cur_run_id, keep_success=1, protected_run_ids=protected_runs)
             else:
                 print(">> [PRE-CLEAN] Skipping run purge (fail-closed: artifact lookup failed).", flush=True)
@@ -611,7 +611,7 @@ def main() -> int:
     keep = int(os.environ.get("KEEP_RELEASES", "2"))
     if tag and not args.workflow_only:
         purge_old_published_for_tag(repo, tag, keep_releases=keep)
-    if os.environ.get("DOANDUY_SKIP_POST_WORKFLOW_CLEAN") == "1" and not args.workflow_only:
+    if os.environ.get("IMMORTALWRT_SKIP_POST_WORKFLOW_CLEAN") == "1" and not args.workflow_only:
         return 0
     cur_run_id = int(os.environ.get("CUR_RUN_ID") or os.environ.get("GITHUB_RUN_ID") or "0")
     wf_name = (os.environ.get("WF_NAME") or os.environ.get("GITHUB_WORKFLOW") or "").strip()

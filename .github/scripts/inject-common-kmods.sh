@@ -9,7 +9,7 @@ MODE=""
 STACK=""
 SKIP_FG=0
 EXCL_OUT=""
-LEAN_16M="${DOANDUY_LEAN_16M:-${LEAN_16M:-0}}"
+LEAN_16M="${IMMORTALWRT_LEAN_16M:-${LEAN_16M:-0}}"
 shift 1 2>/dev/null || true
 while [ $# -gt 0 ]; do
     case "$1" in
@@ -741,7 +741,7 @@ EOF
 fi
 
 # Strip legacy batman-adv & EasyMesh/prplMesh/DAWN bloat across all flash tiers & branches
-# (Empirically breaks NSS/WED hardware offload; DOANDUY Auto-Mesh handles cross-chip 802.11k/v & TQ-255 natively)
+# (Empirically breaks NSS/WED hardware offload; IMMORTALWRT Auto-Mesh handles cross-chip 802.11k/v & TQ-255 natively)
 sed -i '/^CONFIG_PACKAGE_kmod-batman-adv=/d; /^CONFIG_PACKAGE_batctl/d; /^CONFIG_PACKAGE_luci-proto-batman-adv=/d; /^CONFIG_PACKAGE_easymesh=/d; /^CONFIG_PACKAGE_luci-app-easymesh=/d; /^CONFIG_PACKAGE_prplmesh/d; /^CONFIG_PACKAGE_dawn=/d; /^CONFIG_PACKAGE_luci-app-dawn=/d' "$CFG"
 cat << 'EOF' >> "$CFG"
 # CONFIG_PACKAGE_kmod-batman-adv is not set

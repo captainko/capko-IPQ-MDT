@@ -1,9 +1,9 @@
 /* [VERIFIED-GOLDEN: firmware-finder-portal-ui-v3 | 2026-12-19 | DO NOT MODIFY UNLESS TARGETED] */
-/* Duydoan Firmware Finder - Zero-XSS, Zero-Dependency Client Search */
+/* ImmortalWrt Firmware Finder - Zero-XSS, Zero-Dependency Client Search */
 (function () {
   "use strict";
 
-  const ALLOWED_URL_PREFIX = "https://github.com/Doanduy09/Duydoan-IPQ-MDT/";
+  const ALLOWED_URL_PREFIX = "https://github.com/captainko/capko-IPQ-MDT/";
   const PAGE_SIZE = 40;
 
   const NAT_COLLATOR = new Intl.Collator("vi", { numeric: true, sensitivity: "base" });
@@ -74,7 +74,7 @@
       tier: "Tầng 2 · Hệ Thống & Điều Phối Tự Động (5 Workflows)",
       items: [
         { name: "[2-System] 01 - Lịch Build Tự Động Hằng Đêm (Nightly Orchestrator)", file: "nightly-orchestrator.yml", branch: "master", desc: "Chạy 23:37 ICT hằng đêm, chia 18/20 slot build đủ 26/26 nhóm ROM" },
-        { name: "[2-System] 02 - Sync Upstream ImmortalWrt (SNAPSHOT K6.18)", file: "sync-immortalwrt.yml", branch: "master", desc: "Trial-Before-Push đồng bộ nguồn ImmortalWrt mà bảo toàn toàn bộ cấu hình Doanduy" },
+        { name: "[2-System] 02 - Sync Upstream ImmortalWrt (SNAPSHOT K6.18)", file: "sync-immortalwrt.yml", branch: "master", desc: "Trial-Before-Push đồng bộ nguồn ImmortalWrt mà bảo toàn toàn bộ cấu hình ImmortalWrt" },
         { name: "[2-System] 03 - Auto-Clean & Release Purge", file: "Auto-Clean.yml", branch: "master", desc: "Giữ 2 bản mới nhất/nhóm, gắn nhãn Rollback, dọn cache/artifact & cập nhật Portal" },
         { name: "[2-System] 04 - Firmware Finder & Device Portal (GitHub Pages)", file: "firmware-finder-pages.yml", branch: "master", desc: "Tổng hợp thiết bị từ 26 Release mới nhất lên trang Tìm Kiếm & Mục Lục OTA" },
         { name: "[2-System] 05 - Security & Upstream Drift Watch (25.12 / LEDE)", file: "security-drift-watch.yml", branch: "master", desc: "Theo dõi cập nhật bảo mật định kỳ Chủ Nhật hằng tuần" },
@@ -84,7 +84,7 @@
       tier: "Tầng 3 · Tiện Ích & Hỗ Trợ (3 Workflows)",
       items: [
         { name: "[3-Utility] 01 - Publish Pending Fallback Releases", file: "publish-pending-fallbacks.yml", branch: "master", desc: "Phát hành bù các artifact release-fallback-* chưa kịp đăng" },
-        { name: "[3-Utility] 02 - Bump Embedded Modem Suite Pin (6 Branches)", file: "bump-modem-pin.yml", branch: "master", desc: "Cập nhật đồng bộ commit luci-app-doanduy-modem trên cả 6 nhánh" },
+        { name: "[3-Utility] 02 - Bump Embedded Modem Suite Pin (6 Branches)", file: "bump-modem-pin.yml", branch: "master", desc: "Cập nhật đồng bộ commit luci-app-immortalwrt-modem trên cả 6 nhánh" },
         { name: "[3-Utility] 03 - Auto-Triage Issue & Flash Safety Hint", file: "issue-triage.yml", branch: "master", desc: "Tự động phân loại chip và nhắc cảnh báo nạp firmware an toàn trên Issues" },
       ],
     },
@@ -233,8 +233,8 @@
       flash.w === 0
         ? "LAN: http://192.168.1.1 (user: root · mật khẩu để trống)  |  Thiết bị cổng mạng LAN (không phát Wi-Fi mặc định — cắm cáp LAN trực tiếp)"
         : flash.w === 2
-        ? "LAN: http://192.168.1.1 (user: root · mật khẩu để trống)  |  Cắm dây cổng LAN để cấu hình (nếu bo mạch gắn sẵn card Wi-Fi sẽ phát DOANDUY_2.4G / DOANDUY_5G)"
-        : "LAN: http://192.168.1.1 (user: root · mật khẩu để trống)  |  Wi-Fi mặc định: DOANDUY_2.4G / DOANDUY_5G (hãy đặt mật khẩu ngay sau khi đăng nhập)";
+        ? "LAN: http://192.168.1.1 (user: root · mật khẩu để trống)  |  Cắm dây cổng LAN để cấu hình (nếu bo mạch gắn sẵn card Wi-Fi sẽ phát IMMORTALWRT_2.4G / IMMORTALWRT_5G)"
+        : "LAN: http://192.168.1.1 (user: root · mật khẩu để trống)  |  Wi-Fi mặc định: IMMORTALWRT_2.4G / IMMORTALWRT_5G (hãy đặt mật khẩu ngay sau khi đăng nhập)";
 
     return el("div", { class: "flash-guide-box" }, [
       el("div", { class: "flash-guide-head" }, [
@@ -329,7 +329,7 @@
   function initTheme() {
     let saved = "system";
     try {
-      const v = localStorage.getItem("duydoan-theme");
+      const v = localStorage.getItem("immortalwrt-theme");
       if (v === "light" || v === "dark" || v === "system") saved = v;
     } catch (_) {}
 
@@ -337,8 +337,8 @@
       if (theme === "system") document.documentElement.removeAttribute("data-theme");
       else document.documentElement.setAttribute("data-theme", theme);
       try {
-        if (theme === "system") localStorage.removeItem("duydoan-theme");
-        else localStorage.setItem("duydoan-theme", theme);
+        if (theme === "system") localStorage.removeItem("immortalwrt-theme");
+        else localStorage.setItem("immortalwrt-theme", theme);
       } catch (_) {}
       document.querySelectorAll(".theme-btn").forEach((btn) => {
         const active = btn.dataset.theme === theme;
@@ -701,25 +701,25 @@
       }
 
       const IB_MAP = {
-        "Duydoan-6.12-Filogic-MT7981-HNAT-WED": { prio: 1, target: "mediatek/filogic", ibTag: "ib-Duydoan-6.12-Filogic-MT7981-HNAT-WED" },
-        "Duydoan-6.12-Filogic-MT7986-HNAT-WED": { prio: 1, target: "mediatek/filogic", ibTag: "ib-Duydoan-6.12-Filogic-MT7986-HNAT-WED" },
-        "Duydoan-6.12-FullNSS-IPQ60xx": { prio: 1, target: "qualcommax/ipq60xx", ibTag: "ib-Duydoan-6.12-FullNSS-IPQ60xx" },
-        "Duydoan-6.12-FullNSS-IPQ807x": { prio: 1, target: "qualcommax/ipq807x", ibTag: "ib-Duydoan-6.12-FullNSS-IPQ807x" },
-        "Duydoan-Master-MediaTek-Filogic-All": { prio: 2, target: "mediatek/filogic", ibTag: "ib-Duydoan-Master-MediaTek-Filogic-All" },
-        "Duydoan-Master-MediaTek-MT7622": { prio: 2, target: "mediatek/mt7622", ibTag: "ib-Duydoan-Master-MediaTek-MT7622" },
-        "Duydoan-Master-Qualcommax-IPQ50xx": { prio: 2, target: "qualcommax/ipq50xx", ibTag: "ib-Duydoan-Master-Qualcommax-IPQ50xx" },
-        "Duydoan-Master-Ramips-MT7621": { prio: 2, target: "ramips/mt7621", ibTag: "ib-Duydoan-Master-Ramips-MT7621" },
-        "Duydoan-Master-IPQ40xx": { prio: 2, target: "ipq40xx/generic", ibTag: "ib-Duydoan-Master-IPQ40xx" },
-        "Duydoan-Master-x86-64": { prio: 2, target: "x86/64", ibTag: "ib-Duydoan-Master-x86-64" },
-        "Duydoan-Master-Rockchip-ARMv8-All": { prio: 2, target: "rockchip/armv8", ibTag: "ib-Duydoan-Master-Rockchip-ARMv8-All" },
-        "Duydoan-WiFi7-QualcommBE-IPQ95xx": { prio: 3, target: "qualcommbe/ipq95xx", ibTag: "ib-Duydoan-WiFi7-QualcommBE-IPQ95xx" },
-        "Duydoan-WiFi7-QualcommBE-IPQ53xx": { prio: 3, target: "qualcommbe/ipq53xx", ibTag: "ib-Duydoan-WiFi7-QualcommBE-IPQ53xx" },
+        "ImmortalWrt-6.12-Filogic-MT7981-HNAT-WED": { prio: 1, target: "mediatek/filogic", ibTag: "ib-ImmortalWrt-6.12-Filogic-MT7981-HNAT-WED" },
+        "ImmortalWrt-6.12-Filogic-MT7986-HNAT-WED": { prio: 1, target: "mediatek/filogic", ibTag: "ib-ImmortalWrt-6.12-Filogic-MT7986-HNAT-WED" },
+        "ImmortalWrt-6.12-FullNSS-IPQ60xx": { prio: 1, target: "qualcommax/ipq60xx", ibTag: "ib-ImmortalWrt-6.12-FullNSS-IPQ60xx" },
+        "ImmortalWrt-6.12-FullNSS-IPQ807x": { prio: 1, target: "qualcommax/ipq807x", ibTag: "ib-ImmortalWrt-6.12-FullNSS-IPQ807x" },
+        "ImmortalWrt-Master-MediaTek-Filogic-All": { prio: 2, target: "mediatek/filogic", ibTag: "ib-ImmortalWrt-Master-MediaTek-Filogic-All" },
+        "ImmortalWrt-Master-MediaTek-MT7622": { prio: 2, target: "mediatek/mt7622", ibTag: "ib-ImmortalWrt-Master-MediaTek-MT7622" },
+        "ImmortalWrt-Master-Qualcommax-IPQ50xx": { prio: 2, target: "qualcommax/ipq50xx", ibTag: "ib-ImmortalWrt-Master-Qualcommax-IPQ50xx" },
+        "ImmortalWrt-Master-Ramips-MT7621": { prio: 2, target: "ramips/mt7621", ibTag: "ib-ImmortalWrt-Master-Ramips-MT7621" },
+        "ImmortalWrt-Master-IPQ40xx": { prio: 2, target: "ipq40xx/generic", ibTag: "ib-ImmortalWrt-Master-IPQ40xx" },
+        "ImmortalWrt-Master-x86-64": { prio: 2, target: "x86/64", ibTag: "ib-ImmortalWrt-Master-x86-64" },
+        "ImmortalWrt-Master-Rockchip-ARMv8-All": { prio: 2, target: "rockchip/armv8", ibTag: "ib-ImmortalWrt-Master-Rockchip-ARMv8-All" },
+        "ImmortalWrt-WiFi7-QualcommBE-IPQ95xx": { prio: 3, target: "qualcommbe/ipq95xx", ibTag: "ib-ImmortalWrt-WiFi7-QualcommBE-IPQ95xx" },
+        "ImmortalWrt-WiFi7-QualcommBE-IPQ53xx": { prio: 3, target: "qualcommbe/ipq53xx", ibTag: "ib-ImmortalWrt-WiFi7-QualcommBE-IPQ53xx" },
       };
       let ibMatch = null;
       for (const b of showBuilds) {
         const g = groups[b.g];
         if (!g || !g.key) continue;
-        const baseKey = String(g.key).replace(/-Passwall$/, "").replace(/^Duydoan-Master-Passwall-/, "Duydoan-Master-");
+        const baseKey = String(g.key).replace(/-Passwall$/, "").replace(/^ImmortalWrt-Master-Passwall-/, "ImmortalWrt-Master-");
         const cand = IB_MAP[baseKey];
         if (cand && (!ibMatch || cand.prio < ibMatch.prio)) {
           ibMatch = cand;
@@ -737,7 +737,7 @@
             el("div", { class: "luci-builder-cta-copy" }, [
               el("strong", { text: "🛠️ Tùy chọn LuCI & Build Nhanh (kiddin9/op-packages + immortalwrt/luci)" }),
               el("p", {
-                text: "Chọn thêm gói LuCI (WOL Plus, iPerf3 Server, SQM, TTYD, ZeroTier, Design Theme...) và đóng gói nhanh từ ImageBuilder (Doanduy Build System)" + warnNote,
+                text: "Chọn thêm gói LuCI (WOL Plus, iPerf3 Server, SQM, TTYD, ZeroTier, Design Theme...) và đóng gói nhanh từ ImageBuilder (ImmortalWrt Build System)" + warnNote,
               }),
             ]),
             el("a", {
@@ -1083,15 +1083,15 @@
       }
       let savedCollapsed = false;
       try {
-        savedCollapsed = localStorage.getItem("duydoan-safety-collapsed") === "1";
+        savedCollapsed = localStorage.getItem("immortalwrt-safety-collapsed") === "1";
       } catch (_) {}
       applySafetyState(savedCollapsed);
       safetyToggleBtn.addEventListener("click", () => {
         const nextCollapsed = !safetyBody.classList.contains("hidden");
         applySafetyState(nextCollapsed);
         try {
-          if (nextCollapsed) localStorage.setItem("duydoan-safety-collapsed", "1");
-          else localStorage.removeItem("duydoan-safety-collapsed");
+          if (nextCollapsed) localStorage.setItem("immortalwrt-safety-collapsed", "1");
+          else localStorage.removeItem("immortalwrt-safety-collapsed");
         } catch (_) {}
       });
     }
@@ -1147,7 +1147,7 @@
       const expGroups = Number(data.expected_groups) || 26;
       const isRebuilding = Boolean(data.rebuilding) || (st.groups || 0) < expGroups;
       if (st.devices > 0) {
-        document.title = `Duydoan Firmware Finder · ${st.devices} Thiết Bị OpenWrt / ImmortalWrt`;
+        document.title = `ImmortalWrt Firmware Finder · ${st.devices} Thiết Bị OpenWrt / ImmortalWrt`;
         document.getElementById("hero-meta").textContent =
           (st.devices || 0) + " thiết bị · " + (st.groups || 0) + "/" + expGroups + " nhóm ROM · " + (st.files || 0) + " tệp tải trực tiếp";
       } else {
@@ -1247,8 +1247,8 @@
       const low = href.toLowerCase();
       if (!/\.(bin|itb|ubi|img\.gz)(\?|$)/.test(low)) return;
       let kind = "";
-      if (low.includes("duydoan-luci-catalog/releases/download/")) kind = "custom";
-      else if (low.includes("duydoan-ipq-mdt/releases/download/")) kind = low.includes("passwall") ? "pw2" : "clean";
+      if (low.includes("immortalwrt-luci-catalog/releases/download/")) kind = "custom";
+      else if (low.includes("immortalwrt-ipq-mdt/releases/download/")) kind = low.includes("passwall") ? "pw2" : "clean";
       if (!kind) return;
       const url = RELAY + "/hit?type=" + kind;
       try {

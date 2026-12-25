@@ -1,37 +1,37 @@
 "use strict";
 
-const CATALOG_REPO = "Doanduy09/Duydoan-LuCI-Catalog";
+const CATALOG_REPO = "captainko/ImmortalWrt-LuCI-Catalog";
 const BUILD_RELAY_URL = "https://debian.tail4005ab.ts.net:10000";
 const CUSTOM_WORKFLOW_URL = `https://github.com/${CATALOG_REPO}/actions/workflows/custom-imagebuilder.yml`;
 const ALLOWED_IB_TAGS = {
-  "ib-Duydoan-6.12-Filogic-MT7981-HNAT-WED": "mediatek/filogic",
-  "ib-Duydoan-6.12-Filogic-MT7986-HNAT-WED": "mediatek/filogic",
-  "ib-Duydoan-6.12-FullNSS-IPQ60xx": "qualcommax/ipq60xx",
-  "ib-Duydoan-6.12-FullNSS-IPQ807x": "qualcommax/ipq807x",
-  "ib-Duydoan-Master-MediaTek-Filogic-All": "mediatek/filogic",
-  "ib-Duydoan-Master-MediaTek-MT7622": "mediatek/mt7622",
-  "ib-Duydoan-Master-Qualcommax-IPQ50xx": "qualcommax/ipq50xx",
-  "ib-Duydoan-Master-Ramips-MT7621": "ramips/mt7621",
-  "ib-Duydoan-Master-IPQ40xx": "ipq40xx/generic",
-  "ib-Duydoan-Master-x86-64": "x86/64",
-  "ib-Duydoan-Master-Rockchip-ARMv8-All": "rockchip/armv8",
-  "ib-Duydoan-WiFi7-QualcommBE-IPQ95xx": "qualcommbe/ipq95xx",
-  "ib-Duydoan-WiFi7-QualcommBE-IPQ53xx": "qualcommbe/ipq53xx",
+  "ib-ImmortalWrt-6.12-Filogic-MT7981-HNAT-WED": "mediatek/filogic",
+  "ib-ImmortalWrt-6.12-Filogic-MT7986-HNAT-WED": "mediatek/filogic",
+  "ib-ImmortalWrt-6.12-FullNSS-IPQ60xx": "qualcommax/ipq60xx",
+  "ib-ImmortalWrt-6.12-FullNSS-IPQ807x": "qualcommax/ipq807x",
+  "ib-ImmortalWrt-Master-MediaTek-Filogic-All": "mediatek/filogic",
+  "ib-ImmortalWrt-Master-MediaTek-MT7622": "mediatek/mt7622",
+  "ib-ImmortalWrt-Master-Qualcommax-IPQ50xx": "qualcommax/ipq50xx",
+  "ib-ImmortalWrt-Master-Ramips-MT7621": "ramips/mt7621",
+  "ib-ImmortalWrt-Master-IPQ40xx": "ipq40xx/generic",
+  "ib-ImmortalWrt-Master-x86-64": "x86/64",
+  "ib-ImmortalWrt-Master-Rockchip-ARMv8-All": "rockchip/armv8",
+  "ib-ImmortalWrt-WiFi7-QualcommBE-IPQ95xx": "qualcommbe/ipq95xx",
+  "ib-ImmortalWrt-WiFi7-QualcommBE-IPQ53xx": "qualcommbe/ipq53xx",
 };
 const IB_BATCH1_MAP = {
-  "Duydoan-6.12-Filogic-MT7981-HNAT-WED": { prio: 1, target: "mediatek/filogic", ibTag: "ib-Duydoan-6.12-Filogic-MT7981-HNAT-WED" },
-  "Duydoan-6.12-Filogic-MT7986-HNAT-WED": { prio: 1, target: "mediatek/filogic", ibTag: "ib-Duydoan-6.12-Filogic-MT7986-HNAT-WED" },
-  "Duydoan-6.12-FullNSS-IPQ60xx": { prio: 1, target: "qualcommax/ipq60xx", ibTag: "ib-Duydoan-6.12-FullNSS-IPQ60xx" },
-  "Duydoan-6.12-FullNSS-IPQ807x": { prio: 1, target: "qualcommax/ipq807x", ibTag: "ib-Duydoan-6.12-FullNSS-IPQ807x" },
-  "Duydoan-Master-MediaTek-Filogic-All": { prio: 2, target: "mediatek/filogic", ibTag: "ib-Duydoan-Master-MediaTek-Filogic-All" },
-  "Duydoan-Master-MediaTek-MT7622": { prio: 2, target: "mediatek/mt7622", ibTag: "ib-Duydoan-Master-MediaTek-MT7622" },
-  "Duydoan-Master-Qualcommax-IPQ50xx": { prio: 2, target: "qualcommax/ipq50xx", ibTag: "ib-Duydoan-Master-Qualcommax-IPQ50xx" },
-  "Duydoan-Master-Ramips-MT7621": { prio: 2, target: "ramips/mt7621", ibTag: "ib-Duydoan-Master-Ramips-MT7621" },
-  "Duydoan-Master-IPQ40xx": { prio: 2, target: "ipq40xx/generic", ibTag: "ib-Duydoan-Master-IPQ40xx" },
-  "Duydoan-Master-x86-64": { prio: 2, target: "x86/64", ibTag: "ib-Duydoan-Master-x86-64" },
-  "Duydoan-Master-Rockchip-ARMv8-All": { prio: 2, target: "rockchip/armv8", ibTag: "ib-Duydoan-Master-Rockchip-ARMv8-All" },
-  "Duydoan-WiFi7-QualcommBE-IPQ95xx": { prio: 3, target: "qualcommbe/ipq95xx", ibTag: "ib-Duydoan-WiFi7-QualcommBE-IPQ95xx" },
-  "Duydoan-WiFi7-QualcommBE-IPQ53xx": { prio: 3, target: "qualcommbe/ipq53xx", ibTag: "ib-Duydoan-WiFi7-QualcommBE-IPQ53xx" },
+  "ImmortalWrt-6.12-Filogic-MT7981-HNAT-WED": { prio: 1, target: "mediatek/filogic", ibTag: "ib-ImmortalWrt-6.12-Filogic-MT7981-HNAT-WED" },
+  "ImmortalWrt-6.12-Filogic-MT7986-HNAT-WED": { prio: 1, target: "mediatek/filogic", ibTag: "ib-ImmortalWrt-6.12-Filogic-MT7986-HNAT-WED" },
+  "ImmortalWrt-6.12-FullNSS-IPQ60xx": { prio: 1, target: "qualcommax/ipq60xx", ibTag: "ib-ImmortalWrt-6.12-FullNSS-IPQ60xx" },
+  "ImmortalWrt-6.12-FullNSS-IPQ807x": { prio: 1, target: "qualcommax/ipq807x", ibTag: "ib-ImmortalWrt-6.12-FullNSS-IPQ807x" },
+  "ImmortalWrt-Master-MediaTek-Filogic-All": { prio: 2, target: "mediatek/filogic", ibTag: "ib-ImmortalWrt-Master-MediaTek-Filogic-All" },
+  "ImmortalWrt-Master-MediaTek-MT7622": { prio: 2, target: "mediatek/mt7622", ibTag: "ib-ImmortalWrt-Master-MediaTek-MT7622" },
+  "ImmortalWrt-Master-Qualcommax-IPQ50xx": { prio: 2, target: "qualcommax/ipq50xx", ibTag: "ib-ImmortalWrt-Master-Qualcommax-IPQ50xx" },
+  "ImmortalWrt-Master-Ramips-MT7621": { prio: 2, target: "ramips/mt7621", ibTag: "ib-ImmortalWrt-Master-Ramips-MT7621" },
+  "ImmortalWrt-Master-IPQ40xx": { prio: 2, target: "ipq40xx/generic", ibTag: "ib-ImmortalWrt-Master-IPQ40xx" },
+  "ImmortalWrt-Master-x86-64": { prio: 2, target: "x86/64", ibTag: "ib-ImmortalWrt-Master-x86-64" },
+  "ImmortalWrt-Master-Rockchip-ARMv8-All": { prio: 2, target: "rockchip/armv8", ibTag: "ib-ImmortalWrt-Master-Rockchip-ARMv8-All" },
+  "ImmortalWrt-WiFi7-QualcommBE-IPQ95xx": { prio: 3, target: "qualcommbe/ipq95xx", ibTag: "ib-ImmortalWrt-WiFi7-QualcommBE-IPQ95xx" },
+  "ImmortalWrt-WiFi7-QualcommBE-IPQ53xx": { prio: 3, target: "qualcommbe/ipq53xx", ibTag: "ib-ImmortalWrt-WiFi7-QualcommBE-IPQ53xx" },
 };
 const PRESETS = {
   lite: ["luci-app-statistics", "luci-app-nlbwmon"],
@@ -184,8 +184,8 @@ function readNetwork() {
   const defaults = state.profile?.replace(/[^a-zA-Z0-9-]/g, "-").slice(0, 32);
   const net = {};
   if (ip && !badIp && ip !== "192.168.1.1") net.lan_ip = ip;
-  if (host && !badHost && host !== "OpenWrt-Doanduy" && host !== defaults) net.hostname = host;
-  return { ip: ip || "192.168.1.1", host: host || "OpenWrt-Doanduy", badIp, badHost, reserved, net };
+  if (host && !badHost && host !== "OpenWrt-ImmortalWrt" && host !== defaults) net.hostname = host;
+  return { ip: ip || "192.168.1.1", host: host || "OpenWrt-ImmortalWrt", badIp, badHost, reserved, net };
 }
 
 function renderUciPreview() {
@@ -310,7 +310,7 @@ function deviceBranches(dev) {
   for (const b of dev.builds || []) {
     const g = state.rawGroups[b.g];
     if (!g?.key || !b.f?.length) continue;
-    const base = g.key.replace(/-Passwall$/, "").replace(/^Duydoan-Master-Passwall-/, "Duydoan-Master-");
+    const base = g.key.replace(/-Passwall$/, "").replace(/^ImmortalWrt-Master-Passwall-/, "ImmortalWrt-Master-");
     const ib = IB_BATCH1_MAP[base];
     if (!ib || ALLOWED_IB_TAGS[ib.ibTag] !== ib.target) continue;
     if (!byTag.has(ib.ibTag)) {
@@ -490,7 +490,7 @@ async function firmwareMatcher(profile, packages, getRun) {
     const hash = Array.from(new Uint8Array(digest, 0, 5), b => b.toString(16).padStart(2, "0")).join("");
     expected = `custom-${packages.length}pkgs-${hash}`;
   }
-  const prefix = `doanduy-custom-${profile}-`;
+  const prefix = `immortalwrt-custom-${profile}-`;
   return asset => {
     if (!isCustomAsset(asset) || !/\.(bin|itb|ubi|img\.gz)$/i.test(asset.name)) return false;
     const stem = buildStem(asset.name);
@@ -564,7 +564,7 @@ function renderDoneBox(box, fws, runUrl) {
   );
 }
 
-const TOKEN_KEY = `duydoan_gh_pat_v1:${CATALOG_REPO}`;
+const TOKEN_KEY = `immortalwrt_gh_pat_v1:${CATALOG_REPO}`;
 function getSavedToken() {
   try { return (localStorage.getItem(TOKEN_KEY) || "").trim(); } catch { return ""; }
 }
@@ -818,14 +818,14 @@ let hostnameEdited = false;
 
 function clearDevice(message = "Chọn router để bắt đầu") {
   Object.assign(state, { profile: "", target: "", ibTag: "", deviceName: "", hasCriticalFlash: false });
-  document.title = "Duydoan LuCI Customizer";
+  document.title = "ImmortalWrt LuCI Customizer";
   document.getElementById("page-title").textContent = message;
   document.getElementById("page-subtitle").textContent = "Kiểm tra đúng phiên bản và bố cục phân vùng trước khi build.";
   document.querySelector(".back-link").href = "../";
   const note = document.getElementById("device-flash-note");
   note.textContent = "";
   note.classList.add("hidden");
-  if (!hostnameEdited) document.getElementById("hostname").value = "OpenWrt-Doanduy";
+  if (!hostnameEdited) document.getElementById("hostname").value = "OpenWrt-ImmortalWrt";
   const url = new URL(location.href);
   for (const key of ["profile", "target", "ib_tag"]) url.searchParams.delete(key);
   if (url.href !== location.href) history.replaceState(null, "", url);
@@ -852,11 +852,11 @@ function applySelectedDevice(dev, updateUrl = true, branch = dev.branches[0]) {
   const host = document.getElementById("hostname");
   const flashNote = document.getElementById("device-flash-note");
 
-  document.title = `Duydoan LuCI Customizer · ${dev.name || dev.pid}`;
+  document.title = `ImmortalWrt LuCI Customizer · ${dev.name || dev.pid}`;
   if (h1) h1.textContent = dev.name || dev.pid;
   if (sub) sub.textContent = `${dev.pid} · ${state.target}`;
   if (back) back.href = `../?q=${encodeURIComponent(dev.pid)}`;
-  if (host && !hostnameEdited) host.value = dev.pid.replace(/[^a-zA-Z0-9-]/g, "-").slice(0, 32) || "OpenWrt-Doanduy";
+  if (host && !hostnameEdited) host.value = dev.pid.replace(/[^a-zA-Z0-9-]/g, "-").slice(0, 32) || "OpenWrt-ImmortalWrt";
   if (flashNote) {
     const limitedRam = dev.pid === "viettel_vap-120wd" && currentRoms().some(({ g }) => g.passwall);
     flashNote.classList.toggle("hidden", !state.hasCriticalFlash && !limitedRam);
@@ -985,8 +985,8 @@ function renderDirectDownloads() {
   const longer = state.rawDevices.map(d => d.pid?.toLowerCase()).filter(id => id?.startsWith(pid + "-"));
   const matchesProfile = (name) => {
     const n = name.toLowerCase();
-    if (pid === "wirelesstag_zx7981pd" && n.startsWith("doanduy-zx7981pd-custom-")) return true;
-    const tail = n.replace(/^doanduy-(?:custom-)?/, "");
+    if (pid === "wirelesstag_zx7981pd" && n.startsWith("immortalwrt-zx7981pd-custom-")) return true;
+    const tail = n.replace(/^immortalwrt-(?:custom-)?/, "");
     return tail !== n && tail.startsWith(pid + "-") && !longer.some(id => tail.startsWith(id + "-"));
   };
   const grouped = new Map();
@@ -1018,9 +1018,9 @@ function renderDirectDownloads() {
     let slugPkgs = [];
     if (!(ev && ev.requested) && !pkgMatch) {
       const low = b.stem.toLowerCase();
-      const rest = low.startsWith(`doanduy-custom-${pid}-`)
-        ? b.stem.slice(`doanduy-custom-${pid}-`.length)
-        : (low.startsWith(`doanduy-${pid}-`) ? b.stem.slice(`doanduy-${pid}-`.length) : "");
+      const rest = low.startsWith(`immortalwrt-custom-${pid}-`)
+        ? b.stem.slice(`immortalwrt-custom-${pid}-`.length)
+        : (low.startsWith(`immortalwrt-${pid}-`) ? b.stem.slice(`immortalwrt-${pid}-`.length) : "");
       if (rest && !rest.startsWith("custom-")) {
         slugPkgs = parseSlugPackages(rest.replace(/-run\d+$/, ""));
       }
@@ -1298,8 +1298,8 @@ function initLiveStats() {
     const low = String(a.getAttribute("href") || "").toLowerCase();
     if (!/\.(bin|itb|ubi|img\.gz)(\?|$)/.test(low)) return;
     let kind = "";
-    if (low.includes("duydoan-luci-catalog/releases/download/")) kind = "custom";
-    else if (low.includes("duydoan-ipq-mdt/releases/download/")) kind = low.includes("passwall") ? "pw2" : "clean";
+    if (low.includes("immortalwrt-luci-catalog/releases/download/")) kind = "custom";
+    else if (low.includes("immortalwrt-ipq-mdt/releases/download/")) kind = low.includes("passwall") ? "pw2" : "clean";
     if (!kind) return;
     const url = `${BUILD_RELAY_URL}/hit?type=${kind}${state.profile ? `&profile=${encodeURIComponent(state.profile)}` : ""}`;
     try {
@@ -1353,7 +1353,7 @@ async function loadTopDevices() {
     }
   } catch (_) {}
   try {
-    const res = await fetch(`https://api.github.com/repos/Doanduy09/Duydoan-IPQ-MDT/releases?per_page=100`, {
+    const res = await fetch(`https://api.github.com/repos/captainko/capko-IPQ-MDT/releases?per_page=100`, {
       headers: { Accept: "application/vnd.github+json" },
     });
     if (!res.ok) return;

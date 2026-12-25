@@ -79,7 +79,7 @@ def probe_and_fallback_github_token(repo: str) -> None:
                 "Authorization": f"Bearer {tok}",
                 "Accept": "application/vnd.github+json",
                 "X-GitHub-Api-Version": "2022-11-28",
-                "User-Agent": "duydoan-publish-release",
+                "User-Agent": "immortalwrt-publish-release",
             },
         )
         try:
@@ -211,7 +211,7 @@ def read_squashfs_installed_packages(sysupg_tar_path: str) -> tuple[set[str], se
         return installed, sq_files
 
 
-def compute_doanduy_prefix(tag: str, has_pw: bool) -> str:
+def compute_immortalwrt_prefix(tag: str, has_pw: bool) -> str:
     t_low = tag.lower()
     pw_tag = "PassWall" if has_pw else "NoPassWall"
     if "6.12-fullnss" in t_low or "25.12-nss" in t_low or "qualcomm-nss" in t_low:
@@ -222,7 +222,7 @@ def compute_doanduy_prefix(tag: str, has_pw: bool) -> str:
         ver_tag = "WiFi7-QualcommBE-6.18"
     else:
         ver_tag = "Master-6.18"
-    return f"Doanduy-{ver_tag}-{pw_tag}"
+    return f"ImmortalWrt-{ver_tag}-{pw_tag}"
 
 
 def _load_referenced_profile_images(fw_dir: str) -> set[str]:
@@ -244,7 +244,7 @@ def _load_referenced_profile_images(fw_dir: str) -> set[str]:
 
 
 def normalize_firmware_filenames(fw_dir: str, tag: str, has_pw: bool) -> None:
-    prefix = compute_doanduy_prefix(tag, has_pw)
+    prefix = compute_immortalwrt_prefix(tag, has_pw)
     referenced_raw = _load_referenced_profile_images(fw_dir)
     rename_map = {}
     for name in sorted(os.listdir(fw_dir)):
@@ -264,7 +264,7 @@ def normalize_firmware_filenames(fw_dir: str, tag: str, has_pw: bool) -> None:
         m = TARGET_TAIL_RE.search(name)
         if m:
             new_name = f"{prefix}-{m.group(1)}"
-        elif not name.startswith("Doanduy-") and re.search(r"\.(bin|itb|ubi|fip|manifest|img\.gz)$", name, re.I):
+        elif not name.startswith("ImmortalWrt-") and re.search(r"\.(bin|itb|ubi|fip|manifest|img\.gz)$", name, re.I):
             new_name = f"{prefix}-{name}"
         else:
             continue
@@ -461,7 +461,7 @@ def verify_rom_release_gate(
         if name.endswith(".manifest"):
             with open(path, encoding="utf-8") as manifest:
                 versions = dict(line.strip().split(" - ", 1) for line in manifest if " - " in line)
-            actual_modem = versions.get("luci-app-doanduy-modem")
+            actual_modem = versions.get("luci-app-immortalwrt-modem")
             if expected_modem and actual_modem != expected_modem:
                 raise RuntimeError(f"[ROM GATE] {name}: expected modem {expected_modem}, got {actual_modem or 'missing'}")
             manifests[name] = set(versions)
@@ -470,11 +470,11 @@ def verify_rom_release_gate(
 
     is_lean_16m = (
         stack == "lean_16m"
-        or os.environ.get("DOANDUY_LEAN_16M") == "1"
+        or os.environ.get("IMMORTALWRT_LEAN_16M") == "1"
         or os.environ.get("LEAN_16M") == "1"
     )
     required_pkgs = [
-        "luci-app-doanduy-modem",
+        "luci-app-immortalwrt-modem",
         "atinout",
         "usb-modeswitch",
         "coreutils-timeout",
@@ -1117,8 +1117,8 @@ def upload_batch(
         return
     exp_map = expected_meta if expected_meta is not None else {}
     rem_map = remote_by_name if remote_by_name is not None else {}
-    upload_threads = max(1, min(6, int(os.environ.get("DOANDUY_ASSET_UPLOAD_THREADS", str(DEFAULT_ASSET_UPLOAD_THREADS)))))
-    min_interval = max(0.0, float(os.environ.get("DOANDUY_UPLOAD_INTERVAL", str(DEFAULT_UPLOAD_START_INTERVAL))))
+    upload_threads = max(1, min(6, int(os.environ.get("IMMORTALWRT_ASSET_UPLOAD_THREADS", str(DEFAULT_ASSET_UPLOAD_THREADS)))))
+    min_interval = max(0.0, float(os.environ.get("IMMORTALWRT_UPLOAD_INTERVAL", str(DEFAULT_UPLOAD_START_INTERVAL))))
     if upload_threads <= 1 or len(batch_paths) <= 1:
         for fp in batch_paths:
             _upload_single_asset_by_release_id(repo, release_id, fp, exp_map, rem_map, min_interval=min_interval)
@@ -1733,7 +1733,7 @@ def publish_ota_manifest(
                     sig_b64 = _b64.b64encode(b"Ed" + raw_sk[32:40] + sig_bytes).decode("ascii")
                     sig_path = mpath + ".sig"
                     with open(sig_path, "w", encoding="utf-8", newline="\n") as sf:
-                        sf.write(f"untrusted comment: signed by DOANDUY OTA CI\n{sig_b64}\n")
+                        sf.write(f"untrusted comment: signed by IMMORTALWRT OTA CI\n{sig_b64}\n")
                     upload_paths.append(sig_path)
             except Exception as exc:
                 print(f"[WARN] Could not sign OTA manifest {ota_group}.json with usign ({exc})", flush=True)
@@ -1743,8 +1743,8 @@ def publish_ota_manifest(
                 [
                     "release", "create", "ota-manifest",
                     "--repo", repo,
-                    "--title", "DOANDUY ROM OTA Manifests",
-                    "--notes", "Rolling per-group OTA JSON manifests + Ed25519 usign signatures for Duydoan-IPQ-MDT routers.",
+                    "--title", "IMMORTALWRT ROM OTA Manifests",
+                    "--notes", "Rolling per-group OTA JSON manifests + Ed25519 usign signatures for capko-IPQ-MDT routers.",
                     "--target", source_sha,
                 ],
                 timeout=60,
@@ -1851,7 +1851,7 @@ def main() -> int:
     expected_remote_meta = verify_prepared_checksums(checksum_path, assets, expected_checksums)
     assets.insert(0, checksum_path)
 
-    upload_threads = max(1, min(6, int(os.environ.get("DOANDUY_ASSET_UPLOAD_THREADS", str(DEFAULT_ASSET_UPLOAD_THREADS)))))
+    upload_threads = max(1, min(6, int(os.environ.get("IMMORTALWRT_ASSET_UPLOAD_THREADS", str(DEFAULT_ASSET_UPLOAD_THREADS)))))
     print(
         f">> Publishing release {tag} on {repo}: {len(assets)} files ({upload_threads} parallel upload thread(s)).",
         flush=True,
@@ -1891,7 +1891,7 @@ def main() -> int:
         verify_published_release(repo, tag, release_id, source_sha)
         print(f">> Successfully published {tag} (id={release_id}, {len(assets)} assets verified)!", flush=True)
 
-    if os.environ.get("DOANDUY_SKIP_OTA_AND_CLEAN") == "1":
+    if os.environ.get("IMMORTALWRT_SKIP_OTA_AND_CLEAN") == "1":
         return 0
 
     publish_ota_manifest(repo, tag, source_sha, fw_dir, expected_remote_meta)

@@ -8,7 +8,7 @@ from pathlib import Path
 import modem_source as m
 
 
-def choose(target="ipq807x", profile="xiaomi_ax3600", manager="doanduy",
+def choose(target="ipq807x", profile="xiaomi_ax3600", manager="immortalwrt",
            driver="auto", pw="false", mode="defconfig_only"):
     return m.plan(target, profile, manager, driver, pw, mode)
 
@@ -22,14 +22,14 @@ class ModemTests(unittest.TestCase):
     def test_modes(self):
         branches = set()
         for target in m.SEEDS:
-            for manager in ["doanduy", "none"]:
+            for manager in ["immortalwrt", "none"]:
                 p = choose(target, manager=manager)
                 branches.add(p["branch"])
                 if p["branch"] == "master":
                     branches.add(choose(target, pw="true")["branch"])
                 req, ban = m.overlay(p)
                 self.assertFalse(req & ban)
-                self.assertEqual(m.DM in req, manager == "doanduy")
+                self.assertEqual(m.DM in req, manager == "immortalwrt")
                 self.assertTrue(m.LEGACY_CONFLICTS <= ban)
         self.assertEqual(branches, set(m.REVISIONS))
 

@@ -59,7 +59,7 @@ on:
         type: string
 
 concurrency:
-  group: duydoan-wrt-rockchip-armv8-${{ inputs.passwall || 'both' }}-${{ github.event_name == 'push' && 'true' || inputs.release }}-${{ inputs.modem_revision || 'default' }}
+  group: immortalwrt-wrt-rockchip-armv8-${{ inputs.passwall || 'both' }}-${{ github.event_name == 'push' && 'true' || inputs.release }}-${{ inputs.modem_revision || 'default' }}
   cancel-in-progress: ${{ github.event_name == 'push' }}
 
 permissions:
@@ -80,10 +80,10 @@ jobs:
       - name: Validate trial modem revision
         if: github.event_name == 'workflow_dispatch' && inputs.modem_revision != ''
         env:
-          DOANDUY_MODEM_REVISION: ${{ inputs.modem_revision }}
+          IMMORTALWRT_MODEM_REVISION: ${{ inputs.modem_revision }}
           RELEASE: ${{ inputs.release }}
         run: |
-          if [[ ! "$DOANDUY_MODEM_REVISION" =~ ^[0-9a-f]{40}$ || "$RELEASE" != false ]]; then
+          if [[ ! "$IMMORTALWRT_MODEM_REVISION" =~ ^[0-9a-f]{40}$ || "$RELEASE" != false ]]; then
             echo "::error::A trial modem revision requires a full lowercase Git SHA and release=false"
             exit 1
           fi
@@ -154,7 +154,7 @@ jobs:
           for pw in pw_modes:
               badge = "[Có PassWall]" if pw else "[Không PassWall]"
               short_pw = "PassWall2" if pw else "Thuần"
-              tag_prefix = "Duydoan-Master-Passwall-Rockchip-ARMv8-All" if pw else "Duydoan-Master-Rockchip-ARMv8-All"
+              tag_prefix = "ImmortalWrt-Master-Passwall-Rockchip-ARMv8-All" if pw else "ImmortalWrt-Master-Rockchip-ARMv8-All"
               include.append({
                   "id": "rockchip-armv8",
                   "ref": "rockchip",
@@ -323,7 +323,7 @@ jobs:
 
       - name: Prepare Feeds & Driver Compatibility Patches
         env:
-          DOANDUY_MODEM_REVISION: ${{ inputs.modem_revision }}
+          IMMORTALWRT_MODEM_REVISION: ${{ inputs.modem_revision }}
         run: |
           chmod +x scripts/ci-prepare.sh .github/scripts/*.sh
           ./scripts/ci-prepare.sh
@@ -388,7 +388,7 @@ jobs:
             echo "# CONFIG_PACKAGE_sing-box is not set" >> .config
           fi
 
-          echo "CONFIG_PACKAGE_luci-app-doanduy-modem=y" >> .config
+          echo "CONFIG_PACKAGE_luci-app-immortalwrt-modem=y" >> .config
           echo "CONFIG_PACKAGE_default-settings=y" >> .config
           echo "# CONFIG_PACKAGE_default-settings-chn is not set" >> .config
           echo "CONFIG_PACKAGE_curl=y" >> .config
@@ -524,8 +524,8 @@ jobs:
           for p in friendlyarm_nanopi-r5s cyber_cyber3588-aib; do
             grep -Fxq "$p" /tmp/final_profiles.txt || { echo "::error::rockchip missing $p" >&2; exit 1; }
           done
-          if ! grep -q '^CONFIG_PACKAGE_luci-app-doanduy-modem=y$' .config; then
-            echo "::error::CRITICAL — luci-app-doanduy-modem=y dropped by make defconfig!" >&2
+          if ! grep -q '^CONFIG_PACKAGE_luci-app-immortalwrt-modem=y$' .config; then
+            echo "::error::CRITICAL — luci-app-immortalwrt-modem=y dropped by make defconfig!" >&2
             exit 1
           fi
           if [ "${{ matrix.passwall }}" = "true" ]; then
@@ -605,7 +605,7 @@ jobs:
           CCACHE_MAXSIZE: 700M
           CCACHE_COMPRESS: 1
           CMAKE_POLICY_VERSION_MINIMUM: "3.5"
-          DOANDUY_CI_PRUNE_HOST_BUILD: "1"
+          IMMORTALWRT_CI_PRUNE_HOST_BUILD: "1"
         run: |
           rm -rf /mnt/build_wrt/toolchain-stage
           echo -e "$(nproc) thread compile for [rockchip] ${{ matrix.title }}"
@@ -614,7 +614,7 @@ jobs:
           mkdir -p files/etc
           printf 'OTA_GROUP=%s\nOTA_BRANCH=%s\nOTA_STACK=%s\nOTA_PASSWALL=%s\nOTA_SOURCE_SHA=%s\nOTA_VERSION=%s\n' \
             "${{ matrix.tag_prefix }}" "rockchip" "${{ env.EXPECTED_BUILD_STACK }}" "${{ matrix.passwall }}" \
-            "${{ env.RELEASE_SOURCE_SHA }}" "${BUILD_DATE}-r${{ github.run_id }}-a${{ github.run_attempt }}" > files/etc/doanduy_ota
+            "${{ env.RELEASE_SOURCE_SHA }}" "${BUILD_DATE}-r${{ github.run_id }}-a${{ github.run_attempt }}" > files/etc/immortalwrt_ota
           ccache -M "$CCACHE_MAXSIZE" || true
           make -j"$(nproc)" -l"$(($(nproc) + 2))" || make -j1 V=s
           ccache -M "$CCACHE_MAXSIZE" -c || true
@@ -769,7 +769,7 @@ jobs:
 
           core_pkgs = ("luci-app-passwall2", "sing-box", "chinadns-ng", "geoview")
           has_pw = ("luci-app-passwall" in mf_pkgs) or ("luci-app-passwall2" in mf_pkgs)
-          has_modem = "luci-app-doanduy-modem" in mf_pkgs
+          has_modem = "luci-app-immortalwrt-modem" in mf_pkgs
           found_cores = [p for p in core_pkgs if p in mf_pkgs]
           pw_line = (
               f"✅ **CÓ tích hợp PassWall 2 (Sing-Box + Nftables)** (`{', '.join(found_cores)}`)"
@@ -777,10 +777,10 @@ jobs:
               else "❌ **KHÔNG tích hợp PassWall** (Bản Thuần / No-PassWall)"
           )
           k_label = f"Kernel {kernel_ver}" if kernel_ver else "SNAPSHOT Kernel 6.18"
-          modem_line = "✅ `luci-app-doanduy-modem` + `uqmi` + `umbim` + `atinout` + USB/M.2 PCIe 5G + LuCI NAS/Tools (tích hợp sẵn trong ROM)" if has_modem else "⚠️ Chưa phát hiện trong manifest"
+          modem_line = "✅ `luci-app-immortalwrt-modem` + `uqmi` + `umbim` + `atinout` + USB/M.2 PCIe 5G + LuCI NAS/Tools (tích hợp sẵn trong ROM)" if has_modem else "⚠️ Chưa phát hiện trong manifest"
 
           lines = [
-              "> 🔎 **Tìm nhanh đúng ROM cho thiết bị của bạn (gõ tên router ra TẤT CẢ phiên bản & link tải trực tiếp):** 👉 **[Mở Công Cụ Tìm Kiếm Thiết Bị](https://doanduy09.github.io/Duydoan-IPQ-MDT/)**",
+              "> 🔎 **Tìm nhanh đúng ROM cho thiết bị của bạn (gõ tên router ra TẤT CẢ phiên bản & link tải trực tiếp):** 👉 **[Mở Công Cụ Tìm Kiếm Thiết Bị](https://captainko.github.io/capko-IPQ-MDT/)**",
               "",
               f"### 🚀 {rel_title} ({build_date})",
               "",
@@ -844,7 +844,7 @@ jobs:
     needs: [plan, build]
     if: ${{ needs.build.result == 'success' && (github.event_name != 'workflow_dispatch' || inputs.release != false) }}
     concurrency:
-      group: duydoan-release-mutation
+      group: immortalwrt-release-mutation
       cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 90
@@ -1138,7 +1138,7 @@ jobs:
       actions: write
       contents: write
     concurrency:
-      group: duydoan-toolchain-cache-rollover
+      group: immortalwrt-toolchain-cache-rollover
       queue: max
     needs: [plan, build, release-fallback]
     if: ${{ always() && !cancelled() && needs.plan.result == 'success' }}
@@ -1178,7 +1178,7 @@ jobs:
           repo = os.environ["GH_REPO"]
           run_id = os.environ["RUN_ID"]
           run_att = os.environ["RUN_ATTEMPT"]
-          pat = re.compile(rf"^ib-stage-(Duydoan-Master-Rockchip-ARMv8-All)-r{re.escape(run_id)}-a{re.escape(run_att)}$")
+          pat = re.compile(rf"^ib-stage-(ImmortalWrt-Master-Rockchip-ARMv8-All)-r{re.escape(run_id)}-a{re.escape(run_att)}$")
           res = subprocess.run(["gh", "api", f"repos/{repo}/actions/runs/{run_id}/artifacts?per_page=100"], check=True, capture_output=True, text=True)
           artifacts = json.loads(res.stdout).get("artifacts") or []
           matched = [(m.group(1), a["name"]) for a in artifacts if not a.get("expired") and (m := pat.fullmatch(a["name"]))]

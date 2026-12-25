@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 # [VERIFIED-GOLDEN: firmware-finder-portal-builder-v3-26groups | 2026-12-19 | DO NOT MODIFY UNLESS TARGETED]
 """
-Build the Duydoan Firmware Finder static portal dataset (devices.json) from live
+Build the ImmortalWrt Firmware Finder static portal dataset (devices.json) from live
 GitHub Releases across all 26 firmware groups, and optionally synchronize clean
 Release titles, idempotent Rollback prefixes, and the ota-manifest 26-group directory.
 """
@@ -23,8 +23,8 @@ import time
 import urllib.error
 import urllib.request
 
-DEFAULT_REPO = "Doanduy09/Duydoan-IPQ-MDT"
-PORTAL_URL = "https://doanduy09.github.io/Duydoan-IPQ-MDT/"
+DEFAULT_REPO = "captainko/capko-IPQ-MDT"
+PORTAL_URL = "https://captainko.github.io/capko-IPQ-MDT/"
 ROLLBACK_PREFIX = "⏪ [Rollback] "
 TAG_RE = re.compile(r"^(.+?)-(\d{4}\.\d{2}\.\d{2}-\d{4})(?:-r(\d+)(?:-a(\d+))?)?$")
 CHECKSUM_RE = re.compile(r"^([0-9a-fA-F]{64})\s+\*?(.+)$")
@@ -32,7 +32,7 @@ ORPHAN_RAM_BL2_RE = re.compile(r"(?:^|[-_])ram-[a-z0-9_-]*-bl2\.bin$", re.I)
 
 # Canonical metadata for all 26 release groups (order = visual hierarchy)
 GROUP_SPECS: dict[str, dict] = {
-    "Duydoan-WiFi7-QualcommBE-IPQ95xx": {
+    "ImmortalWrt-WiFi7-QualcommBE-IPQ95xx": {
         "order": 1,
         "family": "wifi7",
         "family_label": "Qualcomm Wi-Fi 7 (K6.18 PPE)",
@@ -43,7 +43,7 @@ GROUP_SPECS: dict[str, dict] = {
         "passwall": False,
         "title_base": "[Wi-Fi 7 · IPQ95xx] BE7000/BE7000 Pro/BE10000/BE10000 Pro/LN6001 · K6.18 PPE · Thuần",
     },
-    "Duydoan-WiFi7-QualcommBE-IPQ95xx-Passwall": {
+    "ImmortalWrt-WiFi7-QualcommBE-IPQ95xx-Passwall": {
         "order": 2,
         "family": "wifi7",
         "family_label": "Qualcomm Wi-Fi 7 (K6.18 PPE)",
@@ -54,7 +54,7 @@ GROUP_SPECS: dict[str, dict] = {
         "passwall": True,
         "title_base": "[Wi-Fi 7 · IPQ95xx] BE10000/BE10000 Pro/SBE1V1K/LN6001/Kiwi · K6.18 PPE · PassWall2",
     },
-    "Duydoan-WiFi7-QualcommBE-IPQ53xx": {
+    "ImmortalWrt-WiFi7-QualcommBE-IPQ53xx": {
         "order": 3,
         "family": "wifi7",
         "family_label": "Qualcomm Wi-Fi 7 (K6.18 PPE)",
@@ -65,7 +65,7 @@ GROUP_SPECS: dict[str, dict] = {
         "passwall": False,
         "title_base": "[Wi-Fi 7 · IPQ53xx] Flint 3 / GL-BE6500 / Xiaomi BE6500 / JDCloud BE6500 & ER2 · K6.18 PPE · Thuần",
     },
-    "Duydoan-WiFi7-QualcommBE-IPQ53xx-Passwall": {
+    "ImmortalWrt-WiFi7-QualcommBE-IPQ53xx-Passwall": {
         "order": 4,
         "family": "wifi7",
         "family_label": "Qualcomm Wi-Fi 7 (K6.18 PPE)",
@@ -76,7 +76,7 @@ GROUP_SPECS: dict[str, dict] = {
         "passwall": True,
         "title_base": "[Wi-Fi 7 · IPQ53xx] Flint 3 / GL-BE6500 / JDCloud BE6500 & ER2 · K6.18 PPE · PassWall2",
     },
-    "Duydoan-6.12-Filogic-MT7981-HNAT-WED": {
+    "ImmortalWrt-6.12-Filogic-MT7981-HNAT-WED": {
         "order": 5,
         "family": "filogic-wed",
         "family_label": "MediaTek Filogic 25.12 (K6.12 mt_wifi HNAT/WED)",
@@ -87,7 +87,7 @@ GROUP_SPECS: dict[str, dict] = {
         "passwall": False,
         "title_base": "[25.12 · MT7981] Filogic AX3000 · K6.12 mt_wifi HNAT/WED · Thuần",
     },
-    "Duydoan-6.12-Filogic-MT7981-HNAT-WED-Passwall": {
+    "ImmortalWrt-6.12-Filogic-MT7981-HNAT-WED-Passwall": {
         "order": 6,
         "family": "filogic-wed",
         "family_label": "MediaTek Filogic 25.12 (K6.12 mt_wifi HNAT/WED)",
@@ -98,7 +98,7 @@ GROUP_SPECS: dict[str, dict] = {
         "passwall": True,
         "title_base": "[25.12 · MT7981] Filogic AX3000 · K6.12 mt_wifi HNAT/WED · PassWall2",
     },
-    "Duydoan-6.12-Filogic-MT7986-HNAT-WED": {
+    "ImmortalWrt-6.12-Filogic-MT7986-HNAT-WED": {
         "order": 7,
         "family": "filogic-wed",
         "family_label": "MediaTek Filogic 25.12 (K6.12 mt_wifi HNAT/WED)",
@@ -109,7 +109,7 @@ GROUP_SPECS: dict[str, dict] = {
         "passwall": False,
         "title_base": "[25.12 · MT7986] Filogic AX4200/AX6000 · K6.12 mt_wifi HNAT/WED · Thuần",
     },
-    "Duydoan-6.12-Filogic-MT7986-HNAT-WED-Passwall": {
+    "ImmortalWrt-6.12-Filogic-MT7986-HNAT-WED-Passwall": {
         "order": 8,
         "family": "filogic-wed",
         "family_label": "MediaTek Filogic 25.12 (K6.12 mt_wifi HNAT/WED)",
@@ -120,7 +120,7 @@ GROUP_SPECS: dict[str, dict] = {
         "passwall": True,
         "title_base": "[25.12 · MT7986] Filogic AX4200/AX6000 · K6.12 mt_wifi HNAT/WED · PassWall2",
     },
-    "Duydoan-6.12-FullNSS-IPQ60xx": {
+    "ImmortalWrt-6.12-FullNSS-IPQ60xx": {
         "order": 9,
         "family": "qualcomm-nss",
         "family_label": "Qualcomm IPQ Full-NSS 25.12 (K6.12)",
@@ -131,7 +131,7 @@ GROUP_SPECS: dict[str, dict] = {
         "passwall": False,
         "title_base": "[25.12 · IPQ60xx] Qualcomm Full-NSS 12.5 · K6.12 · Thuần",
     },
-    "Duydoan-6.12-FullNSS-IPQ60xx-Passwall": {
+    "ImmortalWrt-6.12-FullNSS-IPQ60xx-Passwall": {
         "order": 10,
         "family": "qualcomm-nss",
         "family_label": "Qualcomm IPQ Full-NSS 25.12 (K6.12)",
@@ -142,7 +142,7 @@ GROUP_SPECS: dict[str, dict] = {
         "passwall": True,
         "title_base": "[25.12 · IPQ60xx] Qualcomm Full-NSS 12.5 · K6.12 · PassWall2",
     },
-    "Duydoan-6.12-FullNSS-IPQ807x": {
+    "ImmortalWrt-6.12-FullNSS-IPQ807x": {
         "order": 11,
         "family": "qualcomm-nss",
         "family_label": "Qualcomm IPQ Full-NSS 25.12 (K6.12)",
@@ -153,7 +153,7 @@ GROUP_SPECS: dict[str, dict] = {
         "passwall": False,
         "title_base": "[25.12 · IPQ807x] Qualcomm Full-NSS 12.5 · K6.12 · Thuần",
     },
-    "Duydoan-6.12-FullNSS-IPQ807x-Passwall": {
+    "ImmortalWrt-6.12-FullNSS-IPQ807x-Passwall": {
         "order": 12,
         "family": "qualcomm-nss",
         "family_label": "Qualcomm IPQ Full-NSS 25.12 (K6.12)",
@@ -164,7 +164,7 @@ GROUP_SPECS: dict[str, dict] = {
         "passwall": True,
         "title_base": "[25.12 · IPQ807x] Qualcomm Full-NSS 12.5 · K6.12 · PassWall2",
     },
-    "Duydoan-Master-Qualcommax-IPQ50xx": {
+    "ImmortalWrt-Master-Qualcommax-IPQ50xx": {
         "order": 13,
         "family": "qualcomm-k618",
         "family_label": "Qualcomm IPQ50xx SNAPSHOT (K6.18 ath11k + Bridger)",
@@ -175,7 +175,7 @@ GROUP_SPECS: dict[str, dict] = {
         "passwall": False,
         "title_base": "[K6.18 · IPQ50xx] Linksys MX/MR + GL-B3000/X2000 + Xiaomi AX6000/AX5400 · Thuần",
     },
-    "Duydoan-Master-Passwall-Qualcommax-IPQ50xx": {
+    "ImmortalWrt-Master-Passwall-Qualcommax-IPQ50xx": {
         "order": 14,
         "family": "qualcomm-k618",
         "family_label": "Qualcomm IPQ50xx SNAPSHOT (K6.18 ath11k + Bridger)",
@@ -186,7 +186,7 @@ GROUP_SPECS: dict[str, dict] = {
         "passwall": True,
         "title_base": "[K6.18 · IPQ50xx] Linksys MX/MR + GL-B3000/X2000 + Xiaomi AX6000/AX5400 · PassWall2",
     },
-    "Duydoan-Master-MediaTek-Filogic-All": {
+    "ImmortalWrt-Master-MediaTek-Filogic-All": {
         "order": 15,
         "family": "filogic-k618",
         "family_label": "MediaTek Filogic & MT7622 SNAPSHOT (K6.18 mt76 + PPE)",
@@ -197,7 +197,7 @@ GROUP_SPECS: dict[str, dict] = {
         "passwall": False,
         "title_base": "[K6.18 · Filogic] MediaTek All-Devices (mt76 PPE) · Thuần",
     },
-    "Duydoan-Master-Passwall-MediaTek-Filogic-All": {
+    "ImmortalWrt-Master-Passwall-MediaTek-Filogic-All": {
         "order": 16,
         "family": "filogic-k618",
         "family_label": "MediaTek Filogic & MT7622 SNAPSHOT (K6.18 mt76 + PPE)",
@@ -208,7 +208,7 @@ GROUP_SPECS: dict[str, dict] = {
         "passwall": True,
         "title_base": "[K6.18 · Filogic] MediaTek All-Devices (mt76 PPE) · PassWall2",
     },
-    "Duydoan-Master-MediaTek-MT7622": {
+    "ImmortalWrt-Master-MediaTek-MT7622": {
         "order": 17,
         "family": "filogic-k618",
         "family_label": "MediaTek Filogic & MT7622 SNAPSHOT (K6.18 mt76 + PPE)",
@@ -219,7 +219,7 @@ GROUP_SPECS: dict[str, dict] = {
         "passwall": False,
         "title_base": "[K6.18 · MT7622] Linksys E8450 (RT3200) / Redmi AX6S / BPi-R64 / U6-LR · Thuần",
     },
-    "Duydoan-Master-Passwall-MediaTek-MT7622": {
+    "ImmortalWrt-Master-Passwall-MediaTek-MT7622": {
         "order": 18,
         "family": "filogic-k618",
         "family_label": "MediaTek Filogic & MT7622 SNAPSHOT (K6.18 mt76 + PPE)",
@@ -230,7 +230,7 @@ GROUP_SPECS: dict[str, dict] = {
         "passwall": True,
         "title_base": "[K6.18 · MT7622] Linksys E8450-UBI / Redmi AX6S / BPi-R64 · PassWall2",
     },
-    "Duydoan-Master-Rockchip-ARMv8-All": {
+    "ImmortalWrt-Master-Rockchip-ARMv8-All": {
         "order": 19,
         "family": "rockchip",
         "family_label": "Rockchip ARMv8 (K6.18 · 71 Boards)",
@@ -241,7 +241,7 @@ GROUP_SPECS: dict[str, dict] = {
         "passwall": False,
         "title_base": "[K6.18 · Rockchip] ARMv8 71 Boards (R2S..R6S/R28S/R76S, OPi5+, Radxa) · Thuần",
     },
-    "Duydoan-Master-Passwall-Rockchip-ARMv8-All": {
+    "ImmortalWrt-Master-Passwall-Rockchip-ARMv8-All": {
         "order": 20,
         "family": "rockchip",
         "family_label": "Rockchip ARMv8 (K6.18 · 71 Boards)",
@@ -252,7 +252,7 @@ GROUP_SPECS: dict[str, dict] = {
         "passwall": True,
         "title_base": "[K6.18 · Rockchip] ARMv8 71 Boards (R2S..R6S/R28S/R76S, OPi5+, Radxa) · PassWall2",
     },
-    "Duydoan-Master-Ramips-MT7621": {
+    "ImmortalWrt-Master-Ramips-MT7621": {
         "order": 21,
         "family": "legacy-x86",
         "family_label": "MT7621 / IPQ40xx / x86-64 (K6.18)",
@@ -263,7 +263,7 @@ GROUP_SPECS: dict[str, dict] = {
         "passwall": False,
         "title_base": "[K6.18 · MT7621] ZBT-WG3526 (16M/32M) + Linksys EA/E + Xiaomi 3G/3 Pro/AC2100 + Zyxel NR7101 + vAP-120WD · Thuần",
     },
-    "Duydoan-Master-Passwall-Ramips-MT7621": {
+    "ImmortalWrt-Master-Passwall-Ramips-MT7621": {
         "order": 22,
         "family": "legacy-x86",
         "family_label": "MT7621 / IPQ40xx / x86-64 (K6.18)",
@@ -274,7 +274,7 @@ GROUP_SPECS: dict[str, dict] = {
         "passwall": True,
         "title_base": "[K6.18 · MT7621] Xiaomi 3G/3 Pro/CR660x + EdgeRouter X + ER605 v2 · PassWall2",
     },
-    "Duydoan-Master-IPQ40xx": {
+    "ImmortalWrt-Master-IPQ40xx": {
         "order": 23,
         "family": "legacy-x86",
         "family_label": "MT7621 / IPQ40xx / x86-64 (K6.18)",
@@ -285,7 +285,7 @@ GROUP_SPECS: dict[str, dict] = {
         "passwall": False,
         "title_base": "[K6.18 · IPQ40xx] Linksys WHW/MR/EA + ZTE MF28x + GL.iNet + R619AC (G-Dock) · Thuần",
     },
-    "Duydoan-Master-Passwall-IPQ40xx": {
+    "ImmortalWrt-Master-Passwall-IPQ40xx": {
         "order": 24,
         "family": "legacy-x86",
         "family_label": "MT7621 / IPQ40xx / x86-64 (K6.18)",
@@ -296,7 +296,7 @@ GROUP_SPECS: dict[str, dict] = {
         "passwall": True,
         "title_base": "[K6.18 · IPQ40xx] Linksys WHW/MR/EA8300 + GL-A1300/B2200 + R619AC 128M · PassWall2",
     },
-    "Duydoan-Master-x86-64": {
+    "ImmortalWrt-Master-x86-64": {
         "order": 25,
         "family": "legacy-x86",
         "family_label": "MT7621 / IPQ40xx / x86-64 (K6.18)",
@@ -307,7 +307,7 @@ GROUP_SPECS: dict[str, dict] = {
         "passwall": False,
         "title_base": "[K6.18 · x86-64] Soft-Router & VM (UEFI+BIOS) · Thuần",
     },
-    "Duydoan-Master-Passwall-x86-64": {
+    "ImmortalWrt-Master-Passwall-x86-64": {
         "order": 26,
         "family": "legacy-x86",
         "family_label": "MT7621 / IPQ40xx / x86-64 (K6.18)",
@@ -542,7 +542,7 @@ def fetch_url_text(url: str, timeout: int = 25, retries: int = 2) -> str:
     last_exc: Exception | None = None
     for attempt in range(retries + 1):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "duydoan-firmware-portal/1.0"})
+            req = urllib.request.Request(url, headers={"User-Agent": "immortalwrt-firmware-portal/1.0"})
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 return resp.read().decode("utf-8", errors="replace")
         except Exception as exc:
@@ -1145,7 +1145,7 @@ FLASH_PROFILES: dict[str, dict[str, str]] = {
     "glinet_factory_uboot": {
         "badge": "GL.iNet U-Boot Web · Factory",
         "stock": "Giữ nút Reset khi cắm nguồn tới khi đèn LED nháy 5 lần để mở U-Boot Web Failsafe (IP máy tính 192.168.1.2 → http://192.168.1.1), chọn nạp tệp {stock_file} rồi đợi máy tự khởi động lại.",
-        "upgrade": "Trong LuCI → Hệ thống → Sao lưu / Nạp Firmware, chọn tệp {upg_file} (tắt Keep settings khi đổi từ ROM gốc GL.iNet sang Doanduy ROM).",
+        "upgrade": "Trong LuCI → Hệ thống → Sao lưu / Nạp Firmware, chọn tệp {upg_file} (tắt Keep settings khi đổi từ ROM gốc GL.iNet sang ImmortalWrt ROM).",
     },
     "glinet_initramfs_uboot": {
         "badge": "GL.iNet U-Boot Initramfs → LuCI",
@@ -1589,11 +1589,11 @@ def build_flash_and_warnings(
     pcie_families = {"wifi7", "filogic-wed", "qualcomm-nss", "qualcomm-k618", "filogic-k618", "rockchip"}
     if (families & pcie_families) or dev_id == "x86_64_generic":
         w.append(
-            f"Trình quay số DoanDuy {modem_rev_tag} (tự nhận diện lsusb): Hỗ trợ USB 4G/5G (MBIM/XMM/DHCP/ModemManager/QMI) + M.2 PCIe (Qualcomm MHI, MediaTek T7xx FM350 & Intel IOSM L860-GL)."
+            f"Trình quay số ImmortalWrt {modem_rev_tag} (tự nhận diện lsusb): Hỗ trợ USB 4G/5G (MBIM/XMM/DHCP/ModemManager/QMI) + M.2 PCIe (Qualcomm MHI, MediaTek T7xx FM350 & Intel IOSM L860-GL)."
         )
     elif "legacy-x86" in families:
         w.append(
-            f"Trình quay số DoanDuy {modem_rev_tag} (tự nhận diện lsusb): Hỗ trợ USB 4G/5G (MBIM/XMM/DHCP/ModemManager/QMI; lược bỏ kmod M.2 PCIe để bảo toàn Flash/RAM)."
+            f"Trình quay số ImmortalWrt {modem_rev_tag} (tự nhận diện lsusb): Hỗ trợ USB 4G/5G (MBIM/XMM/DHCP/ModemManager/QMI; lược bỏ kmod M.2 PCIe để bảo toàn Flash/RAM)."
         )
 
     note = ""
@@ -1997,7 +1997,7 @@ def render_ota_directory_markdown(repo: str, dataset: dict) -> str:
     lines.extend([
         "---",
         "### 📡 Dữ Liệu OTA Tự Động (`ota-manifest` Assets)",
-        "- Các tệp `Duydoan-*.json`, `catalog.json` và chữ ký Ed25519 `.sig` đính kèm bên dưới phục vụ cập nhật OTA trực tiếp trên router `luci-app-doanduy-modem`.",
+        "- Các tệp `ImmortalWrt-*.json`, `catalog.json` và chữ ký Ed25519 `.sig` đính kèm bên dưới phục vụ cập nhật OTA trực tiếp trên router `luci-app-immortalwrt-modem`.",
         f"- Kho mã nguồn & lịch sử Actions: [GitHub Actions](https://github.com/{repo}/actions) · [Tất cả Releases](https://github.com/{repo}/releases)",
     ])
     return "\n".join(lines) + "\n"
@@ -2167,7 +2167,7 @@ def render_release_body_for_search(
             "",
             f"- **Nhánh:** `{spec['branch']}` · **Kernel:** `{spec['kernel']}` · **Tăng tốc:** {spec['accel']}",
             f"- **Biến thể:** {variant_text}",
-            f"- **Modem 5G & SmartHome:** `luci-app-doanduy-modem`{modem_part} + `uqmi` + `umbim` + `atinout`{sha_part}",
+            f"- **Modem 5G & SmartHome:** `luci-app-immortalwrt-modem`{modem_part} + `uqmi` + `umbim` + `atinout`{sha_part}",
             f"- **Thiết bị có sẵn ({len(rows)} máy):** Tìm trực tiếp bằng ô `Find a release` hoặc `Ctrl+F` bên dưới.",
             "",
             "| Thiết Bị (Model & Từ Khóa) | Profile ID | Tải Trực Tiếp (1-Click) |",
@@ -2316,7 +2316,7 @@ def sync_releases_clean(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build Duydoan Firmware Finder Portal & sync release catalog")
+    parser = argparse.ArgumentParser(description="Build ImmortalWrt Firmware Finder Portal & sync release catalog")
     parser.add_argument("--repo", default=os.environ.get("GH_REPO") or os.environ.get("GITHUB_REPOSITORY") or DEFAULT_REPO)
     parser.add_argument("--portal-src", default=".github/assets/portal")
     parser.add_argument("--out-dir", default="portal-dist")

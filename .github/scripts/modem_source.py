@@ -32,7 +32,7 @@ SEEDS = {
     "mt7621": ("master", "ramips_mt7621", "ramips_mt7621"),
     "x86": ("master", "x86_64", "x86_64"),
 }
-DM = "luci-app-doanduy-modem"
+DM = "luci-app-immortalwrt-modem"
 LEGACY_CONFLICTS = {"luci-app-qmodem", "qmodem", "luci-app-qmodem-next", "modem_scan", "ubus-at-daemon", "modemmanager", "luci-proto-modemmanager"}
 CFG = Path(".config")
 GUARD = ".github/scripts/inject-common-kmods.sh"
@@ -41,7 +41,7 @@ GUARD = ".github/scripts/inject-common-kmods.sh"
 def plan(target, profile, manager, driver="auto", passwall="false", mode="defconfig_only"):
     if target not in SEEDS or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.+-]{0,99}", profile):
         raise ValueError("Invalid target or device profile")
-    if manager not in ("doanduy", "none") or mode not in ("defconfig_only", "build"):
+    if manager not in ("immortalwrt", "none") or mode not in ("defconfig_only", "build"):
         raise ValueError("Unknown manager or action")
     branch, seed, board = SEEDS[target]
     if passwall not in ("true", "false") or (passwall == "true" and branch != "master"):
@@ -61,7 +61,7 @@ def packages(p):
         excluded.add("xray-core")
     if p["branch"] == "qualcomm-nss-25.12":
         required.update("kmod-qca-nss-dp kmod-qca-nss-drv kmod-qca-nss-ecm kmod-qca-nss-drv-pppoe kmod-qca-nss-drv-bridge-mgr kmod-qca-nss-drv-vlan-mgr".split())
-    (required if p["manager"] == "doanduy" else excluded).add(DM)
+    (required if p["manager"] == "immortalwrt" else excluded).add(DM)
     excluded.update(["kmod-qmi_wwan_q", "kmod-pcie_mhi"])
     return required, excluded
 

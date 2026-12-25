@@ -56,20 +56,20 @@ collect_modem_5g() {
 	local data_str carrier="" rsrp="" rat="" band="" model=""
 	data_str=$(calc_wan_data_total)
 
-	# Read non-intrusively from existing DoanDuy 5G caches (ZERO AT port contention, NEVER source /tmp as root)
-	for meta_f in /tmp/duydoan5g_modem_meta /tmp/duydoan5g_modem_meta_*; do
+	# Read non-intrusively from existing ImmortalWrt 5G caches (ZERO AT port contention, NEVER source /tmp as root)
+	for meta_f in /tmp/immortalwrt5g_modem_meta /tmp/immortalwrt5g_modem_meta_*; do
 		[ -f "$meta_f" ] && [ ! -L "$meta_f" ] || continue
 		model=$(sed -n "s/^META_MODEL=['\"]\{0,1\}\([A-Za-z0-9_. +\/-]*\)['\"]\{0,1\}$/\1/p" "$meta_f" 2>/dev/null | head -n 1)
 		[ -n "$model" ] && break
 	done
-	if [ -z "$model" ] && [ -f /tmp/duydoan5g_rf_status.cache ]; then
-		model=$(awk -F"'" '/^RF_MODEL=/{print $2; exit}' /tmp/duydoan5g_rf_status.cache 2>/dev/null || true)
+	if [ -z "$model" ] && [ -f /tmp/immortalwrt5g_rf_status.cache ]; then
+		model=$(awk -F"'" '/^RF_MODEL=/{print $2; exit}' /tmp/immortalwrt5g_rf_status.cache 2>/dev/null || true)
 	fi
-	if [ -f /tmp/duydoan5g_signal_cache_json ]; then
-		carrier=$(jsonfilter -i /tmp/duydoan5g_signal_cache_json -e '@.operator' 2>/dev/null | tr -cd 'A-Za-z0-9 ')
-		rat=$(jsonfilter -i /tmp/duydoan5g_signal_cache_json -e '@.rat' 2>/dev/null | tr -cd 'A-Za-z0-9 ')
-		band=$(jsonfilter -i /tmp/duydoan5g_signal_cache_json -e '@.band' 2>/dev/null | sed 's/ //g' | tr -cd 'A-Za-z0-9+')
-		rsrp=$(jsonfilter -i /tmp/duydoan5g_signal_cache_json -e '@.rsrp' 2>/dev/null | tr -cd '0-9-')
+	if [ -f /tmp/immortalwrt5g_signal_cache_json ]; then
+		carrier=$(jsonfilter -i /tmp/immortalwrt5g_signal_cache_json -e '@.operator' 2>/dev/null | tr -cd 'A-Za-z0-9 ')
+		rat=$(jsonfilter -i /tmp/immortalwrt5g_signal_cache_json -e '@.rat' 2>/dev/null | tr -cd 'A-Za-z0-9 ')
+		band=$(jsonfilter -i /tmp/immortalwrt5g_signal_cache_json -e '@.band' 2>/dev/null | sed 's/ //g' | tr -cd 'A-Za-z0-9+')
+		rsrp=$(jsonfilter -i /tmp/immortalwrt5g_signal_cache_json -e '@.rsrp' 2>/dev/null | tr -cd '0-9-')
 	fi
 	[ -z "$carrier" ] && [ -s /tmp/master_carrier_name ] && carrier=$(cat /tmp/master_carrier_name 2>/dev/null | tr -cd 'A-Za-z0-9 ')
 	[ -z "$carrier" ] && [ -s /tmp/carrier_name ] && carrier=$(cat /tmp/carrier_name 2>/dev/null | tr -cd 'A-Za-z0-9 ')
@@ -95,12 +95,12 @@ collect_brain_status() {
 	now_s=$(date +%s)
 	if [ -s /tmp/athena_brain_alert ]; then
 		out=$(head -c 120 /tmp/athena_brain_alert 2>/dev/null | tr '\r\n\t' '   ')
-	elif [ -r /tmp/doanduy_rf_circuit.until ]; then
-		cu=$(cat /tmp/doanduy_rf_circuit.until 2>/dev/null || echo 0)
+	elif [ -r /tmp/immortalwrt_rf_circuit.until ]; then
+		cu=$(cat /tmp/immortalwrt_rf_circuit.until 2>/dev/null || echo 0)
 		[ "${cu:-0}" -gt "$now_s" ] 2>/dev/null && out="RF LOCKED"
 	fi
-	if [ -z "$out" ] && [ -r /var/run/doanduy_mwan/bal_list ]; then
-		wan_cnt=$(grep -c '[A-Za-z0-9]' /var/run/doanduy_mwan/bal_list 2>/dev/null || echo 0)
+	if [ -z "$out" ] && [ -r /var/run/immortalwrt_mwan/bal_list ]; then
+		wan_cnt=$(grep -c '[A-Za-z0-9]' /var/run/immortalwrt_mwan/bal_list 2>/dev/null || echo 0)
 		if [ "$wan_cnt" -ge 2 ]; then
 			out="${wan_cnt} WAN OK"
 		elif [ "$wan_cnt" -eq 1 ]; then

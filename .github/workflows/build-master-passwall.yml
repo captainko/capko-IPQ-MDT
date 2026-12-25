@@ -39,7 +39,7 @@ on:
         type: string
 
 concurrency:
-  group: duydoan-wrt-master-passwall-${{ inputs.target || 'all' }}-${{ inputs.release }}-${{ inputs.modem_revision || 'default' }}
+  group: immortalwrt-wrt-master-passwall-${{ inputs.target || 'all' }}-${{ inputs.release }}-${{ inputs.modem_revision || 'default' }}
   cancel-in-progress: ${{ github.event_name == 'push' }}
 
 permissions:
@@ -60,10 +60,10 @@ jobs:
       - name: Validate trial modem revision
         if: github.event_name == 'workflow_dispatch' && inputs.modem_revision != ''
         env:
-          DOANDUY_MODEM_REVISION: ${{ inputs.modem_revision }}
+          IMMORTALWRT_MODEM_REVISION: ${{ inputs.modem_revision }}
           RELEASE: ${{ inputs.release }}
         run: |
-          if [[ ! "$DOANDUY_MODEM_REVISION" =~ ^[0-9a-f]{40}$ || "$RELEASE" != false ]]; then
+          if [[ ! "$IMMORTALWRT_MODEM_REVISION" =~ ^[0-9a-f]{40}$ || "$RELEASE" != false ]]; then
             echo "::error::A trial modem revision requires a full lowercase Git SHA and release=false"
             exit 1
           fi
@@ -128,7 +128,7 @@ jobs:
 
           target = os.environ.get("TARGET", "all")
           branch_ref = "master-passwall"
-          prefix = "Duydoan-Master-Passwall"
+          prefix = "ImmortalWrt-Master-Passwall"
           badge = " [Có PassWall]"
 
           items = [
@@ -353,7 +353,7 @@ jobs:
 
       - name: Prepare Feeds & Driver Compatibility Patches
         env:
-          DOANDUY_MODEM_REVISION: ${{ inputs.modem_revision }}
+          IMMORTALWRT_MODEM_REVISION: ${{ inputs.modem_revision }}
         run: |
           chmod +x scripts/ci-prepare.sh .github/scripts/*.sh
           ./scripts/ci-prepare.sh
@@ -459,7 +459,7 @@ jobs:
           CONFIG_PACKAGE_v2ray-geosite=y
           EOF
 
-          echo "CONFIG_PACKAGE_luci-app-doanduy-modem=y" >> .config
+          echo "CONFIG_PACKAGE_luci-app-immortalwrt-modem=y" >> .config
           echo "CONFIG_PACKAGE_default-settings=y" >> .config
           echo "# CONFIG_PACKAGE_default-settings-chn is not set" >> .config
           echo "CONFIG_PACKAGE_mkf2fs=y" >> .config
@@ -557,8 +557,8 @@ jobs:
               done
               ;;
           esac
-          if ! grep -q '^CONFIG_PACKAGE_luci-app-doanduy-modem=y$' .config; then
-            echo "::error::CRITICAL — luci-app-doanduy-modem=y dropped by make defconfig!" >&2
+          if ! grep -q '^CONFIG_PACKAGE_luci-app-immortalwrt-modem=y$' .config; then
+            echo "::error::CRITICAL — luci-app-immortalwrt-modem=y dropped by make defconfig!" >&2
             exit 1
           fi
           for req_pw in CONFIG_PACKAGE_luci-app-passwall2=y CONFIG_PACKAGE_sing-box=y; do
@@ -636,7 +636,7 @@ jobs:
           CCACHE_MAXSIZE: ${{ (matrix.id == 'mediatek-filogic' || matrix.id == 'qualcommax-ipq50xx' || matrix.id == 'ramips-mt7621') && '650M' || '450M' }}
           CCACHE_COMPRESS: 1
           CMAKE_POLICY_VERSION_MINIMUM: "3.5"
-          DOANDUY_CI_PRUNE_HOST_BUILD: "1"
+          IMMORTALWRT_CI_PRUNE_HOST_BUILD: "1"
         run: |
           rm -rf /mnt/build_wrt/toolchain-stage
           echo -e "$(nproc) thread compile for [master-passwall] ${{ matrix.title }}"
@@ -645,7 +645,7 @@ jobs:
           mkdir -p files/etc
           printf 'OTA_GROUP=%s\nOTA_BRANCH=%s\nOTA_STACK=%s\nOTA_PASSWALL=%s\nOTA_SOURCE_SHA=%s\nOTA_VERSION=%s\n' \
             "${{ matrix.tag_prefix }}" "master-passwall" "${{ env.EXPECTED_BUILD_STACK }}" "true" \
-            "${{ env.RELEASE_SOURCE_SHA }}" "${BUILD_DATE}-r${{ github.run_id }}-a${{ github.run_attempt }}" > files/etc/doanduy_ota
+            "${{ env.RELEASE_SOURCE_SHA }}" "${BUILD_DATE}-r${{ github.run_id }}-a${{ github.run_attempt }}" > files/etc/immortalwrt_ota
           ccache -M "$CCACHE_MAXSIZE" || true
           make -j"$(nproc)" -l"$(($(nproc) + 2))" || make -j1 V=s
           ccache -M "$CCACHE_MAXSIZE" -c || true
@@ -744,7 +744,7 @@ jobs:
 
           core_pkgs = ("luci-app-passwall2", "sing-box", "chinadns-ng", "geoview", "luci-app-passwall", "xray-core")
           has_pw = ("luci-app-passwall" in mf_pkgs) or ("luci-app-passwall2" in mf_pkgs)
-          has_modem = "luci-app-doanduy-modem" in mf_pkgs
+          has_modem = "luci-app-immortalwrt-modem" in mf_pkgs
           found_cores = [p for p in core_pkgs if p in mf_pkgs]
           if has_pw:
               actual_badge = "[Có PassWall]"
@@ -772,10 +772,10 @@ jobs:
                   ef.write(f"FINAL_RELEASE_TITLE={final_rel_title}\n")
 
           k_label = f"Kernel {kernel_ver}" if kernel_ver else "SNAPSHOT Kernel 6.18"
-          modem_line = "✅ `luci-app-doanduy-modem` + `uqmi` + `umbim` + `atinout` + Auto-Mesh Đa Chip (tích hợp sẵn trong ROM)" if has_modem else "⚠️ Chưa phát hiện trong manifest"
+          modem_line = "✅ `luci-app-immortalwrt-modem` + `uqmi` + `umbim` + `atinout` + Auto-Mesh Đa Chip (tích hợp sẵn trong ROM)" if has_modem else "⚠️ Chưa phát hiện trong manifest"
           clean_title = re.sub(r"\s*\[(Có PassWall|Không PassWall|Passwall)\]", "", title).strip()
           lines = [
-              "> 🔎 **Tìm nhanh đúng ROM cho thiết bị của bạn (gõ tên router ra TẤT CẢ phiên bản & link tải trực tiếp):** 👉 **[Mở Công Cụ Tìm Kiếm Thiết Bị](https://doanduy09.github.io/Duydoan-IPQ-MDT/)**",
+              "> 🔎 **Tìm nhanh đúng ROM cho thiết bị của bạn (gõ tên router ra TẤT CẢ phiên bản & link tải trực tiếp):** 👉 **[Mở Công Cụ Tìm Kiếm Thiết Bị](https://captainko.github.io/capko-IPQ-MDT/)**",
               "",
               f"### 🚀 {final_rel_title} ({build_date})",
               "",
@@ -893,7 +893,7 @@ jobs:
     needs: [plan, build]
     if: ${{ needs.build.result == 'success' && (github.event_name != 'workflow_dispatch' || inputs.release != false) }}
     concurrency:
-      group: duydoan-release-mutation
+      group: immortalwrt-release-mutation
       cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 120
@@ -1187,7 +1187,7 @@ jobs:
       actions: write
       contents: write
     concurrency:
-      group: duydoan-toolchain-cache-rollover
+      group: immortalwrt-toolchain-cache-rollover
       cancel-in-progress: false
     needs: [plan, build, release-fallback]
     if: ${{ always() && !cancelled() && needs.plan.result == 'success' }}

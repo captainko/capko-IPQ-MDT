@@ -7,13 +7,13 @@ const { chromium } = require("playwright-core");
 const root = path.resolve(__dirname, "../assets/portal");
 const base = "https://portal.test/luci-builder/";
 const stock = "xiaomi_mi-router-ax3000t";
-const master = "ib-Duydoan-Master-MediaTek-Filogic-All";
+const master = "ib-ImmortalWrt-Master-MediaTek-Filogic-All";
 const groups = [
-  "Duydoan-6.12-Filogic-MT7981-HNAT-WED",
-  "Duydoan-6.12-Filogic-MT7981-HNAT-WED-Passwall",
-  "Duydoan-Master-MediaTek-Filogic-All",
-  "Duydoan-WiFi7-QualcommBE-IPQ95xx",
-  "Duydoan-6.12-FullNSS-IPQ807x", "Duydoan-6.12-FullNSS-IPQ60xx",
+  "ImmortalWrt-6.12-Filogic-MT7981-HNAT-WED",
+  "ImmortalWrt-6.12-Filogic-MT7981-HNAT-WED-Passwall",
+  "ImmortalWrt-Master-MediaTek-Filogic-All",
+  "ImmortalWrt-WiFi7-QualcommBE-IPQ95xx",
+  "ImmortalWrt-6.12-FullNSS-IPQ807x", "ImmortalWrt-6.12-FullNSS-IPQ60xx",
 ].map((key, i) => ({
   key, passwall: i === 1, kernel: i < 2 ? "6.12" : "6.18",
   short_label: i < 2 ? "25.12" : "K6.18", dl_base: "https://portal.test/rom/" + i + "/",
@@ -28,9 +28,9 @@ for (const [pid,g] of [["xiaomi_ax3600",4],["jdcloud_re-cs-02",5]]) {
   devices.push({pid,name:pid,builds:[{g,f:[[pid+".bin","sysupgrade",1024]]}]});
 }
 const assets = [1, 4, 6].map(i => {
-  const name = "doanduy-custom-" + devices[i].pid + "-sqm-sysupgrade.bin";
+  const name = "immortalwrt-custom-" + devices[i].pid + "-sqm-sysupgrade.bin";
   return { name, size: 1024, browser_download_url:
-    "https://github.com/Doanduy09/Duydoan-LuCI-Catalog/releases/download/custom-roms/" + name };
+    "https://github.com/captainko/ImmortalWrt-LuCI-Catalog/releases/download/custom-roms/" + name };
 });
 
 async function check(browser, width) {
@@ -105,7 +105,7 @@ async function check(browser, width) {
   assert.match(await page.locator("#default-roms a").getAttribute("href"), /rom\/2\//);
   assert.ok((await id("command").textContent()).includes(master));
   assert.match(await id("uci-preview").textContent(), /192\.168\.10\.1/);
-  assert.equal(await id("modem-manager").inputValue(), "doanduy");
+  assert.equal(await id("modem-manager").inputValue(), "immortalwrt");
   await id("modem-manager").selectOption("none");
   assert.ok(await build.isHidden());
   await build.dispatchEvent("click");
@@ -119,7 +119,7 @@ async function check(browser, width) {
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await id("modem-manager").selectOption("none");
   assert.match(await id("source-command").textContent(), /manager=none/);
-  await id("modem-manager").selectOption("doanduy");
+  await id("modem-manager").selectOption("immortalwrt");
   assert.ok(await build.isVisible());
   await id("save-kit").click();
   await id("manual-pkgs").fill("luci-app-sqm luci-app-sqmm");
@@ -136,8 +136,8 @@ async function check(browser, width) {
   assert.deepEqual(await page.evaluate(async pid=>{
     const match = await firmwareMatcher(pid,["luci-app-sqm"],()=>"123");
     return ["-run124","-run123",""].map(run=>{
-      const name="doanduy-custom-"+pid+"-sqm"+run+"-sysupgrade.bin";
-      return match({name,size:100,browser_download_url:"https://github.com/Doanduy09/Duydoan-LuCI-Catalog/releases/download/custom-roms/"+name});
+      const name="immortalwrt-custom-"+pid+"-sqm"+run+"-sysupgrade.bin";
+      return match({name,size:100,browser_download_url:"https://github.com/captainko/ImmortalWrt-LuCI-Catalog/releases/download/custom-roms/"+name});
     });
   },stock),[false,true,false]);
   await build.click();
