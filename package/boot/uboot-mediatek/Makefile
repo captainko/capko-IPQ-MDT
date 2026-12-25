@@ -1635,7 +1635,72 @@ define U-Boot/mt7988_tplink_be450
   DEPENDS:=+trusted-firmware-a-mt7988-spim-nand-ubi-ddr4
 endef
 
+define U-Boot/mt7981_aigo_ags21
+  NAME:=AIGO ASG21
+  BUILD_SUBTARGET:=filogic
+  BUILD_DEVICES:=aigo_ags21
+  UBOOT_CONFIG:=mt7981_aigo_ags21
+  UBOOT_IMAGE:=u-boot.fip
+  BL2_BOOTDEV:=emmc
+  BL2_SOC:=mt7981
+  BL2_DDRTYPE:=ddr4
+  DEPENDS:=+trusted-firmware-a-mt7981-emmc-ddr4
+endef
+
+define U-Boot/mt7981_viettel_32x6
+  NAME:=Viettel 32X6
+  BUILD_SUBTARGET:=filogic
+  BUILD_DEVICES:=viettel_32x6
+  UBOOT_CONFIG:=mt7981_viettel_32x6
+  UBOOT_IMAGE:=u-boot.fip
+  BL2_BOOTDEV:=spim-nand
+  BL2_SOC:=mt7981
+  BL2_DDRTYPE:=ddr3
+  DEPENDS:=+trusted-firmware-a-mt7981-spim-nand-ddr3
+endef
+
+define U-Boot/mt7981_viettel_nr3053
+  NAME:=Viettel NR3053
+  BUILD_SUBTARGET:=filogic
+  BUILD_DEVICES:=viettel_nr3053
+  UBOOT_CONFIG:=mt7981_viettel_nr3053
+  UBOOT_IMAGE:=u-boot.fip
+  BL2_BOOTDEV:=spim-nand
+  BL2_SOC:=mt7981
+  BL2_DDRTYPE:=ddr3
+  DEPENDS:=+trusted-firmware-a-mt7981-spim-nand-ddr3
+endef
+
+define U-Boot/mt7981_wirelesstag_zx7981pd
+  NAME:=Wireless-Tag ZX7981PD
+  BUILD_SUBTARGET:=filogic
+  BUILD_DEVICES:=wirelesstag_zx7981pd-ubootmod
+  UBOOT_CONFIG:=mt7981_zx7981pd
+  UBOOT_IMAGE:=u-boot.fip
+  BL2_BOOTDEV:=spim-nand
+  BL2_SOC:=mt7981
+  BL2_DDRTYPE:=ddr3
+  DEPENDS:=+trusted-firmware-a-mt7981-spim-nand-ddr3
+endef
+
+define U-Boot/mt7986_ruijie_rg-x60-new-ubi
+  NAME:=Ruijie RG-X60 New (UBI)
+  BUILD_SUBTARGET:=filogic
+  BUILD_DEVICES:=ruijie_rg-x60-new-ubi
+  UBOOT_CONFIG:=mt7986_ruijie_rg-x60-new-ubi
+  UBOOT_IMAGE:=u-boot.fip
+  BL2_BOOTDEV:=spim-nand-ubi
+  BL2_SOC:=mt7986
+  BL2_DDRTYPE:=ddr3
+  DEPENDS:=+trusted-firmware-a-mt7986-spim-nand-ubi-ddr3
+endef
+
 UBOOT_TARGETS := \
+	mt7986_ruijie_rg-x60-new-ubi \
+	mt7981_wirelesstag_zx7981pd \
+	mt7981_viettel_nr3053 \
+	mt7981_viettel_32x6 \
+	mt7981_aigo_ags21 \
 	mt7620_mt7530_rfb \
 	mt7620_rfb \
 	mt7621_nand_rfb \
