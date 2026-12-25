@@ -461,7 +461,7 @@ def verify_rom_release_gate(
         if name.endswith(".manifest"):
             with open(path, encoding="utf-8") as manifest:
                 versions = dict(line.strip().split(" - ", 1) for line in manifest if " - " in line)
-            actual_modem = versions.get("luci-app-immortalwrt-modem")
+            actual_modem = versions.get("luci-app-doanduy-modem")
             if expected_modem and actual_modem != expected_modem:
                 raise RuntimeError(f"[ROM GATE] {name}: expected modem {expected_modem}, got {actual_modem or 'missing'}")
             manifests[name] = set(versions)
@@ -474,7 +474,7 @@ def verify_rom_release_gate(
         or os.environ.get("LEAN_16M") == "1"
     )
     required_pkgs = [
-        "luci-app-immortalwrt-modem",
+        "luci-app-doanduy-modem",
         "atinout",
         "usb-modeswitch",
         "coreutils-timeout",

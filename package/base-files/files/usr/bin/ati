@@ -43,14 +43,14 @@ done
 
 # Tự động dò tìm cổng AT nếu không chỉ định
 if [ -z "$PORT" ] || [ ! -c "$PORT" ]; then
-    if [ -x /usr/bin/immortalwrt-modem-port ]; then
-        cand=$(/usr/bin/immortalwrt-modem-port at --allow-standby 2>/dev/null || true)
+    if [ -x /usr/bin/doanduy-modem-port ]; then
+        cand=$(/usr/bin/doanduy-modem-port at --allow-standby 2>/dev/null || true)
         [ -n "$cand" ] && [ -c "$cand" ] && PORT="$cand"
     fi
 fi
 
 if [ -z "$PORT" ] || [ ! -c "$PORT" ]; then
-    for meta_f in /tmp/immortalwrt5g_modem_meta /tmp/immortalwrt5g_modem_meta_*; do
+    for meta_f in /tmp/duydoan5g_modem_meta /tmp/duydoan5g_modem_meta_*; do
         [ -f "$meta_f" ] && [ ! -L "$meta_f" ] || continue
         META_AT_PORT=$(sed -n "s/^META_AT_PORT=['\"]\{0,1\}\(\/dev\/[A-Za-z0-9_.-]*\)['\"]\{0,1\}$/\1/p" "$meta_f" 2>/dev/null | head -n 1)
         if [ -n "$META_AT_PORT" ] && [ -c "$META_AT_PORT" ]; then

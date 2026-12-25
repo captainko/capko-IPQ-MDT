@@ -1,6 +1,6 @@
 #!/bin/sh
 # [VERIFIED-GOLDEN: safe-firstboot-custom-init | 2026-12-05 | DO NOT MODIFY UNLESS TARGETED]
-# Custom system initialization and tuning script (immortalwrt5g dialer authoritative — zero destructive auto-format)
+# Custom system initialization and tuning script (duydoan5g dialer authoritative — zero destructive auto-format)
 
 # [VERIFIED-GOLDEN: offload-soc-isolation | 2026-11-26 | DO NOT MODIFY UNLESS TARGETED]
 # 2. Enable Hardware Flow Offloading only when 99-performance-defaults is absent (SSOT)
@@ -133,7 +133,7 @@ if [ -s /etc/config/wireless ] && [ -x /sbin/wifi ]; then
 fi
 
 # 3b. Wi-Fi First-Boot RF Tuning (NEVER overwrite user radio/country/disabled/SSID on sysupgrade keep settings)
-if [ "$(uci -q get system.@system[0].immortalwrt_wifi_init 2>/dev/null)" != "1" ]; then
+if [ "$(uci -q get system.@system[0].doanduy_wifi_init 2>/dev/null)" != "1" ]; then
     [ -x /sbin/wifi ] && [ ! -s /etc/config/wireless ] && /sbin/wifi config >/dev/null 2>&1 || true
     _radios="$(uci -q show wireless | sed -n 's/^wireless\.\([^.=]*\)=wifi-device$/\1/p')"
     if [ -n "$_radios" ]; then
@@ -166,7 +166,7 @@ if [ "$(uci -q get system.@system[0].immortalwrt_wifi_init 2>/dev/null)" != "1" 
             done
             uci commit wireless 2>/dev/null
         fi
-        uci -q set system.@system[0].immortalwrt_wifi_init='1'
+        uci -q set system.@system[0].doanduy_wifi_init='1'
         uci commit system 2>/dev/null
     fi
 fi

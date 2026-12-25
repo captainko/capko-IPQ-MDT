@@ -1997,7 +1997,7 @@ def render_ota_directory_markdown(repo: str, dataset: dict) -> str:
     lines.extend([
         "---",
         "### 📡 Dữ Liệu OTA Tự Động (`ota-manifest` Assets)",
-        "- Các tệp `ImmortalWrt-*.json`, `catalog.json` và chữ ký Ed25519 `.sig` đính kèm bên dưới phục vụ cập nhật OTA trực tiếp trên router `luci-app-immortalwrt-modem`.",
+        "- Các tệp `ImmortalWrt-*.json`, `catalog.json` và chữ ký Ed25519 `.sig` đính kèm bên dưới phục vụ cập nhật OTA trực tiếp trên router `luci-app-doanduy-modem`.",
         f"- Kho mã nguồn & lịch sử Actions: [GitHub Actions](https://github.com/{repo}/actions) · [Tất cả Releases](https://github.com/{repo}/releases)",
     ])
     return "\n".join(lines) + "\n"
@@ -2167,7 +2167,7 @@ def render_release_body_for_search(
             "",
             f"- **Nhánh:** `{spec['branch']}` · **Kernel:** `{spec['kernel']}` · **Tăng tốc:** {spec['accel']}",
             f"- **Biến thể:** {variant_text}",
-            f"- **Modem 5G & SmartHome:** `luci-app-immortalwrt-modem`{modem_part} + `uqmi` + `umbim` + `atinout`{sha_part}",
+            f"- **Modem 5G & SmartHome:** `luci-app-doanduy-modem`{modem_part} + `uqmi` + `umbim` + `atinout`{sha_part}",
             f"- **Thiết bị có sẵn ({len(rows)} máy):** Tìm trực tiếp bằng ô `Find a release` hoặc `Ctrl+F` bên dưới.",
             "",
             "| Thiết Bị (Model & Từ Khóa) | Profile ID | Tải Trực Tiếp (1-Click) |",

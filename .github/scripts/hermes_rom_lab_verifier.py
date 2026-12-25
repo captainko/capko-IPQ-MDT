@@ -8,7 +8,7 @@ Automatically triggered after GitHub Actions firmware builds on `duyvip.phuongth
 Performs 4 Real Hardware/Emulation QA Gates in RAM (/dev/shm) without disk thrashing:
   Gate 1: All-Devices Release Audit (profiles.json vs uploaded assets + dual .bin/.itb check + .manifest offload/5G check).
   Gate 2: Real ROM Flashability & Bootloader Header Verification (SHA-256 match, U-Boot `dumpimage -l` FIT kernel/DTB/hash check, or OpenWrt `sysupgrade-tar` CONTROL/kernel/root + JSON metadata check).
-  Gate 3: Real SquashFS RootFS Extraction (`unsquashfs`) + `luci-app-immortalwrt-modem` file/permission audit.
+  Gate 3: Real SquashFS RootFS Extraction (`unsquashfs`) + `luci-app-doanduy-modem` file/permission audit.
   Gate 4: ARM64 Virtual Lab Execution via `qemu-aarch64-static` (executes the compiled ROM's own aarch64 `/bin/busybox` & `/usr/bin/lua` on key scripts) + ARM64 Kernel `Image` header verification (`ARM\\x64` magic).
 """
 
@@ -958,10 +958,10 @@ def verify_single_release(
                 cand_mfs = pm if pm else ([mn for mn in shared_mf if target_slug in mn] or shared_mf)
                 if not cand_mfs:
                     per_profile_missing.append(f"{pid} (no manifest)")
-                elif not any("luci-app-immortalwrt-modem" in mf_by_name[mn] for mn in cand_mfs):
+                elif not any("luci-app-doanduy-modem" in mf_by_name[mn] for mn in cand_mfs):
                     per_profile_missing.append(f"{pid} ({', '.join(cand_mfs)})")
             for mn, pset in sorted(mf_by_name.items()):
-                if "luci-app-immortalwrt-modem" not in pset:
+                if "luci-app-doanduy-modem" not in pset:
                     per_profile_missing.append(f"{mn} (manifest missing pkg)")
 
         result["has_modem_app"] = bool(manifests) and not per_profile_missing
@@ -974,7 +974,7 @@ def verify_single_release(
                 result["wwan_kmods"].append(wk)
         if manifests and per_profile_missing:
             result["ok"] = False
-            result["errors"].append(f"Thiếu gói luci-app-immortalwrt-modem trong manifest của: {', '.join(per_profile_missing[:6])}")
+            result["errors"].append(f"Thiếu gói luci-app-doanduy-modem trong manifest của: {', '.join(per_profile_missing[:6])}")
 
         # Gate 2..4: Verify EVERY profile's primary image (or first profile only in --smoke-only mode)
         profile_items = sorted(profiles.items())
@@ -1120,12 +1120,12 @@ def verify_single_release(
                         }
                         req_files = [
                             "bin/busybox",
-                            "lib/netifd/proto/immortalwrt5g.sh",
-                            "usr/bin/immortalwrt5g_dialer.sh",
+                            "lib/netifd/proto/duydoan5g.sh",
+                            "usr/bin/duydoan5g_dialer.sh",
                             "usr/bin/read_pcie_sms.lua",
                             "usr/bin/daily_vip_renew.sh",
-                            "etc/uci-defaults/99-luci-app-immortalwrt-modem",
-                            "etc/immortalwrt_ota",
+                            "etc/uci-defaults/99-luci-app-doanduy-modem",
+                            "etc/doanduy_ota",
                         ]
                         if pid == "jdcloud_re-cs-02":
                             req_files.extend(["usr/sbin/athena-led", "usr/share/luci/menu.d/luci-app-athena-led.json"])
@@ -1173,10 +1173,10 @@ def verify_single_release(
                                                 qemu_prefix = [ld_musl, "--library-path", f"{sqroot}/lib:{sqroot}/usr/lib"]
                             if qemu_prefix is not None and os.path.exists(bb_bin):
                                 scripts_to_check = [
-                                    os.path.join(sqroot, "lib/netifd/proto/immortalwrt5g.sh"),
-                                    os.path.join(sqroot, "usr/bin/immortalwrt5g_dialer.sh"),
+                                    os.path.join(sqroot, "lib/netifd/proto/duydoan5g.sh"),
+                                    os.path.join(sqroot, "usr/bin/duydoan5g_dialer.sh"),
                                     os.path.join(sqroot, "usr/bin/daily_vip_renew.sh"),
-                                    os.path.join(sqroot, "etc/uci-defaults/99-luci-app-immortalwrt-modem"),
+                                    os.path.join(sqroot, "etc/uci-defaults/99-luci-app-doanduy-modem"),
                                 ]
                                 qemu_ok = True
                                 for sc in scripts_to_check:

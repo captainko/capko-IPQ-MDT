@@ -8,7 +8,7 @@ Tài liệu này phân loại các dòng thiết bị Viettel phổ biến tại
 
 ## 1. Nhóm A — Thiết Bị Biên Dịch Trực Tiếp Trên `capko-IPQ-MDT`
 
-Tất cả thiết bị bên dưới đều có DTS thật, tích hợp sẵn `luci-app-immortalwrt-modem`, LuCI Argon Tiếng Việt, nhận diện `IMMORTALWRT` và chạy theo lịch build đêm hàng ngày:
+Tất cả thiết bị bên dưới đều có DTS thật, tích hợp sẵn `luci-app-doanduy-modem`, LuCI Argon Tiếng Việt, nhận diện `IMMORTALWRT` và chạy theo lịch build đêm hàng ngày:
 
 | Thiết bị | Target / SoC | RAM / Flash | Profile Build | Nhánh Hỗ Trợ | PassWall 2 | Ảnh Cài Mới / Nâng Cấp & Lưu Ý An Toàn |
 | :--- | :--- | :--- | :--- | :--- | :-: | :--- |

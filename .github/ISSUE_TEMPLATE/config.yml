@@ -10,6 +10,6 @@ contact_links:
   - name: 📘 Hướng dẫn nạp Viettel NR3053 / 32X6 / Xiaomi / Wi-Fi 7
     url: https://github.com/captainko/capko-IPQ-MDT/blob/master/docs/VIETTEL_AND_XIAOMI_DEVICES.md
     about: Đọc kỹ bảng phân vùng U-Boot gốc vs U-BootMod trước khi nạp ROM.
-  - name: 📶 Ứng dụng Quản trị Modem 5G & Auto-Mesh (luci-app-immortalwrt-modem)
-    url: https://github.com/captainko/luci-app-immortalwrt-modem/releases
+  - name: 📶 Ứng dụng Quản trị Modem 5G & Auto-Mesh (luci-app-doanduy-modem)
+    url: https://github.com/Doanduy09/luci-app-doanduy-modem/releases
     about: Cập nhật nóng gói .apk / .ipk (~5 giây không cần reboot).

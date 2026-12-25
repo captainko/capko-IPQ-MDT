@@ -77,14 +77,14 @@ jobs:
           subprocess.run(["git", "config", f"http.{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/.extraheader", f"AUTHORIZATION: basic {auth_b64}"], check=True)
 
           mf = json.loads(urllib.request.urlopen(
-              "https://github.com/captainko/luci-app-immortalwrt-modem/releases/download/app-manifest/latest.json", timeout=20
+              "https://github.com/Doanduy09/luci-app-doanduy-modem/releases/download/app-manifest/latest.json", timeout=20
           ).read().decode("utf-8"))
           ver = (os.environ.get("WANT_VER") or mf.get("version") or "").strip().lstrip("v")
           if ver == (mf.get("version") or "").strip().lstrip("v"):
               sha = (mf.get("source_sha") or "").strip().lower()
           else:
               req = urllib.request.Request(
-                  f"https://api.github.com/repos/captainko/luci-app-immortalwrt-modem/commits/v{ver}",
+                  f"https://api.github.com/repos/Doanduy09/luci-app-doanduy-modem/commits/v{ver}",
                   headers={"Accept": "application/vnd.github+json", "User-Agent": "immortalwrt-bump-pin", **({"Authorization": f"Bearer {active_tok}"} if active_tok else {})},
               )
               sha = (json.loads(urllib.request.urlopen(req, timeout=20).read().decode("utf-8")).get("sha") or "").strip().lower()

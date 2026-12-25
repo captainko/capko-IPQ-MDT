@@ -1,6 +1,6 @@
 "use strict";
 
-const CATALOG_REPO = "captainko/ImmortalWrt-LuCI-Catalog";
+const CATALOG_REPO = "Doanduy09/Duydoan-LuCI-Catalog";
 const BUILD_RELAY_URL = "https://debian.tail4005ab.ts.net:10000";
 const CUSTOM_WORKFLOW_URL = `https://github.com/${CATALOG_REPO}/actions/workflows/custom-imagebuilder.yml`;
 const ALLOWED_IB_TAGS = {

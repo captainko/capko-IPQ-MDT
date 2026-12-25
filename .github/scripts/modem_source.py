@@ -32,7 +32,7 @@ SEEDS = {
     "mt7621": ("master", "ramips_mt7621", "ramips_mt7621"),
     "x86": ("master", "x86_64", "x86_64"),
 }
-DM = "luci-app-immortalwrt-modem"
+DM = "luci-app-doanduy-modem"
 LEGACY_CONFLICTS = {"luci-app-qmodem", "qmodem", "luci-app-qmodem-next", "modem_scan", "ubus-at-daemon", "modemmanager", "luci-proto-modemmanager"}
 CFG = Path(".config")
 GUARD = ".github/scripts/inject-common-kmods.sh"
